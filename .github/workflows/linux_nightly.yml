@@ -52,10 +52,15 @@ jobs:
               run: cargo update
               working-directory: rust
 
+            # rust/target: cargo-expand check build from frb codegen.
+            # cargokit_build: the dist build cargokit runs under flutter build
+            # (CARGOKIT_TEMP_DIR in rust_builder/cargokit/cmake/cargokit.cmake).
             - name: Rust Cache
               uses: Swatinem/rust-cache@v2
               with:
-                workspaces: "rust"
+                workspaces: |
+                  rust -> target
+                  rust -> ../build/linux/x64/release/plugins/rust_builder/cargokit_build
                 cache-all-crates: true
                 # Tools come from install-action below; caching bin/ would
                 # keep stale versions around.
