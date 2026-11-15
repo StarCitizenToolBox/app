@@ -13,7 +13,7 @@ jobs:
               uses: actions/checkout@v7
 
             - name: Set up MSbuild
-              uses: microsoft/setup-msbuild@v2  
+              uses: microsoft/setup-msbuild@v3
 
             - name: Set up Flutter
               uses: subosito/flutter-action@v2
@@ -40,12 +40,24 @@ jobs:
                 shared-key: "nightly"
                 cache-all-crates: true
 
+            # windows-latest ships LLVM in C:\Program Files\LLVM; ffigen (run by
+            # flutter_rust_bridge_codegen) loads libclang.dll from there.
             - name: Set up LLVM
-              uses: KyleMayes/install-llvm-action@v2
-              with:
-               version: "18"
+              shell: pwsh
+              run: |
+                $llvm = Join-Path $env:ProgramFiles "LLVM"
+                if (-not (Test-Path "$llvm\bin\libclang.dll")) { throw "libclang.dll not found under $llvm" }
+                & "$llvm\bin\clang.exe" --version
+                "LLVM_PATH=$llvm" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+                "LIBCLANG_PATH=$llvm\bin" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+                "$llvm\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
             - name: Set up NASM
-              uses: ilammy/setup-nasm@v1
+              shell: pwsh
+              run: |
+                choco install nasm -y --no-progress
+                $nasm = Join-Path $env:ProgramFiles "NASM"
+                & "$nasm\nasm.exe" -v
+                "$nasm" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
             - name: Flutter pub get
               run: flutter pub get  
             - name: Flutter build runner
@@ -59,8 +71,16 @@ jobs:
                     cargo install cargo-expand 
                     cargo install --locked flutter_rust_bridge_codegen --version 2.13.0
 
+            # cargo-expand's rustc wrapper only sets RUSTC_BOOTSTRAP=1 when it
+            # sees -Zunpretty=expanded in argv. The rustc command line for the
+            # `rust` crate is ~49K chars, over the Windows 32K limit, so cargo
+            # passes it as an @argfile and the wrapper never sees the flag:
+            # "the option `Z` is only accepted on the nightly compiler".
+            # With RUSTC_BOOTSTRAP already set, cargo-expand skips the wrapper.
             - name: Flutter Rust bridge generate
               run: flutter_rust_bridge_codegen generate
+              env:
+                RUSTC_BOOTSTRAP: 1
             - name: flutter gen l10n
               run: | 
                     flutter pub global activate intl_utils

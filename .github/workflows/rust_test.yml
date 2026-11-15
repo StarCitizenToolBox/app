@@ -49,12 +49,24 @@ jobs:
                 cache-all-crates: true
                 save-if: false
 
+            # Same toolchain setup as windows_nightly.yml. windows-latest ships
+            # LLVM in C:\Program Files\LLVM.
             - name: Set up LLVM
-              uses: KyleMayes/install-llvm-action@v2
-              with:
-               version: "18"
+              shell: pwsh
+              run: |
+                $llvm = Join-Path $env:ProgramFiles "LLVM"
+                if (-not (Test-Path "$llvm\bin\libclang.dll")) { throw "libclang.dll not found under $llvm" }
+                & "$llvm\bin\clang.exe" --version
+                "LLVM_PATH=$llvm" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+                "LIBCLANG_PATH=$llvm\bin" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+                "$llvm\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
             - name: Set up NASM
-              uses: ilammy/setup-nasm@v1
+              shell: pwsh
+              run: |
+                choco install nasm -y --no-progress
+                $nasm = Join-Path $env:ProgramFiles "NASM"
+                & "$nasm\nasm.exe" -v
+                "$nasm" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
             - name: Cargo test
               run: cargo test --locked
