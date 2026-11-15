@@ -12,6 +12,11 @@ jobs:
             - name: Checkout
               uses: actions/checkout@v7
 
+            # CARGO_HOME, RUSTUP_HOME and TEMP on D:, like the checkout.
+            - name: Move Rust and temp to D drive
+              shell: pwsh
+              run: .github/scripts/setup-dev-drive.ps1
+
             - name: Set up MSbuild
               uses: microsoft/setup-msbuild@v3
 
@@ -32,13 +37,28 @@ jobs:
               run: |
                     rustup --version  
                     cargo --version
+            # Before Rust Cache: its key hashes Cargo.lock. Updating afterwards
+            # left the key on the committed lockfile, the restore was an exact
+            # hit, and rust-cache never saves over an exact hit, so the cache
+            # went stale.
+            - name: Rust cargo update
+              run: cargo update
+              working-directory: rust
+
+            # rust/target: cargo-expand check build from frb codegen.
+            # cargokit_build: the dist build cargokit runs under flutter build
+            # (CARGOKIT_TEMP_DIR in rust_builder/cargokit/cmake/cargokit.cmake).
             - name: Rust Cache
               uses: Swatinem/rust-cache@v2
               with:
-                workspaces: "rust"
-                # rust_test.yml restores this cache by the same shared-key.
+                workspaces: |
+                  rust -> target
+                  rust -> ../build/windows/x64/plugins/rust_builder/cargokit_build
                 shared-key: "nightly"
                 cache-all-crates: true
+                # Tools come from install-action below; caching bin/ would
+                # keep stale versions around.
+                cache-bin: false
 
             # windows-latest ships LLVM in C:\Program Files\LLVM; ffigen (run by
             # flutter_rust_bridge_codegen) loads libclang.dll from there.
@@ -62,14 +82,12 @@ jobs:
               run: flutter pub get  
             - name: Flutter build runner
               run: dart run build_runner build --delete-conflicting-outputs  
-            - name: Rust cargo update
-              run: cargo update  
-              working-directory: rust
-
+            # Prebuilt binaries (cargo-binstall fallback) instead of compiling
+            # both tools with cargo install (~6 min on a cache miss).
             - name: Set up Flutter rust bridge
-              run: |
-                    cargo install cargo-expand 
-                    cargo install --locked flutter_rust_bridge_codegen --version 2.13.0
+              uses: taiki-e/install-action@v2
+              with:
+                tool: cargo-expand,flutter_rust_bridge_codegen@2.13.0
 
             # cargo-expand's rustc wrapper only sets RUSTC_BOOTSTRAP=1 when it
             # sees -Zunpretty=expanded in argv. The rustc command line for the

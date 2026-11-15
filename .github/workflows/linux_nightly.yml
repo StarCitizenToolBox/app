@@ -44,24 +44,33 @@ jobs:
               run: |
                     rustup --version  
                     cargo --version
+            # Before Rust Cache: its key hashes Cargo.lock. Updating afterwards
+            # left the key on the committed lockfile, the restore was an exact
+            # hit, and rust-cache never saves over an exact hit, so the cache
+            # went stale.
+            - name: Rust cargo update
+              run: cargo update
+              working-directory: rust
+
             - name: Rust Cache
               uses: Swatinem/rust-cache@v2
               with:
                 workspaces: "rust"
                 cache-all-crates: true
+                # Tools come from install-action below; caching bin/ would
+                # keep stale versions around.
+                cache-bin: false
 
             - name: Flutter pub get
               run: flutter pub get  
             - name: Flutter build runner
               run: dart run build_runner build --delete-conflicting-outputs  
-            - name: Rust cargo update
-              run: cargo update  
-              working-directory: rust
-
+            # Prebuilt binaries (cargo-binstall fallback) instead of compiling
+            # both tools with cargo install.
             - name: Set up Flutter rust bridge
-              run: |
-                    cargo install cargo-expand 
-                    cargo install --locked flutter_rust_bridge_codegen --version 2.13.0
+              uses: taiki-e/install-action@v2
+              with:
+                tool: cargo-expand,flutter_rust_bridge_codegen@2.13.0
 
             - name: Flutter Rust bridge generate
               run: flutter_rust_bridge_codegen generate

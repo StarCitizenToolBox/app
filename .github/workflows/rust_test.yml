@@ -22,13 +22,19 @@ jobs:
     test:
         runs-on: windows-latest
         env:
-            # Not used by cargo test. rust-cache hashes every CARGO* variable
-            # into its key, so this has to match windows_nightly.yml for the
-            # nightly cache to be restored.
-            CARGOKIT_CARGO_PROFILE: dist
+            # Smaller, cache-friendly test builds (as ruff, bevy, wgpu do).
+            # Incremental artifacts are useless in a cache, and debuginfo for
+            # ~550 dependencies is most of target/.
+            CARGO_INCREMENTAL: 0
+            CARGO_PROFILE_DEV_DEBUG: 0
         steps:
             - name: Checkout
               uses: actions/checkout@v7
+
+            # CARGO_HOME, RUSTUP_HOME and TEMP on D:, like the checkout.
+            - name: Move Rust and temp to D drive
+              shell: pwsh
+              run: .github/scripts/setup-dev-drive.ps1
 
             - name: Set up Rust
               uses: dtolnay/rust-toolchain@stable
@@ -38,16 +44,16 @@ jobs:
                     rustup --version
                     cargo --version
 
-            # Restores the cache saved by windows_nightly.yml (same shared-key,
-            # OS, toolchain and env). Read-only, so test builds never take the
-            # nightly's key and leave it without its cargo-installed tools.
+            # Own cache: the nightly's target/ only holds cargo-expand check
+            # output and cargokit builds elsewhere, so sharing it forced a full
+            # rebuild here. Saved from main only; PRs restore main's entry
+            # (GitHub scopes caches so PR branches can read the base branch's).
             - name: Rust Cache
               uses: Swatinem/rust-cache@v2
               with:
                 workspaces: "rust"
-                shared-key: "nightly"
-                cache-all-crates: true
-                save-if: false
+                shared-key: "test"
+                save-if: ${{ github.ref == 'refs/heads/main' }}
 
             # Same toolchain setup as windows_nightly.yml. windows-latest ships
             # LLVM in C:\Program Files\LLVM.
@@ -68,6 +74,8 @@ jobs:
                 & "$nasm\nasm.exe" -v
                 "$nasm" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
+            # Dependencies default to opt-level 3 in profile.dev (Cargo.toml).
+            # The tests run in well under a second, so compile them unoptimized.
             - name: Cargo test
-              run: cargo test --locked
+              run: cargo test --locked --config "profile.dev.package.'*'.opt-level=0"
               working-directory: rust
