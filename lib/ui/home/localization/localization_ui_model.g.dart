@@ -42,7 +42,7 @@ final class LocalizationUIModelProvider
 }
 
 String _$localizationUIModelHash() =>
-    r'a017e219f17111be08f5b42d7f7f4ca7243dcb99';
+    r'2e7783fbb2845f4afe2a1f2d1dfa2eaac8a30030';
 
 abstract class _$LocalizationUIModel extends $Notifier<LocalizationUIState> {
   LocalizationUIState build();

@@ -172,23 +172,28 @@ class LocalizationUIModel extends _$LocalizationUIModel {
     }
   }
 
+  /// Bumped by every [_loadData]; a load that is no longer the latest drops
+  /// its results, so an older request finishing last cannot overwrite a newer
+  /// one (refresh, language or install path changes can overlap).
+  int _loadGeneration = 0;
+
   Future<void> _loadData() async {
+    final generation = ++_loadGeneration;
+    bool isCurrent() => _isAlive && generation == _loadGeneration;
     _allVersionLocalizationData.clear();
     await _updateStatus();
-    if (!_isAlive) return;
+    if (!isCurrent()) return;
     await _loadCommunityInputMethodData();
-    if (!_isAlive) return;
+    if (!isCurrent()) return;
     await _loadLocalizationExtensionData();
-    if (!_isAlive) return;
+    if (!isCurrent()) return;
     _updateStateIfAlive(
       (current) => current.copyWith(apiLocalizationLoadError: null),
     );
     for (var lang in languageSupport.keys) {
-      // Read the selection after the await: the user may switch languages
-      // while the request is pending.
       try {
         final l = await Api.getScLocalizationData(lang);
-        if (!_isAlive) return;
+        if (!isCurrent()) return;
         if (lang == state.selectedLanguage) {
           final isPTU = !_scInstallPath.contains("LIVE");
           final apiLocalizationData = isPTU
@@ -206,7 +211,7 @@ class LocalizationUIModel extends _$LocalizationUIModel {
         _allVersionLocalizationData[lang] = map;
       } catch (e, s) {
         dPrint("load localization data ($lang) error: $e\n$s");
-        if (!_isAlive) return;
+        if (!isCurrent()) return;
         if (lang == state.selectedLanguage) {
           // An empty list plus the error, instead of a spinner that never ends.
           _updateStateIfAlive(
