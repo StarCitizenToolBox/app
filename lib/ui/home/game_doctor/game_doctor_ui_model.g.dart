@@ -42,7 +42,7 @@ final class HomeGameDoctorUIModelProvider
 }
 
 String _$homeGameDoctorUIModelHash() =>
-    r'90a613df7a995693b1bb631186512a5af0081ada';
+    r'ab214c895cc61381168b6a5b9ddbc40bcca7a085';
 
 abstract class _$HomeGameDoctorUIModel extends $Notifier<HomeGameDoctorState> {
   HomeGameDoctorState build();

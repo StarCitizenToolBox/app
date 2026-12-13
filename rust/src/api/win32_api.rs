@@ -26,26 +26,37 @@ pub fn send_notify(
     Ok(())
 }
 
-/// Get system memory size in GB
+/// Physical memory size in GB (fractional; callers round it for display).
+///
+/// Prefers the installed RAM recorded in SMBIOS, so a 16 GB machine reads as
+/// 16.0. Falls back to GlobalMemoryStatusEx, which excludes hardware-reserved
+/// memory (a 16 GB machine reads about 15.9) and is all some VMs report.
+/// Returns 0 when neither is available.
 #[cfg(target_os = "windows")]
-pub fn get_system_memory_size_gb() -> anyhow::Result<u64> {
+pub fn get_system_memory_size_gb() -> anyhow::Result<f64> {
     use std::mem;
-    use windows::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+    use windows::Win32::System::SystemInformation::{
+        GetPhysicallyInstalledSystemMemory, GlobalMemoryStatusEx, MEMORYSTATUSEX,
+    };
+
+    const GB: f64 = (1024u64 * 1024 * 1024) as f64;
 
     unsafe {
+        let mut installed_kb: u64 = 0;
+        if GetPhysicallyInstalledSystemMemory(&mut installed_kb).is_ok() && installed_kb > 0 {
+            return Ok(installed_kb as f64 * 1024.0 / GB);
+        }
+
         let mut mem_status: MEMORYSTATUSEX = mem::zeroed();
         mem_status.dwLength = mem::size_of::<MEMORYSTATUSEX>() as u32;
-
         GlobalMemoryStatusEx(&mut mem_status)?;
-
-        // Convert bytes to GB
-        Ok(mem_status.ullTotalPhys / (1024 * 1024 * 1024))
+        Ok(mem_status.ullTotalPhys as f64 / GB)
     }
 }
 
 #[cfg(not(target_os = "windows"))]
-pub fn get_system_memory_size_gb() -> anyhow::Result<u64> {
-    Ok(0)
+pub fn get_system_memory_size_gb() -> anyhow::Result<f64> {
+    Ok(0.0)
 }
 
 /// Get number of logical processors

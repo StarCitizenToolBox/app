@@ -7,6 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:starcitizen_doctor/api/analytics.dart';
 import 'package:starcitizen_doctor/common/eac/eac_registrar.dart';
 import 'package:starcitizen_doctor/common/helper/log_helper.dart';
+import 'package:starcitizen_doctor/common/helper/memory_requirement.dart';
 import 'package:starcitizen_doctor/common/helper/system_helper.dart';
 import 'package:starcitizen_doctor/common/rust/api/win32_api.dart' as win32;
 import 'package:starcitizen_doctor/common/utils/base_utils.dart';
@@ -42,7 +43,9 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
     BuildContext context,
     MapEntry<String, String> item,
   ) async {
-    final checkResult = List<MapEntry<String, String>>.from(state.checkResult ?? []);
+    final checkResult = List<MapEntry<String, String>>.from(
+      state.checkResult ?? [],
+    );
     state = state.copyWith(isFixing: true, isFixingString: "");
     switch (item.key) {
       case "unSupport_system":
@@ -52,11 +55,17 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
         try {
           await Directory(item.value).create(recursive: true);
           if (!context.mounted) break;
-          showToast(context, S.current.doctor_action_result_create_folder_success);
+          showToast(
+            context,
+            S.current.doctor_action_result_create_folder_success,
+          );
           checkResult.remove(item);
           state = state.copyWith(checkResult: checkResult);
         } catch (e) {
-          showToast(context, S.current.doctor_action_result_create_folder_fail(item.value, e));
+          showToast(
+            context,
+            S.current.doctor_action_result_create_folder_fail(item.value, e),
+          );
         }
         break;
       case "nvme_PhysicalBytes":
@@ -72,7 +81,10 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
         }
         break;
       case "eac_file_miss":
-        showToast(context, S.current.doctor_info_result_verify_files_with_rsi_launcher);
+        showToast(
+          context,
+          S.current.doctor_info_result_verify_files_with_rsi_launcher,
+        );
         break;
       case "eac_not_install":
         try {
@@ -102,7 +114,9 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
       case "cn_user_name":
         showToast(context, S.current.doctor_action_result_redirect_warning);
         await Future.delayed(const Duration(milliseconds: 300));
-        launchUrlString("https://jingyan.baidu.com/article/59703552a318a08fc0074021.html");
+        launchUrlString(
+          "https://jingyan.baidu.com/article/59703552a318a08fc0074021.html",
+        );
         break;
       default:
         showToast(context, S.current.doctor_action_result_issue_not_supported);
@@ -114,13 +128,19 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
   // ignore: avoid_build_context_in_providers
   Future<void> doCheck(BuildContext context) async {
     if (state.isChecking) return;
-    state = state.copyWith(isChecking: true, lastScreenInfo: S.current.doctor_action_analyzing);
+    state = state.copyWith(
+      isChecking: true,
+      lastScreenInfo: S.current.doctor_action_analyzing,
+    );
     dPrint("-------- start docker check -----");
     if (!context.mounted) return;
     try {
       await _statCheck(context);
     } catch (e) {
-      AnalyticsApi.failure("auto_scan_issues", reason: AnalyticsApi.classifyError(e));
+      AnalyticsApi.failure(
+        "auto_scan_issues",
+        reason: AnalyticsApi.classifyError(e),
+      );
       rethrow;
     }
     state = state.copyWith(isChecking: false);
@@ -142,14 +162,23 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
     await _checkEAC(context, scInstalledPath, checkResult);
     if (!context.mounted) return;
     await _checkGameRunningLog(context, scInstalledPath, checkResult);
-    AnalyticsApi.success("auto_scan_issues", label: checkResult.isEmpty ? "no_issue" : "issues_found");
+    AnalyticsApi.success(
+      "auto_scan_issues",
+      label: checkResult.isEmpty ? "no_issue" : "issues_found",
+    );
 
     if (checkResult.isEmpty) {
       final lastScreenInfo = S.current.doctor_action_result_analysis_no_issue;
       state = state.copyWith(checkResult: null, lastScreenInfo: lastScreenInfo);
     } else {
-      final lastScreenInfo = S.current.doctor_action_result_analysis_issues_found(checkResult.length.toString());
-      state = state.copyWith(checkResult: checkResult, lastScreenInfo: lastScreenInfo);
+      final lastScreenInfo = S.current
+          .doctor_action_result_analysis_issues_found(
+            checkResult.length.toString(),
+          );
+      state = state.copyWith(
+        checkResult: checkResult,
+        lastScreenInfo: lastScreenInfo,
+      );
     }
 
     if (scInstalledPath == "not_install" && (checkResult.isEmpty)) {
@@ -172,7 +201,12 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
     final info = SCLoggerHelper.getGameRunningLogInfo(logs);
     if (info != null) {
       if (info.key != "_") {
-        checkResult.add(MapEntry(S.current.doctor_action_info_game_abnormal_exit(info.key), info.value));
+        checkResult.add(
+          MapEntry(
+            S.current.doctor_action_info_game_abnormal_exit(info.key),
+            info.value,
+          ),
+        );
       } else {
         checkResult.add(
           MapEntry(
@@ -185,14 +219,19 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
   }
 
   // ignore: avoid_build_context_in_providers
-  Future _checkEAC(BuildContext context, String scInstalledPath, List<MapEntry<String, String>> checkResult) async {
+  Future _checkEAC(
+    BuildContext context,
+    String scInstalledPath,
+    List<MapEntry<String, String>> checkResult,
+  ) async {
     if (scInstalledPath == "not_install") return;
     final lastScreenInfo = S.current.doctor_action_info_checking_eac;
     state = state.copyWith(lastScreenInfo: lastScreenInfo);
 
     final eacPath = "$scInstalledPath\\EasyAntiCheat";
     final eacJsonPath = "$eacPath\\Settings.json";
-    if (!await Directory(eacPath).exists() || !await File(eacJsonPath).exists()) {
+    if (!await Directory(eacPath).exists() ||
+        !await File(eacJsonPath).exists()) {
       checkResult.add(const MapEntry("eac_file_miss", ""));
       return;
     }
@@ -225,8 +264,12 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
 
     if (!(Platform.operatingSystemVersion.contains("Windows 10") ||
         Platform.operatingSystemVersion.contains("Windows 11"))) {
-      checkResult.add(MapEntry("unSupport_system", Platform.operatingSystemVersion));
-      final lastScreenInfo = S.current.doctor_action_result_info_unsupported_os(Platform.operatingSystemVersion);
+      checkResult.add(
+        MapEntry("unSupport_system", Platform.operatingSystemVersion),
+      );
+      final lastScreenInfo = S.current.doctor_action_result_info_unsupported_os(
+        Platform.operatingSystemVersion,
+      );
       state = state.copyWith(lastScreenInfo: lastScreenInfo);
       await showToast(context, lastScreenInfo);
     }
@@ -237,13 +280,23 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
 
     // 检查 RAM
     final ramSize = await SystemHelper.getSystemMemorySizeGB();
-    if (ramSize < 16) {
-      checkResult.add(MapEntry("low_ram", "$ramSize"));
+    final ramDisplay = "${MemoryRequirement.displayGB(ramSize)}";
+    switch (MemoryRequirement.check(ramSize)) {
+      case MemoryCheckLevel.belowMinimum:
+        checkResult.add(MapEntry("low_ram", ramDisplay));
+      case MemoryCheckLevel.belowRecommended:
+        checkResult.add(MapEntry("ram_below_recommended", ramDisplay));
+      case MemoryCheckLevel.ok:
+        break;
     }
-    state = state.copyWith(lastScreenInfo: S.current.doctor_action_info_checking_install_info);
+    state = state.copyWith(
+      lastScreenInfo: S.current.doctor_action_info_checking_install_info,
+    );
     // 检查安装分区
     try {
-      final listData = await SCLoggerHelper.getGameInstallPath(await SCLoggerHelper.getLauncherLogList() ?? []);
+      final listData = await SCLoggerHelper.getGameInstallPath(
+        await SCLoggerHelper.getLauncherLogList() ?? [],
+      );
       final p = [];
       final checkedPath = [];
       for (var installPath in listData) {
@@ -267,8 +320,11 @@ class HomeGameDoctorUIModel extends _$HomeGameDoctorUIModel {
       // call check using Rust API
       for (var element in p) {
         try {
-          final physicalBytesPerSectorForPerformance = await win32.getDiskPhysicalSectorSize(driveLetter: element);
-          dPrint("disk sector info for $element: -> $physicalBytesPerSectorForPerformance");
+          final physicalBytesPerSectorForPerformance = await win32
+              .getDiskPhysicalSectorSize(driveLetter: element);
+          dPrint(
+            "disk sector info for $element: -> $physicalBytesPerSectorForPerformance",
+          );
           if (physicalBytesPerSectorForPerformance > 4096) {
             checkResult.add(MapEntry("nvme_PhysicalBytes", element));
           }

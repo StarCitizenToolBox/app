@@ -284,7 +284,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<SystemInfo> crateApiWin32ApiGetSystemInfo();
 
-  Future<BigInt> crateApiWin32ApiGetSystemMemorySizeGb();
+  Future<double> crateApiWin32ApiGetSystemMemorySizeGb();
 
   Future<void> crateApiImeHotkeyApiImeHotkeyBeginCapture();
 
@@ -2328,7 +2328,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "get_system_info", argNames: []);
 
   @override
-  Future<BigInt> crateApiWin32ApiGetSystemMemorySizeGb() {
+  Future<double> crateApiWin32ApiGetSystemMemorySizeGb() {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -2337,7 +2337,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
         },
         codec: DcoCodec(
-          decodeSuccessData: dco_decode_u_64,
+          decodeSuccessData: dco_decode_f_64,
           decodeErrorData: dco_decode_AnyhowException,
         ),
         constMeta: kCrateApiWin32ApiGetSystemMemorySizeGbConstMeta,

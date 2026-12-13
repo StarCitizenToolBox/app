@@ -41,7 +41,7 @@ final class ToolsUIModelProvider
   }
 }
 
-String _$toolsUIModelHash() => r'02fdbc7977d43f0f48620836ce1676cefb5a6a1f';
+String _$toolsUIModelHash() => r'6dffd0387f2149a3b623cff1a76ec60ba44074b3';
 
 abstract class _$ToolsUIModel extends $Notifier<ToolsUIState> {
   ToolsUIState build();
