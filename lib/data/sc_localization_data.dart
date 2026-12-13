@@ -4,6 +4,7 @@
 /// info : "简体中文半汉化（物品名称英文版）"
 /// game_channel : "PU"
 /// note : ""
+/// type_id : "CNE" (optional; otherwise parsed from versionName)
 
 class ScLocalizationData {
   ScLocalizationData({
@@ -13,6 +14,7 @@ class ScLocalizationData {
     this.info,
     this.gameChannel,
     this.note,
+    this.typeId,
   });
 
   ScLocalizationData.fromJson(dynamic json) {
@@ -22,6 +24,7 @@ class ScLocalizationData {
     info = json['info'];
     gameChannel = json['game_channel'];
     note = json['note'];
+    typeId = json['type_id'];
   }
   bool? enable;
   String? versionName;
@@ -29,6 +32,7 @@ class ScLocalizationData {
   String? info;
   String? gameChannel;
   String? note;
+  String? typeId;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -38,6 +42,7 @@ class ScLocalizationData {
     map['info'] = info;
     map['game_channel'] = gameChannel;
     map['note'] = note;
+    map['type_id'] = typeId;
     return map;
   }
 }

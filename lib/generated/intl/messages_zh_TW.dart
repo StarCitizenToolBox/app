@@ -225,177 +225,179 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m102(v0) => "已安裝：${v0}";
 
-  static String m103(v0) => "更新時間：${v0}";
+  static String m103(v0) => "社群翻譯清單載入失敗，請點擊右上角的重新整理按鈕重試。（${v0}）";
 
-  static String m104(v0) => "版本：${v0}";
+  static String m104(v0) => "更新時間：${v0}";
 
-  static String m105(v0, v1, v2, v3, v4) =>
+  static String m105(v0) => "版本：${v0}";
+
+  static String m106(v0, v1, v2, v3, v4) =>
       "區域：${v0}   玩家駕駛：${v1}   碰撞實體：${v2} \n碰撞載具: ${v3}   碰撞距離：${v4} ";
 
-  static String m106(v0, v2, v3) => "受害者ID：${v0}   \n位置：${v2}  \n區域：${v3}";
+  static String m107(v0, v2, v3) => "受害者ID：${v0}   \n位置：${v2}  \n區域：${v3}";
 
-  static String m107(v0) => "詳細資訊：${v0}";
+  static String m108(v0) => "詳細資訊：${v0}";
 
-  static String m108(v0, v1, v2, v3, v4) =>
+  static String m109(v0, v1, v2, v3, v4) =>
       "擊殺次數：${v0}   死亡次數：${v1}   自殺次數：${v2}  \n載具損壞（軟死亡）：${v3}   載具損壞（解體）：${v4}";
 
-  static String m109(v0, v1) => "模式：${v0}   用時：${v1} 秒";
+  static String m110(v0, v1) => "模式：${v0}   用時：${v1} 秒";
 
-  static String m110(v0, v1, v2) => "${v0} 小時 ${v1} 分鐘 ${v2} 秒";
+  static String m111(v0, v1, v2) => "${v0} 小時 ${v1} 分鐘 ${v2} 秒";
 
-  static String m111(v0, v1) => "玩家ID：${v0}   位置：${v1}";
+  static String m112(v0, v1) => "玩家ID：${v0}   位置：${v1}";
 
-  static String m112(v0) => "玩家 ${v0} 登入 ...";
+  static String m113(v0) => "玩家 ${v0} 登入 ...";
 
-  static String m113(v0, v1, v2, v3, v4) =>
+  static String m114(v0, v1, v2, v3, v4) =>
       "載具型號：${v0}   \n區域：${v1} \n損毀等級：${v2} （${v3}）   責任方：${v4}";
 
-  static String m114(v0) => "目前狀態：${v0}";
+  static String m115(v0) => "目前狀態：${v0}";
 
-  static String m115(v0, v1, v2) => "${v0}    最小值: ${v1} / 最大值: ${v2}";
+  static String m116(v0, v1, v2) => "${v0}    最小值: ${v1} / 最大值: ${v2}";
 
-  static String m116(v0) => "畫面調整 -> ${v0}";
+  static String m117(v0) => "畫面調整 -> ${v0}";
 
-  static String m117(v0) => "快取大小 ${v0}MB，清理工具箱下載的翻譯文件快取，不會影響已安裝的社群翻譯";
+  static String m118(v0) => "快取大小 ${v0}MB，清理工具箱下載的翻譯文件快取，不會影響已安裝的社群翻譯";
 
-  static String m118(v0) =>
+  static String m119(v0) =>
       "已設定的核心數量：${v0}   （此功能適用於首頁的工具箱快速啟動 或 工具中的RSI啟動器管理員模式，當為 0 時不啟用此功能 ）";
 
-  static String m119(v0) => "⚠ AnalyticsApi.touch(\"launch\") 錯誤: ${v0} - 繼續執行";
+  static String m120(v0) => "⚠ AnalyticsApi.touch(\"launch\") 錯誤: ${v0} - 繼續執行";
 
-  static String m120(v0) => "✗ appModel.initApp() 錯誤: ${v0}";
+  static String m121(v0) => "✗ appModel.initApp() 錯誤: ${v0}";
 
-  static String m121(v0) => "⚠ aria2cModelProvider 初始化錯誤: ${v0}";
+  static String m122(v0) => "⚠ aria2cModelProvider 初始化錯誤: ${v0}";
 
-  static String m122(v0) => "⚠ URLConf.checkHost() 錯誤: ${v0} - 繼續執行";
+  static String m123(v0) => "⚠ URLConf.checkHost() 錯誤: ${v0} - 繼續執行";
 
-  static String m123(v0) => "⚠ appModel.checkUpdate() 錯誤: ${v0} - 繼續執行";
+  static String m124(v0) => "⚠ appModel.checkUpdate() 錯誤: ${v0} - 繼續執行";
 
-  static String m124(v0) => "[診斷] 關閉 Hive boxes 失敗: ${v0}";
+  static String m125(v0) => "[診斷] 關閉 Hive boxes 失敗: ${v0}";
 
-  static String m125(v0) => "[診斷] 資料庫目錄不存在: ${v0}";
+  static String m126(v0) => "[診斷] 資料庫目錄不存在: ${v0}";
 
-  static String m126(v0) => "[診斷] 正在刪除資料庫目錄: ${v0}";
+  static String m127(v0) => "[診斷] 正在刪除資料庫目錄: ${v0}";
 
-  static String m127(v0) => "[診斷] ${v0}";
+  static String m128(v0) => "[診斷] ${v0}";
 
-  static String m128(v0) => "診斷模式 - Step ${v0}";
+  static String m129(v0) => "診斷模式 - Step ${v0}";
 
-  static String m129(v0) => "✗ Hive.openBox(\"app_conf\") 錯誤: ${v0}";
+  static String m130(v0) => "✗ Hive.openBox(\"app_conf\") 錯誤: ${v0}";
 
-  static String m130(v0) => "[${v0}] ⚠ 日誌檔案不存在";
+  static String m131(v0) => "[${v0}] ⚠ 日誌檔案不存在";
 
-  static String m131(v0) => "[${v0}] --- 日誌讀取完成 (顯示最後1000行) ---";
+  static String m132(v0) => "[${v0}] --- 日誌讀取完成 (顯示最後1000行) ---";
 
-  static String m132(v0, v1) => "[${v0}] ✗ 讀取日誌失敗: ${v1}";
+  static String m133(v0, v1) => "[${v0}] ✗ 讀取日誌失敗: ${v1}";
 
-  static String m133(v0) => "[診斷] 重置資料庫失敗: ${v0}";
+  static String m134(v0) => "[診斷] 重置資料庫失敗: ${v0}";
 
-  static String m134(v0) => "[${v0}] 開始初始化...";
+  static String m135(v0) => "[${v0}] 開始初始化...";
 
-  static String m135(v0) => "[${v0}] --- 開始讀取完整日誌檔案 ---";
+  static String m136(v0) => "[${v0}] --- 開始讀取完整日誌檔案 ---";
 
-  static String m136(v0) => "清理失敗，請手動移除，檔案位置：${v0}";
+  static String m137(v0) => "清理失敗，請手動移除，檔案位置：${v0}";
 
-  static String m137(v0) => "出現錯誤：${v0}";
+  static String m138(v0) => "出現錯誤：${v0}";
 
-  static String m138(v0) => "初始化失敗，請截圖報告給開發者。${v0}";
+  static String m139(v0) => "初始化失敗，請截圖報告給開發者。${v0}";
 
-  static String m139(v0) =>
+  static String m140(v0) =>
       "若您使用 nvme 補丁出現問題，請執行此工具。（可能導致遊戲 安裝/更新 無法使用。）\n\n目前補丁狀態：${v0}";
 
-  static String m140(v0) => "使用星際公民中文百科提供的分流下載服務，可用於下載或修復 p4k。 \n版本資訊：${v0}";
+  static String m141(v0) => "使用星際公民中文百科提供的分流下載服務，可用於下載或修復 p4k。 \n版本資訊：${v0}";
 
-  static String m141(v0) =>
+  static String m142(v0) =>
       "在某些情況下 RSI啟動器 的 log 文件會損壞，導致無法完成問題掃描，使用此工具清理損壞的 log 文件。\n\n目前日誌檔案大小：${v0} MB";
 
-  static String m142(v0) => "若遊戲畫面出現異常或版本更新後可使用此工具清除著色器快取 \n\n快取大小：${v0} MB";
+  static String m143(v0) => "若遊戲畫面出現異常或版本更新後可使用此工具清除著色器快取 \n\n快取大小：${v0} MB";
 
-  static String m143(v0, v1, v2, v3, v4) =>
+  static String m144(v0, v1, v2, v3, v4) =>
       "系統：${v0}\n\n處理器：${v1}\n\n記憶體：${v2}GB\n\n顯示卡：\n${v3}\n\n硬碟：\n${v4}\n\n";
 
-  static String m146(v0) => "處理失敗！：${v0}";
+  static String m147(v0) => "處理失敗！：${v0}";
 
-  static String m147(v0) => "讀取啟動器資訊失敗：${v0}";
+  static String m148(v0) => "讀取啟動器資訊失敗：${v0}";
 
-  static String m148(v0) => "補丁狀態：${v0}";
+  static String m149(v0) => "補丁狀態：${v0}";
 
-  static String m149(v0) => "啟動器內部版本資訊：${v0}";
+  static String m150(v0) => "啟動器內部版本資訊：${v0}";
 
-  static String m155(v0) => "音訊解碼失敗：${v0}";
+  static String m156(v0) => "音訊解碼失敗：${v0}";
 
-  static String m156(v0) => "音訊預覽失敗：${v0}";
+  static String m157(v0) => "音訊預覽失敗：${v0}";
 
-  static String m157(v0) => "只能跳到已緩衝區域（目前已緩衝 ${v0}s）";
+  static String m158(v0) => "只能跳到已緩衝區域（目前已緩衝 ${v0}s）";
 
-  static String m159(v0, v1) => "匯出完成，成功 ${v0} 個，跳過 ${v1} 個";
+  static String m160(v0, v1) => "匯出完成，成功 ${v0} 個，跳過 ${v1} 個";
 
-  static String m160(v0) => "匯出完成，共 ${v0} 個文件";
+  static String m161(v0) => "匯出完成，共 ${v0} 個文件";
 
-  static String m164(v0) => "${v0}\n(來自緩存)";
+  static String m165(v0) => "${v0}\n(來自緩存)";
 
-  static String m165(v0, v1) => "${v0}\n還有 ${v1} 個失敗檔案已跳過";
+  static String m166(v0, v1) => "${v0}\n還有 ${v1} 個失敗檔案已跳過";
 
-  static String m166(v0) => "打開文件：${v0}";
+  static String m167(v0) => "打開文件：${v0}";
 
-  static String m167(v0, v1) => "載入完畢：${v0} 個文件，用時：${v1} ms";
+  static String m168(v0, v1) => "載入完畢：${v0} 個文件，用時：${v1} ms";
 
-  static String m168(v0) => "讀取文件：${v0} ...";
+  static String m169(v0) => "讀取文件：${v0} ...";
 
-  static String m169(v0, v1) => "正在處理文件 (${v0}/${v1}) ...";
+  static String m170(v0, v1) => "正在處理文件 (${v0}/${v1}) ...";
 
-  static String m170(v0) => "未知文件類型\n${v0}";
+  static String m171(v0) => "未知文件類型\n${v0}";
 
-  static String m171(v0, v1) => "進度: ${v0}/${v1}";
+  static String m172(v0, v1) => "進度: ${v0}/${v1}";
 
-  static String m172(v0) =>
+  static String m173(v0) =>
       "目前 WEM 編碼不受內建解碼支援（format=0x${v0}）。\n目前版本支援 PCM (0x0001) 和 Wwise Vorbis (0xFFFF) 的 WEM 預覽。";
 
-  static String m173(v0) => "P4K 查看器 -> ${v0}";
+  static String m174(v0) => "P4K 查看器 -> ${v0}";
 
-  static String m174(v0) => "登入了 ${v0} 次";
+  static String m175(v0) => "登入了 ${v0} 次";
 
-  static String m175(v0) => "共檢測到 ${v0} 個帳號";
+  static String m176(v0) => "共檢測到 ${v0} 個帳號";
 
-  static String m176(year) => "查看您在${year}年的星際公民遊玩統計，數據來自本地 log ，請確保在常用電腦上查看。";
+  static String m177(year) => "查看您在${year}年的星際公民遊玩統計，數據來自本地 log ，請確保在常用電腦上查看。";
 
-  static String m177(year) => "${year} 年度報告（限時）";
+  static String m178(year) => "${year} 年度報告（限時）";
 
-  static String m178(v0, v1, v2, v3) => "${v0}月${v1}日 - ${v2}月${v3}日";
+  static String m179(v0, v1, v2, v3) => "${v0}月${v1}日 - ${v2}月${v3}日";
 
-  static String m179(v0, v1) => "${v0} 小時 ${v1} 分鐘";
+  static String m180(v0, v1) => "${v0} 小時 ${v1} 分鐘";
 
-  static String m180(v0) => "${v0} 分鐘";
+  static String m181(v0) => "${v0} 分鐘";
 
-  static String m181(v0, v1) => "您在清晨 ${v0} 月 ${v1} 日開始了星際之旅";
+  static String m182(v0, v1) => "您在清晨 ${v0} 月 ${v1} 日開始了星際之旅";
 
-  static String m182(v0, v1) => "深夜 ${v0} 月 ${v1} 日還在探索宇宙";
+  static String m183(v0, v1) => "深夜 ${v0} 月 ${v1} 日還在探索宇宙";
 
-  static String m183(v0) => "${v0} 次";
+  static String m184(v0) => "${v0} 次";
 
-  static String m184(v0) => "${v0}月";
+  static String m185(v0) => "${v0}月";
 
-  static String m185(v0) => "僅啟動 ${v0} 次";
+  static String m186(v0) => "僅啟動 ${v0} 次";
 
-  static String m186(v0) => "啟動了 ${v0} 次";
+  static String m187(v0) => "啟動了 ${v0} 次";
 
-  static String m187(v0) => "${v0} 小時";
+  static String m188(v0) => "${v0} 小時";
 
-  static String m188(v0, v1) => "${v0}月${v1}日";
+  static String m189(v0, v1) => "${v0}月${v1}日";
 
-  static String m189(year) => "${year} 年，我們一起在星際公民中\n創造了無數精彩回憶";
+  static String m190(year) => "${year} 年，我們一起在星際公民中\n創造了無數精彩回憶";
 
-  static String m190(nextYear) => "期待 ${nextYear} 年繼續與您相伴！";
+  static String m191(nextYear) => "期待 ${nextYear} 年繼續與您相伴！";
 
-  static String m191(year) => "星際公民 ${year} 年度報告";
+  static String m192(year) => "星際公民 ${year} 年度報告";
 
-  static String m192(v0) => "炸了 ${v0} 次";
+  static String m193(v0) => "炸了 ${v0} 次";
 
-  static String m193(v0) => "駕駛了 ${v0} 次";
+  static String m194(v0) => "駕駛了 ${v0} 次";
 
-  static String m194(v0) => "查看全部 ${v0} 個載具";
+  static String m195(v0) => "查看全部 ${v0} 個載具";
 
-  static String m195(year) => "${year} 年度報告";
+  static String m196(year) => "${year} 年度報告";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1479,6 +1481,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "localization_info_language": MessageLookupByLibrary.simpleMessage(
       "語言：   ",
     ),
+    "localization_info_list_load_failed": m103,
     "localization_info_machine_translation_warning":
         MessageLookupByLibrary.simpleMessage(
           "您目前正在使用遊戲內建翻譯文件，官方內建文件截止至 3.21.0 都是機器翻譯，建議安裝下方提供的社群翻譯或是來自其他來源的社群翻譯文件。",
@@ -1496,8 +1499,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "localization_info_unavailable": MessageLookupByLibrary.simpleMessage(
       "無法使用",
     ),
-    "localization_info_update_time": m103,
-    "localization_info_version_number": m104,
+    "localization_info_update_time": m104,
+    "localization_info_version_number": m105,
     "log_analyze_game_log_current": MessageLookupByLibrary.simpleMessage(
       "Game.log (當前)",
     ),
@@ -1508,12 +1511,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "log_analyze_select_log_file": MessageLookupByLibrary.simpleMessage(
       "選擇日誌文件",
     ),
-    "log_analyzer_collision_details": m105,
-    "log_analyzer_death_details": m106,
+    "log_analyzer_collision_details": m106,
+    "log_analyzer_death_details": m107,
     "log_analyzer_description": MessageLookupByLibrary.simpleMessage(
       "分析您的遊玩記錄 （登入、死亡、擊殺 等資訊）",
     ),
-    "log_analyzer_details_info": m107,
+    "log_analyzer_details_info": m108,
     "log_analyzer_disintegration": MessageLookupByLibrary.simpleMessage("解體"),
     "log_analyzer_filter_account_related": MessageLookupByLibrary.simpleMessage(
       "帳戶相關",
@@ -1547,9 +1550,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "log_analyzer_game_loading": MessageLookupByLibrary.simpleMessage("遊戲載入"),
     "log_analyzer_game_start": MessageLookupByLibrary.simpleMessage("遊戲啟動"),
-    "log_analyzer_kill_death_suicide_count": m108,
+    "log_analyzer_kill_death_suicide_count": m109,
     "log_analyzer_kill_summary": MessageLookupByLibrary.simpleMessage("擊殺總結"),
-    "log_analyzer_mode_loading_time": m109,
+    "log_analyzer_mode_loading_time": m110,
     "log_analyzer_no_crash_detected": MessageLookupByLibrary.simpleMessage(
       "未檢測到遊戲崩潰資訊",
     ),
@@ -1559,9 +1562,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "log_analyzer_one_click_diagnosis_header":
         MessageLookupByLibrary.simpleMessage("----- 工具箱疑難排解 -----"),
     "log_analyzer_play_time": MessageLookupByLibrary.simpleMessage("遊玩時長"),
-    "log_analyzer_play_time_format": m110,
-    "log_analyzer_player_location": m111,
-    "log_analyzer_player_login": m112,
+    "log_analyzer_play_time_format": m111,
+    "log_analyzer_player_location": m112,
+    "log_analyzer_player_login": m113,
     "log_analyzer_search_placeholder": MessageLookupByLibrary.simpleMessage(
       "輸入關鍵字搜索內容",
     ),
@@ -1570,7 +1573,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "log_analyzer_soft_death": MessageLookupByLibrary.simpleMessage("軟死亡"),
     "log_analyzer_title": MessageLookupByLibrary.simpleMessage("log 分析器"),
-    "log_analyzer_vehicle_damage_details": m113,
+    "log_analyzer_vehicle_damage_details": m114,
     "log_analyzer_view_local_inventory": MessageLookupByLibrary.simpleMessage(
       "查看本地庫存",
     ),
@@ -1609,7 +1612,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "performance_action_super": MessageLookupByLibrary.simpleMessage("極高"),
     "performance_info_applied": MessageLookupByLibrary.simpleMessage("已套用"),
-    "performance_info_current_status": m114,
+    "performance_info_current_status": m115,
     "performance_info_delete_config_file": MessageLookupByLibrary.simpleMessage(
       "刪除配置檔案...",
     ),
@@ -1623,7 +1626,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "此功能對改善因 GPU 造成的瓶頸，但對於因 CPU 造成瓶頸的裝置可能引發負面效果，如果您 GPU 性能強勁，可以嘗試更改為更高的畫質來獲得更高的 GPU 使用率並改善畫面表現。",
         ),
     "performance_info_graphics": MessageLookupByLibrary.simpleMessage("圖形"),
-    "performance_info_min_max_values": m115,
+    "performance_info_min_max_values": m116,
     "performance_info_not_applied": MessageLookupByLibrary.simpleMessage("未套用"),
     "performance_info_shader_clearing_warning":
         MessageLookupByLibrary.simpleMessage(
@@ -1782,7 +1785,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "performance_json_text_water_info": MessageLookupByLibrary.simpleMessage(
       "各種水的等級",
     ),
-    "performance_title_performance_optimization": m116,
+    "performance_title_performance_optimization": m117,
     "setting_action_clear_translation_file_cache":
         MessageLookupByLibrary.simpleMessage("清理翻譯文件快取"),
     "setting_action_create_desktop_shortcut":
@@ -1795,7 +1798,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "setting_action_info_autofill_data_cleared":
         MessageLookupByLibrary.simpleMessage("已清理自動輸入資料"),
-    "setting_action_info_cache_clearing_info": m117,
+    "setting_action_info_cache_clearing_info": m118,
     "setting_action_info_clear_cache_warning":
         MessageLookupByLibrary.simpleMessage("這不會影響已安裝的社群翻譯。"),
     "setting_action_info_confirm_clear_cache":
@@ -1840,7 +1843,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "setting_action_reset_auto_password_fill":
         MessageLookupByLibrary.simpleMessage("重設自動密碼輸入"),
-    "setting_action_set_core_count": m118,
+    "setting_action_set_core_count": m119,
     "setting_action_set_game_file": MessageLookupByLibrary.simpleMessage(
       "變更遊戲文件 （StarCitizen.exe）",
     ),
@@ -1893,39 +1896,39 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_analytics_done": MessageLookupByLibrary.simpleMessage(
       "✓ AnalyticsApi.touch(\"launch\") 完成",
     ),
-    "splash_analytics_error": m119,
+    "splash_analytics_error": m120,
     "splash_analytics_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ AnalyticsApi.touch() 超時 (10秒) - 繼續執行",
     ),
     "splash_app_init_done": MessageLookupByLibrary.simpleMessage(
       "✓ appModel.initApp() 完成",
     ),
-    "splash_app_init_error": m120,
+    "splash_app_init_error": m121,
     "splash_app_init_timeout": MessageLookupByLibrary.simpleMessage(
       "✗ appModel.initApp() 超時 (10秒)",
     ),
     "splash_aria2c_done": MessageLookupByLibrary.simpleMessage(
       "✓ aria2cModelProvider 初始化完成",
     ),
-    "splash_aria2c_error": m121,
+    "splash_aria2c_error": m122,
     "splash_check_host_done": MessageLookupByLibrary.simpleMessage(
       "✓ URLConf.checkHost() 完成",
     ),
-    "splash_check_host_error": m122,
+    "splash_check_host_error": m123,
     "splash_check_host_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ URLConf.checkHost() 超時 (10秒) - 繼續執行",
     ),
     "splash_check_update_done": MessageLookupByLibrary.simpleMessage(
       "✓ appModel.checkUpdate() 完成",
     ),
-    "splash_check_update_error": m123,
+    "splash_check_update_error": m124,
     "splash_check_update_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ appModel.checkUpdate() 超時 (10秒) - 繼續執行",
     ),
     "splash_check_version": MessageLookupByLibrary.simpleMessage(
       "檢查 splash_alert_info_version...",
     ),
-    "splash_close_hive_failed": m124,
+    "splash_close_hive_failed": m125,
     "splash_context_unmounted": MessageLookupByLibrary.simpleMessage(
       "✗ Context 已卸載",
     ),
@@ -1939,16 +1942,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "✗ Context 已卸載，無法導航",
     ),
     "splash_db_deleted": MessageLookupByLibrary.simpleMessage("[診斷] 資料庫目錄已刪除"),
-    "splash_db_not_exist": m125,
+    "splash_db_not_exist": m126,
     "splash_db_reset_done": MessageLookupByLibrary.simpleMessage(
       "[診斷] 資料庫重置完成，準備退出應用",
     ),
     "splash_db_reset_msg": MessageLookupByLibrary.simpleMessage(
       "資料庫已重置，應用將退出。請重新啟動應用。",
     ),
-    "splash_deleting_db": m126,
-    "splash_diagnostic_log": m127,
-    "splash_diagnostic_mode": m128,
+    "splash_deleting_db": m127,
+    "splash_diagnostic_log": m128,
+    "splash_diagnostic_mode": m129,
     "splash_error": MessageLookupByLibrary.simpleMessage("錯誤"),
     "splash_exec_analytics": MessageLookupByLibrary.simpleMessage(
       "執行 AnalyticsApi.touch(\"launch\")...",
@@ -1971,7 +1974,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_hive_done": MessageLookupByLibrary.simpleMessage(
       "✓ Hive.openBox(\"app_conf\") 完成",
     ),
-    "splash_hive_error": m129,
+    "splash_hive_error": m130,
     "splash_hive_timeout": MessageLookupByLibrary.simpleMessage(
       "✗ Hive.openBox(\"app_conf\") 超時 (10秒)",
     ),
@@ -1981,23 +1984,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_init_task_status": MessageLookupByLibrary.simpleMessage(
       "初始化任務執行情況：",
     ),
-    "splash_log_not_exist": m130,
-    "splash_log_read_done": m131,
+    "splash_log_not_exist": m131,
+    "splash_log_read_done": m132,
     "splash_open_hive_box": MessageLookupByLibrary.simpleMessage(
       "開啟 Hive app_conf box...",
     ),
     "splash_read_full_log": MessageLookupByLibrary.simpleMessage("讀取完整日誌"),
-    "splash_read_log_failed": m132,
+    "splash_read_log_failed": m133,
     "splash_reset_database": MessageLookupByLibrary.simpleMessage("重置資料庫"),
-    "splash_reset_db_failed": m133,
+    "splash_reset_db_failed": m134,
     "splash_show_agreement": MessageLookupByLibrary.simpleMessage(
       "需要顯示使用者協議對話框...",
     ),
     "splash_show_free_software_notice": MessageLookupByLibrary.simpleMessage(
       "需要顯示免費軟體聲明對話框...",
     ),
-    "splash_start_init": m134,
-    "splash_start_read_log": m135,
+    "splash_start_init": m135,
+    "splash_start_read_log": m136,
     "splash_step0_done": MessageLookupByLibrary.simpleMessage(
       "--- Step 0 完成，進入 Step 1 ---",
     ),
@@ -2062,13 +2065,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_cleanup_complete": MessageLookupByLibrary.simpleMessage(
       "清理完畢，請完成一次安裝 / 遊戲啟動 操作。",
     ),
-    "tools_action_info_cleanup_failed": m136,
+    "tools_action_info_cleanup_failed": m137,
     "tools_action_info_config_file_not_exist":
         MessageLookupByLibrary.simpleMessage("配置檔案不存在，請嘗試執行一次遊戲"),
     "tools_action_info_eac_file_removed": MessageLookupByLibrary.simpleMessage(
       "已為您移除 EAC 文件，接下來將為您打開 RSI 啟動器，請點擊主界面版本號旁的齒輪圖標，進入後選擇 VERIFY 重新安裝 EAC。",
     ),
-    "tools_action_info_error_occurred": m137,
+    "tools_action_info_error_occurred": m138,
     "tools_action_info_fix_success_restart":
         MessageLookupByLibrary.simpleMessage(
           "修復成功，請嘗試重新啟動電腦後繼續安裝遊戲！ 若登錄檔修改操作導致其他軟體出現相容問題，請使用 工具 中的 NVME 登錄檔清理。",
@@ -2079,7 +2082,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "將 IP 資訊寫入 Hosts 文件，解決部分地區的 DNS 汙染導致無法登入官網等問題。\n該功能正在進行第一階段測試，遇到問題請及時回饋。",
         ),
-    "tools_action_info_init_failed": m138,
+    "tools_action_info_init_failed": m139,
     "tools_action_info_log_file_not_exist":
         MessageLookupByLibrary.simpleMessage(
           "日誌檔案不存在，請嘗試進行一次遊戲啟動或遊戲安裝，並退出啟動器，若無法解決問題，請嘗試將啟動器更新至最新版本！",
@@ -2092,7 +2095,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_not_installed": MessageLookupByLibrary.simpleMessage(
       "未安裝",
     ),
-    "tools_action_info_nvme_patch_issue": m139,
+    "tools_action_info_nvme_patch_issue": m140,
     "tools_action_info_one_key_close_lens_shake":
         MessageLookupByLibrary.simpleMessage(
           "關閉遊戲內鏡頭晃動效果以便進行攝影。\n\n @拉邦那 Lapernum 提供參數資訊。",
@@ -2101,7 +2104,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("已經有一個p4k下載任務正在進行中，請前往下載管理器查看！"),
     "tools_action_info_p4k_download_repair_deprecation":
         MessageLookupByLibrary.simpleMessage("即將停用：請改用首頁的「遊戲下載器 / 更新器」功能。"),
-    "tools_action_info_p4k_download_repair_tip": m140,
+    "tools_action_info_p4k_download_repair_tip": m141,
     "tools_action_info_p4k_file_description":
         MessageLookupByLibrary.simpleMessage(
           "P4k 是星際公民的核心遊戲文件，高達 100GB+，工具箱提供的離線下載是為了幫助一些p4k文件下載慢到不行的使用者 或用於修復官方啟動器無法修復的 p4k 文件。\n\n接下來會跳出視窗詢問您儲存位置（可以選擇星際公民資料夾也可以選擇別處），下載完成後請確保 P4K 資料夾位於 LIVE 資料夾內，之後使用星際公民啟動器校驗更新即可。",
@@ -2117,7 +2120,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "tools_action_info_rsi_launcher_directory_not_found":
         MessageLookupByLibrary.simpleMessage("未找到 RSI 啟動器目錄，請您嘗試手動操作。"),
-    "tools_action_info_rsi_launcher_log_issue": m141,
+    "tools_action_info_rsi_launcher_log_issue": m142,
     "tools_action_info_rsi_launcher_not_found":
         MessageLookupByLibrary.simpleMessage("未找到 RSI 啟動器，請嘗試重新安裝，或在設定中手動新增。"),
     "tools_action_info_rsi_launcher_running_warning":
@@ -2125,12 +2128,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_run_rsi_as_admin": MessageLookupByLibrary.simpleMessage(
       "以管理員身份執行RSI啟動器，可能會解決一些問題。\n\n若設定了 E-Core 核心忽略參數，也會在此套用。",
     ),
-    "tools_action_info_shader_cache_issue": m142,
+    "tools_action_info_shader_cache_issue": m143,
     "tools_action_info_star_citizen_not_found":
         MessageLookupByLibrary.simpleMessage(
           "未找到星際公民遊戲安裝位置，請至少完成一次遊戲啟動操作 或在設定中手動新增。",
         ),
-    "tools_action_info_system_info_content": m143,
+    "tools_action_info_system_info_content": m144,
     "tools_action_info_system_info_title": MessageLookupByLibrary.simpleMessage(
       "系統資訊",
     ),
@@ -2196,7 +2199,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_info_game_install_location": MessageLookupByLibrary.simpleMessage(
       "遊戲安裝位置：  ",
     ),
-    "tools_info_processing_failed": m146,
+    "tools_info_processing_failed": m147,
     "tools_info_rsi_launcher_location": MessageLookupByLibrary.simpleMessage(
       "RSI啟動器位置：",
     ),
@@ -2216,13 +2219,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_rsi_launcher_enhance_msg_error_get_launcher_info_error":
         MessageLookupByLibrary.simpleMessage("讀取啟動器資訊失敗！"),
     "tools_rsi_launcher_enhance_msg_error_get_launcher_info_error_with_args":
-        m147,
+        m148,
     "tools_rsi_launcher_enhance_msg_error_launcher_notfound":
         MessageLookupByLibrary.simpleMessage("未找到 RSI 啟動器"),
-    "tools_rsi_launcher_enhance_msg_patch_status": m148,
+    "tools_rsi_launcher_enhance_msg_patch_status": m149,
     "tools_rsi_launcher_enhance_msg_uninstall":
         MessageLookupByLibrary.simpleMessage("* 如需移除增強補丁，請覆蓋安裝 RSI 啟動器。"),
-    "tools_rsi_launcher_enhance_msg_version": m149,
+    "tools_rsi_launcher_enhance_msg_version": m150,
     "tools_rsi_launcher_enhance_note_msg": MessageLookupByLibrary.simpleMessage(
       "RSI 啟動器增強是一項社群功能，它會在您的電腦上解包 \"RSI Launcher\" 並加入額外的增強功能，具體使用哪些功能由您決定。\n\n目前，官方（CIG）僅許可我們進行多語言操作，啟動器下載增強是我們認為有用的額外功能，違反cig使用者協議（https://robertsspaceindustries.com/eula）可能導致帳號被封禁等嚴重後果，是否啟用由您自己決定，我們不對可能產生的後果（遊戲損壞，帳號封禁等）承擔任何責任。\n\n對於啟動器的修改內容，我們開源於：https://github.com/StarCitizenToolBox/RSILauncherEnhance，如有需要，您可自行查閱。\n\n如果您因為任何原因需要取消此增強補丁，請直接覆蓋安裝官方啟動器。",
     ),
@@ -2262,15 +2265,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_after_a_certain_day": MessageLookupByLibrary.simpleMessage(
       "某日之後",
     ),
-    "tools_unp4k_audio_decoding_failed": m155,
-    "tools_unp4k_audio_preview_failed": m156,
+    "tools_unp4k_audio_decoding_failed": m156,
+    "tools_unp4k_audio_preview_failed": m157,
     "tools_unp4k_audio_preview_failed_no_playable_file_found":
         MessageLookupByLibrary.simpleMessage("音訊預覽失敗：未找到可播放文件"),
     "tools_unp4k_batch_export": MessageLookupByLibrary.simpleMessage("批量導出"),
     "tools_unp4k_batch_export_options": MessageLookupByLibrary.simpleMessage(
       "批量匯出選項",
     ),
-    "tools_unp4k_can_only_jump_to_buffered_areas_currently_buffered_s": m157,
+    "tools_unp4k_can_only_jump_to_buffered_areas_currently_buffered_s": m158,
     "tools_unp4k_clear": MessageLookupByLibrary.simpleMessage("清除"),
     "tools_unp4k_common_formats": MessageLookupByLibrary.simpleMessage("常見格式"),
     "tools_unp4k_confirm_return": MessageLookupByLibrary.simpleMessage("確認返回"),
@@ -2295,8 +2298,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tools_unp4k_do_you_need_to_reload_p4k_after_exiting_are_you_sure_you_want_to":
         MessageLookupByLibrary.simpleMessage("退出後需要重新載入 P4K，確認返回首頁嗎？"),
-    "tools_unp4k_export_completed_successfully_skipped": m159,
-    "tools_unp4k_export_completed_total_files": m160,
+    "tools_unp4k_export_completed_successfully_skipped": m160,
+    "tools_unp4k_export_completed_total_files": m161,
     "tools_unp4k_export_directly_by_file_name_when_single_file_is_selected_the_fi":
         MessageLookupByLibrary.simpleMessage("直接按檔案名稱匯出；單一檔案時將直接選擇儲存檔案。"),
     "tools_unp4k_export_wav": MessageLookupByLibrary.simpleMessage("導出 WAV"),
@@ -2305,7 +2308,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_file_browser": MessageLookupByLibrary.simpleMessage("文件瀏覽器"),
     "tools_unp4k_finish": MessageLookupByLibrary.simpleMessage("完成！"),
     "tools_unp4k_finish_2": MessageLookupByLibrary.simpleMessage("結束"),
-    "tools_unp4k_from_cache": m164,
+    "tools_unp4k_from_cache": m165,
     "tools_unp4k_global_search": MessageLookupByLibrary.simpleMessage("全域搜尋"),
     "tools_unp4k_greater_than": MessageLookupByLibrary.simpleMessage("大於"),
     "tools_unp4k_include_original_path_when_exporting":
@@ -2322,24 +2325,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_missing_runtime_info": MessageLookupByLibrary.simpleMessage(
       "使用此功能需安裝 .NET8 運行庫，請點擊下方按鈕下載安裝，安裝成功後重新打開此頁面即可繼續使用。",
     ),
-    "tools_unp4k_more_failed_files_skipped": m165,
+    "tools_unp4k_more_failed_files_skipped": m166,
     "tools_unp4k_msg_init": MessageLookupByLibrary.simpleMessage("初始化中..."),
-    "tools_unp4k_msg_open_file": m166,
-    "tools_unp4k_msg_read_completed": m167,
-    "tools_unp4k_msg_read_file": m168,
+    "tools_unp4k_msg_open_file": m167,
+    "tools_unp4k_msg_read_completed": m168,
+    "tools_unp4k_msg_read_file": m169,
     "tools_unp4k_msg_reading": MessageLookupByLibrary.simpleMessage(
       "正在讀取P4K 文件 ...",
     ),
     "tools_unp4k_msg_reading2": MessageLookupByLibrary.simpleMessage(
       "正在處理文件 ...",
     ),
-    "tools_unp4k_msg_reading3": m169,
-    "tools_unp4k_msg_unknown_file_type": m170,
+    "tools_unp4k_msg_reading3": m170,
+    "tools_unp4k_msg_unknown_file_type": m171,
     "tools_unp4k_music_browser": MessageLookupByLibrary.simpleMessage("音樂瀏覽器"),
     "tools_unp4k_no_limit": MessageLookupByLibrary.simpleMessage("不限"),
     "tools_unp4k_play_automatically_when_switching_music":
         MessageLookupByLibrary.simpleMessage("切換音樂時自動播放"),
-    "tools_unp4k_progress": m171,
+    "tools_unp4k_progress": m172,
     "tools_unp4k_return_to_homepage": MessageLookupByLibrary.simpleMessage(
       "回首頁",
     ),
@@ -2368,11 +2371,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_the_audio_stream_has_expired_please_reopen_the_audio":
         MessageLookupByLibrary.simpleMessage("音訊串流已失效，請重新開啟該音訊。"),
     "tools_unp4k_the_current_wem_encoding_is_not_supported_by_the_built_in_decodi":
-        m172,
+        m173,
     "tools_unp4k_there_is_no_convertible_format_in_the_current_selection_and_the":
         MessageLookupByLibrary.simpleMessage("目前選擇中沒有可轉換格式，將按原始文件匯出。"),
     "tools_unp4k_time_range": MessageLookupByLibrary.simpleMessage("時間範圍"),
-    "tools_unp4k_title": m173,
+    "tools_unp4k_title": m174,
     "tools_unp4k_view_file": MessageLookupByLibrary.simpleMessage("單擊文件以預覽"),
     "tools_unp4k_wav_export_failed": MessageLookupByLibrary.simpleMessage(
       "WAV 匯出失敗",
@@ -2400,7 +2403,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("總邀請數："),
     "webview_localization_unfinished_invitations":
         MessageLookupByLibrary.simpleMessage("未完成的邀請"),
-    "yearly_report_account_count": m174,
+    "yearly_report_account_count": m175,
     "yearly_report_account_expand": MessageLookupByLibrary.simpleMessage(
       "查看全部帳號",
     ),
@@ -2408,12 +2411,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "最常使用的帳號",
     ),
     "yearly_report_account_title": MessageLookupByLibrary.simpleMessage("帳號統計"),
-    "yearly_report_account_total": m175,
+    "yearly_report_account_total": m176,
     "yearly_report_analyzing_logs": MessageLookupByLibrary.simpleMessage(
       "正在分析遊戲日誌數據",
     ),
-    "yearly_report_card_desc": m176,
-    "yearly_report_card_title": m177,
+    "yearly_report_card_desc": m177,
+    "yearly_report_card_title": m178,
     "yearly_report_crash_desc": MessageLookupByLibrary.simpleMessage(
       "今年遊戲不太穩定的時刻",
     ),
@@ -2425,13 +2428,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "運氣不錯！",
     ),
     "yearly_report_crash_title": MessageLookupByLibrary.simpleMessage("遊戲崩潰次數"),
-    "yearly_report_date_range": m178,
+    "yearly_report_date_range": m179,
     "yearly_report_disclaimer": MessageLookupByLibrary.simpleMessage(
       "數據使用您的本地日誌生成，不會發送到任何第三方。因跨版本 Log 改動較大，數據可能不完整，僅供娛樂。",
     ),
-    "yearly_report_duration_hours_minutes": m179,
-    "yearly_report_duration_minutes": m180,
-    "yearly_report_earliest_play_desc": m181,
+    "yearly_report_duration_hours_minutes": m180,
+    "yearly_report_duration_minutes": m181,
+    "yearly_report_earliest_play_desc": m182,
     "yearly_report_earliest_play_title": MessageLookupByLibrary.simpleMessage(
       "最早的一次遊玩",
     ),
@@ -2451,7 +2454,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "yearly_report_kd_suicide": MessageLookupByLibrary.simpleMessage("自殺"),
     "yearly_report_kd_title": MessageLookupByLibrary.simpleMessage("擊殺統計"),
-    "yearly_report_latest_play_desc": m182,
+    "yearly_report_latest_play_desc": m183,
     "yearly_report_latest_play_title": MessageLookupByLibrary.simpleMessage(
       "最晚的一次遊玩",
     ),
@@ -2464,7 +2467,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_launch_count_title": MessageLookupByLibrary.simpleMessage(
       "遊戲啟動次數",
     ),
-    "yearly_report_launch_count_value": m183,
+    "yearly_report_launch_count_value": m184,
     "yearly_report_location_frequent": MessageLookupByLibrary.simpleMessage(
       "常去的地點",
     ),
@@ -2477,11 +2480,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_location_title": MessageLookupByLibrary.simpleMessage(
       "地點統計",
     ),
-    "yearly_report_month_format": m184,
+    "yearly_report_month_format": m185,
     "yearly_report_monthly_least": MessageLookupByLibrary.simpleMessage("遊玩最少"),
-    "yearly_report_monthly_least_count": m185,
+    "yearly_report_monthly_least_count": m186,
     "yearly_report_monthly_most": MessageLookupByLibrary.simpleMessage("遊玩最多"),
-    "yearly_report_monthly_most_count": m186,
+    "yearly_report_monthly_most_count": m187,
     "yearly_report_monthly_title": MessageLookupByLibrary.simpleMessage("月份統計"),
     "yearly_report_nav_next": MessageLookupByLibrary.simpleMessage("繼續查看"),
     "yearly_report_nav_prev": MessageLookupByLibrary.simpleMessage("上一頁"),
@@ -2496,12 +2499,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "遊玩時長",
     ),
     "yearly_report_play_time_unit": MessageLookupByLibrary.simpleMessage("小時"),
-    "yearly_report_play_time_value": m187,
+    "yearly_report_play_time_value": m188,
     "yearly_report_powered_by": MessageLookupByLibrary.simpleMessage(
       "由 SC工具箱為您呈現",
     ),
     "yearly_report_session_average": MessageLookupByLibrary.simpleMessage("平均"),
-    "yearly_report_session_date": m188,
+    "yearly_report_session_date": m189,
     "yearly_report_session_longest": MessageLookupByLibrary.simpleMessage("最長"),
     "yearly_report_session_note": MessageLookupByLibrary.simpleMessage(
       "(最短僅統計超過 5 分鐘的遊戲)",
@@ -2539,13 +2542,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_summary_respawn_count": MessageLookupByLibrary.simpleMessage(
       "重開次數",
     ),
-    "yearly_report_thanks_message": m189,
-    "yearly_report_thanks_next": m190,
+    "yearly_report_thanks_message": m190,
+    "yearly_report_thanks_next": m191,
     "yearly_report_thanks_title": MessageLookupByLibrary.simpleMessage(
       "感謝您的陪伴",
     ),
-    "yearly_report_title": m191,
-    "yearly_report_vehicle_destruction_count": m192,
+    "yearly_report_title": m192,
+    "yearly_report_vehicle_destruction_count": m193,
     "yearly_report_vehicle_destruction_desc":
         MessageLookupByLibrary.simpleMessage("今年您共炸了"),
     "yearly_report_vehicle_destruction_most":
@@ -2556,8 +2559,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("艘船"),
     "yearly_report_vehicle_pilot_collapse":
         MessageLookupByLibrary.simpleMessage("收起詳情"),
-    "yearly_report_vehicle_pilot_count": m193,
-    "yearly_report_vehicle_pilot_expand": m194,
+    "yearly_report_vehicle_pilot_count": m194,
+    "yearly_report_vehicle_pilot_expand": m195,
     "yearly_report_vehicle_pilot_most": MessageLookupByLibrary.simpleMessage(
       "最常駕駛的載具",
     ),
@@ -2570,6 +2573,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_welcome_subtitle": MessageLookupByLibrary.simpleMessage(
       "回顧您在星際公民中的精彩時刻",
     ),
-    "yearly_report_welcome_title": m195,
+    "yearly_report_welcome_title": m196,
   };
 }

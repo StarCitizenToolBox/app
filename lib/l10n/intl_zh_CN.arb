@@ -320,6 +320,8 @@
   "@localization_info_community_translation": {},
   "localization_info_no_translation_available": "该语言/版本 暂无可用汉化，敬请期待！",
   "@localization_info_no_translation_available": {},
+  "localization_info_list_load_failed": "汉化列表加载失败，请点击右上角的刷新按钮重试。（{v0}）",
+  "@localization_info_list_load_failed": {},
   "localization_action_install": "安装",
   "@localization_action_install": {},
   "localization_info_version_number": "版本号：{v0}",

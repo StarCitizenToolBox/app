@@ -173,7 +173,17 @@ class LocalizationDialogUI extends HookConsumerWidget {
                     height: 1,
                   ),
                   const SizedBox(height: 12),
-                  if (state.apiLocalizationData == null)
+                  if (state.apiLocalizationLoadError != null)
+                    Center(
+                      child: Text(
+                        S.current.localization_info_list_load_failed(
+                          state.apiLocalizationLoadError!,
+                        ),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 13, color: Colors.red),
+                      ),
+                    )
+                  else if (state.apiLocalizationData == null)
                     makeLoading(context)
                   else if (state.apiLocalizationData!.isEmpty)
                     Center(

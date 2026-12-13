@@ -28,6 +28,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import 'package:starcitizen_doctor/common/rust/api/win32_api.dart' as win32;
 
+import 'localization_channel_policy.dart';
 import 'localization_extension_selector.dart';
 
 part 'localization_ui_model.g.dart';
@@ -41,6 +42,7 @@ abstract class LocalizationUIState with _$LocalizationUIState {
     String? installedCommunityInputMethodSupportVersion,
     InputMethodApiLanguageData? communityInputMethodLanguageData,
     Map<String, ScLocalizationData>? apiLocalizationData,
+    String? apiLocalizationLoadError,
     @Default("") String workingVersion,
     MapEntry<bool, String>? patchStatus,
     bool? isInstalledAdvanced,
@@ -178,41 +180,19 @@ class LocalizationUIModel extends _$LocalizationUIModel {
     if (!_isAlive) return;
     await _loadLocalizationExtensionData();
     if (!_isAlive) return;
+    _updateStateIfAlive(
+      (current) => current.copyWith(apiLocalizationLoadError: null),
+    );
     for (var lang in languageSupport.keys) {
-      final l = await Api.getScLocalizationData(lang).unwrap();
-      if (l != null) {
+      final isSelected = lang == state.selectedLanguage;
+      try {
+        final l = await Api.getScLocalizationData(lang);
         if (!_isAlive) return;
-        if (lang == state.selectedLanguage) {
-          final apiLocalizationData = <String, ScLocalizationData>{};
+        if (isSelected) {
           final isPTU = !_scInstallPath.contains("LIVE");
-
-          if (isPTU) {
-            for (var element in l) {
-              if (element.gameChannel == "PTU") {
-                var e = element;
-                // 获取 PU 相同 info 的数据
-                final puE = l.firstWhere(
-                  (element) =>
-                      element.info == e.info && element.gameChannel == "PU",
-                );
-                if (puE != null) {
-                  // 检查是否比 PTU 新
-                  if (puE.updateAt?.compareTo(e.updateAt ?? "") > 0) {
-                    e = puE;
-                  }
-                }
-                apiLocalizationData[element.versionName ?? ""] = e;
-              }
-            }
-          } else {
-            // LIVE 频道：只展示 PU 数据
-            for (var element in l) {
-              if (element.gameChannel == "PU") {
-                apiLocalizationData[element.versionName ?? ""] = element;
-              }
-            }
-          }
-          if (!_isAlive) return;
+          final apiLocalizationData = isPTU
+              ? selectPTULocalizations(l)
+              : selectPULocalizations(l);
           _updateStateIfAlive(
             (current) =>
                 current.copyWith(apiLocalizationData: apiLocalizationData),
@@ -223,6 +203,17 @@ class LocalizationUIModel extends _$LocalizationUIModel {
           map[element.versionName ?? ""] = element;
         }
         _allVersionLocalizationData[lang] = map;
+      } catch (e, s) {
+        dPrint("load localization data ($lang) error: $e\n$s");
+        if (isSelected) {
+          // An empty list plus the error, instead of a spinner that never ends.
+          _updateStateIfAlive(
+            (current) => current.copyWith(
+              apiLocalizationData: {},
+              apiLocalizationLoadError: e.toString(),
+            ),
+          );
+        }
       }
     }
   }

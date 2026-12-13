@@ -321,6 +321,8 @@
   "@localization_info_community_translation": {},
   "localization_info_no_translation_available": "No localization available for this language/version, please stay tuned!",
   "@localization_info_no_translation_available": {},
+  "localization_info_list_load_failed": "Failed to load the localization list. Click the refresh button at the top right to try again. ({v0})",
+  "@localization_info_list_load_failed": {},
   "localization_action_install": "Install",
   "@localization_action_install": {},
   "localization_info_version_number": "Version number: {v0}",

@@ -146,197 +146,200 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m102(v0) => "Установленная версия: ${v0}";
 
-  static String m103(v0) => "Время обновления: ${v0}";
+  static String m103(v0) =>
+      "Не удалось загрузить список локализаций. Нажмите кнопку обновления в правом верхнем углу, чтобы повторить попытку. (${v0})";
 
-  static String m104(v0) => "Номер версии: ${v0}";
+  static String m104(v0) => "Время обновления: ${v0}";
 
-  static String m105(v0, v1, v2, v3, v4) =>
+  static String m105(v0) => "Номер версии: ${v0}";
+
+  static String m106(v0, v1, v2, v3, v4) =>
       "Зона: ${v0}   Управление игроком: ${v1}   Объект столкновения: ${v2} \nТехника столкновения: ${v3}   Дистанция столкновения: ${v4} ";
 
-  static String m106(v0, v2, v3) =>
+  static String m107(v0, v2, v3) =>
       "ID жертвы: ${v0}   \nID убийцы: ${v2}  \nЗона: ${v3}";
 
-  static String m107(v0) => "Подробная информация: ${v0}";
+  static String m108(v0) => "Подробная информация: ${v0}";
 
-  static String m108(v0, v1, v2, v3, v4) =>
+  static String m109(v0, v1, v2, v3, v4) =>
       "Убийства: ${v0}   Смерти: ${v1}   Самоубийства: ${v2}  \nУничтожение техники (Мягкая смерть): ${v3}   Уничтожение техники (Распад): ${v4}";
 
-  static String m109(v0, v1) => "Режим: ${v0}   Время: ${v1} секунд";
+  static String m110(v0, v1) => "Режим: ${v0}   Время: ${v1} секунд";
 
-  static String m110(v0, v1, v2) => "${v0} часов ${v1} минут ${v2} секунд";
+  static String m111(v0, v1, v2) => "${v0} часов ${v1} минут ${v2} секунд";
 
-  static String m111(v0, v1) => "ID игрока: ${v0}   Местоположение: ${v1}";
+  static String m112(v0, v1) => "ID игрока: ${v0}   Местоположение: ${v1}";
 
-  static String m112(v0) => "Игрок ${v0} входит в игру...";
+  static String m113(v0) => "Игрок ${v0} входит в игру...";
 
-  static String m113(v0, v1, v2, v3, v4) =>
+  static String m114(v0, v1, v2, v3, v4) =>
       "Модель техники: ${v0}   \nЗона: ${v1} \nУровень повреждения: ${v2} (${v3})   Виновник: ${v4}";
 
-  static String m114(v0) => "Текущий статус: ${v0}";
+  static String m115(v0) => "Текущий статус: ${v0}";
 
-  static String m115(v0, v1, v2) => "${v0}    Мин.: ${v1} / Макс.: ${v2}";
+  static String m116(v0, v1, v2) => "${v0}    Мин.: ${v1} / Макс.: ${v2}";
 
-  static String m116(v0) => "Оптимизация производительности -> ${v0}";
-
-  static String m117(v0) =>
-      "Размер кэша ${v0}MB, очистка кэша загруженных SCToolbox файлов локализации, не повлияет на установленные локализации";
+  static String m117(v0) => "Оптимизация производительности -> ${v0}";
 
   static String m118(v0) =>
-      "Установленное количество ядер: ${v0} (Эта функция применяется при запуске через SCToolbox или в режиме администратора RSI Launcher из набора инструментов. При значении 0 функция отключена)";
+      "Размер кэша ${v0}MB, очистка кэша загруженных SCToolbox файлов локализации, не повлияет на установленные локализации";
 
   static String m119(v0) =>
+      "Установленное количество ядер: ${v0} (Эта функция применяется при запуске через SCToolbox или в режиме администратора RSI Launcher из набора инструментов. При значении 0 функция отключена)";
+
+  static String m120(v0) =>
       "⚠ AnalyticsApi.touch(\"launch\") ошибка: ${v0} - продолжение";
 
-  static String m120(v0) => "✗ appModel.initApp() ошибка: ${v0}";
+  static String m121(v0) => "✗ appModel.initApp() ошибка: ${v0}";
 
-  static String m121(v0) => "⚠ aria2cModelProvider ошибка инициализации: ${v0}";
+  static String m122(v0) => "⚠ aria2cModelProvider ошибка инициализации: ${v0}";
 
-  static String m122(v0) => "⚠ URLConf.checkHost() ошибка: ${v0} - продолжение";
-
-  static String m123(v0) =>
-      "⚠ appModel.checkUpdate() ошибка: ${v0} - продолжение";
+  static String m123(v0) => "⚠ URLConf.checkHost() ошибка: ${v0} - продолжение";
 
   static String m124(v0) =>
-      "[Диагностика] Не удалось закрыть Hive boxes: ${v0}";
+      "⚠ appModel.checkUpdate() ошибка: ${v0} - продолжение";
 
   static String m125(v0) =>
-      "[Диагностика] Директория базы данных не существует: ${v0}";
+      "[Диагностика] Не удалось закрыть Hive boxes: ${v0}";
 
   static String m126(v0) =>
+      "[Диагностика] Директория базы данных не существует: ${v0}";
+
+  static String m127(v0) =>
       "[Диагностика] Удаление директории базы данных: ${v0}";
 
-  static String m127(v0) => "[Диагностика] ${v0}";
+  static String m128(v0) => "[Диагностика] ${v0}";
 
-  static String m128(v0) => "Режим диагностики - Шаг ${v0}";
+  static String m129(v0) => "Режим диагностики - Шаг ${v0}";
 
-  static String m129(v0) => "✗ Hive.openBox(\"app_conf\") ошибка: ${v0}";
+  static String m130(v0) => "✗ Hive.openBox(\"app_conf\") ошибка: ${v0}";
 
-  static String m130(v0) => "[${v0}] ⚠ Лог-файл не существует";
+  static String m131(v0) => "[${v0}] ⚠ Лог-файл не существует";
 
-  static String m131(v0) =>
+  static String m132(v0) =>
       "[${v0}] --- Чтение лога завершено (показаны последние 1000 строк) ---";
 
-  static String m132(v0, v1) => "[${v0}] ✗ Не удалось прочитать лог: ${v1}";
+  static String m133(v0, v1) => "[${v0}] ✗ Не удалось прочитать лог: ${v1}";
 
-  static String m133(v0) =>
+  static String m134(v0) =>
       "[Диагностика] Не удалось сбросить базу данных: ${v0}";
 
-  static String m134(v0) => "[${v0}] Начало инициализации...";
+  static String m135(v0) => "[${v0}] Начало инициализации...";
 
-  static String m135(v0) => "[${v0}] --- Начало чтения полного лог-файла ---";
+  static String m136(v0) => "[${v0}] --- Начало чтения полного лог-файла ---";
 
-  static String m136(v0) =>
+  static String m137(v0) =>
       "Очистка не удалась, пожалуйста, удалите файл вручную, расположение файла: ${v0}";
 
-  static String m137(v0) => "Произошла ошибка: ${v0}";
-
-  static String m138(v0) =>
-      "Ошибка инициализации, пожалуйста, сделайте снимок экрана и сообщите разработчику. ${v0}";
+  static String m138(v0) => "Произошла ошибка: ${v0}";
 
   static String m139(v0) =>
-      "Если у вас возникли проблемы с патчем NVME, запустите этот инструмент. (Может привести к недоступности установки/обновления игры.)\n\nСтатус патча: ${v0}";
+      "Ошибка инициализации, пожалуйста, сделайте снимок экрана и сообщите разработчику. ${v0}";
 
   static String m140(v0) =>
-      "Использовать сервис зеркальной загрузки от китайской Star Citizen Wiki для загрузки или восстановления файла p4k.\nИнформация о версии: ${v0}";
+      "Если у вас возникли проблемы с патчем NVME, запустите этот инструмент. (Может привести к недоступности установки/обновления игры.)\n\nСтатус патча: ${v0}";
 
   static String m141(v0) =>
-      "В некоторых случаях лог-файл RSI Launcher может повредиться, что мешает завершению сканирования проблем. Используйте этот инструмент для очистки поврежденных лог-файлов.\n\nТекущий размер лог-файла: ${v0} МБ";
+      "Использовать сервис зеркальной загрузки от китайской Star Citizen Wiki для загрузки или восстановления файла p4k.\nИнформация о версии: ${v0}";
 
   static String m142(v0) =>
+      "В некоторых случаях лог-файл RSI Launcher может повредиться, что мешает завершению сканирования проблем. Используйте этот инструмент для очистки поврежденных лог-файлов.\n\nТекущий размер лог-файла: ${v0} МБ";
+
+  static String m143(v0) =>
       "Если графика игры выглядит необычно или после обновления версии, используйте этот инструмент для очистки устаревших шейдеров\n\nРазмер кэша: ${v0} МБ";
 
-  static String m143(v0, v1, v2, v3, v4) =>
+  static String m144(v0, v1, v2, v3, v4) =>
       "Система: ${v0}\n\nПроцессор: ${v1}\n\nОбъем памяти: ${v2}GB\n\nИнформация о видеокарте:\n${v3}\n\nИнформация о жестком диске:\n${v4}\n\n";
 
-  static String m146(v0) => "Ошибка обработки: ${v0}";
+  static String m147(v0) => "Ошибка обработки: ${v0}";
 
-  static String m147(v0) => "Не удалось прочитать информацию о лаунчере: ${v0}";
+  static String m148(v0) => "Не удалось прочитать информацию о лаунчере: ${v0}";
 
-  static String m148(v0) => "Статус патча: ${v0}";
+  static String m149(v0) => "Статус патча: ${v0}";
 
-  static String m149(v0) => "Внутренняя версия лаунчера: ${v0}";
+  static String m150(v0) => "Внутренняя версия лаунчера: ${v0}";
 
-  static String m155(v0) => "Ошибка декодирования звука: ${v0}.";
+  static String m156(v0) => "Ошибка декодирования звука: ${v0}.";
 
-  static String m156(v0) => "Не удалось просмотреть аудио: ${v0}.";
+  static String m157(v0) => "Не удалось просмотреть аудио: ${v0}.";
 
-  static String m157(v0) =>
+  static String m158(v0) =>
       "Можно перейти только в буферизованный диапазон (сейчас буферизовано до ${v0} с).";
 
-  static String m159(v0, v1) =>
+  static String m160(v0, v1) =>
       "Экспорт завершен, ${v0} успешно, ${v1} пропущен";
 
-  static String m160(v0) => "Экспорт завершен, всего файлов ${v0}";
+  static String m161(v0) => "Экспорт завершен, всего файлов ${v0}";
 
-  static String m164(v0) => "${v0}\n(из кэша)";
+  static String m165(v0) => "${v0}\n(из кэша)";
 
-  static String m165(v0, v1) => "${v0}\nПропущено ещё файлов с ошибками: ${v1}";
+  static String m166(v0, v1) => "${v0}\nПропущено ещё файлов с ошибками: ${v1}";
 
-  static String m166(v0) => "Открытие файла: ${v0}";
+  static String m167(v0) => "Открытие файла: ${v0}";
 
-  static String m167(v0, v1) =>
+  static String m168(v0, v1) =>
       "Загрузка завершена: ${v0} файлов, время: ${v1} мс";
 
-  static String m168(v0) => "Чтение файла: ${v0}...";
+  static String m169(v0) => "Чтение файла: ${v0}...";
 
-  static String m169(v0, v1) => "Обработка файлов (${v0}/${v1})...";
+  static String m170(v0, v1) => "Обработка файлов (${v0}/${v1})...";
 
-  static String m170(v0) => "Неизвестный тип файла\n${v0}";
+  static String m171(v0) => "Неизвестный тип файла\n${v0}";
 
-  static String m171(v0, v1) => "Прогресс: ${v0}/${v1}";
+  static String m172(v0, v1) => "Прогресс: ${v0}/${v1}";
 
-  static String m172(v0) =>
+  static String m173(v0) =>
       "Текущая кодировка WEM не поддерживается встроенным декодированием (формат=0x${v0}).\nТекущая версия поддерживает предварительный просмотр WEM для PCM (0x0001) и Wwise Vorbis (0xFFFF).";
 
-  static String m173(v0) => "Просмотрщик P4K -> ${v0}";
+  static String m174(v0) => "Просмотрщик P4K -> ${v0}";
 
-  static String m174(v0) => "Вход выполнен ${v0} раз";
+  static String m175(v0) => "Вход выполнен ${v0} раз";
 
-  static String m175(v0) => "Всего обнаружено ${v0} аккаунтов";
+  static String m176(v0) => "Всего обнаружено ${v0} аккаунтов";
 
-  static String m176(year) =>
+  static String m177(year) =>
       "Посмотрите статистику вашей игры в Star Citizen за ${year} год. Данные из локальных логов, пожалуйста, проверяйте на основном компьютере.";
 
-  static String m177(year) => "Ежегодный отчет ${year} (Ограниченное время)";
+  static String m178(year) => "Ежегодный отчет ${year} (Ограниченное время)";
 
-  static String m178(v0, v1, v2, v3) => "${v0}/${v1} - ${v2}/${v3}";
+  static String m179(v0, v1, v2, v3) => "${v0}/${v1} - ${v2}/${v3}";
 
-  static String m179(v0, v1) => "${v0} ч ${v1} мин";
+  static String m180(v0, v1) => "${v0} ч ${v1} мин";
 
-  static String m180(v0) => "${v0} мин";
-
-  static String m181(v0, v1) =>
-      "Вы начали свое космическое путешествие на рассвете ${v0}/${v1}";
+  static String m181(v0) => "${v0} мин";
 
   static String m182(v0, v1) =>
+      "Вы начали свое космическое путешествие на рассвете ${v0}/${v1}";
+
+  static String m183(v0, v1) =>
       "Поздно ночью ${v0}/${v1} вы все еще исследовали вселенную";
 
-  static String m183(v0) => "${v0} раз";
+  static String m184(v0) => "${v0} раз";
 
-  static String m184(v0) => "Месяц ${v0}";
+  static String m185(v0) => "Месяц ${v0}";
 
-  static String m185(v0) => "Запущено только ${v0} раз";
+  static String m186(v0) => "Запущено только ${v0} раз";
 
-  static String m186(v0) => "Запущено ${v0} раз";
+  static String m187(v0) => "Запущено ${v0} раз";
 
-  static String m187(v0) => "${v0} часов";
+  static String m188(v0) => "${v0} часов";
 
-  static String m188(v0, v1) => "${v0}/${v1}";
+  static String m189(v0, v1) => "${v0}/${v1}";
 
-  static String m189(year) =>
+  static String m190(year) =>
       "В ${year} году мы вместе создали\nбесчисленное количество прекрасных воспоминаний в Star Citizen";
 
-  static String m190(nextYear) => "Ждем встречи с вами в ${nextYear} году!";
+  static String m191(nextYear) => "Ждем встречи с вами в ${nextYear} году!";
 
-  static String m191(year) => "Ежегодный отчет Star Citizen за ${year} год";
+  static String m192(year) => "Ежегодный отчет Star Citizen за ${year} год";
 
-  static String m192(v0) => "Уничтожено ${v0} раз";
+  static String m193(v0) => "Уничтожено ${v0} раз";
 
-  static String m193(v0) => "Пилотировался ${v0} раз";
+  static String m194(v0) => "Пилотировался ${v0} раз";
 
-  static String m194(v0) => "Показать все ${v0} тс";
+  static String m195(v0) => "Показать все ${v0} тс";
 
-  static String m195(year) => "Ежегодный отчет ${year}";
+  static String m196(year) => "Ежегодный отчет ${year}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1220,6 +1223,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "localization_info_language": MessageLookupByLibrary.simpleMessage(
       "Язык:   ",
     ),
+    "localization_info_list_load_failed": m103,
     "localization_info_machine_translation_warning":
         MessageLookupByLibrary.simpleMessage(
           "Вы используете встроенные в игру тексты. Официальные тексты в настоящее время переведены машиной (по состоянию на 3.21.0), рекомендуется установить перевод сообщества ниже.",
@@ -1241,8 +1245,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "localization_info_unavailable": MessageLookupByLibrary.simpleMessage(
       "Недоступно",
     ),
-    "localization_info_update_time": m103,
-    "localization_info_version_number": m104,
+    "localization_info_update_time": m104,
+    "localization_info_version_number": m105,
     "log_analyze_game_log_current": MessageLookupByLibrary.simpleMessage(
       "Game.log (текущий)",
     ),
@@ -1255,12 +1259,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "log_analyze_select_log_file": MessageLookupByLibrary.simpleMessage(
       "Выберите файл журнала",
     ),
-    "log_analyzer_collision_details": m105,
-    "log_analyzer_death_details": m106,
+    "log_analyzer_collision_details": m106,
+    "log_analyzer_death_details": m107,
     "log_analyzer_description": MessageLookupByLibrary.simpleMessage(
       "Анализ ваших игровых записей (логин, смерти, убийства и другая информация)",
     ),
-    "log_analyzer_details_info": m107,
+    "log_analyzer_details_info": m108,
     "log_analyzer_disintegration": MessageLookupByLibrary.simpleMessage(
       "Дезинтеграция",
     ),
@@ -1304,11 +1308,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "log_analyzer_game_start": MessageLookupByLibrary.simpleMessage(
       "Запуск игры",
     ),
-    "log_analyzer_kill_death_suicide_count": m108,
+    "log_analyzer_kill_death_suicide_count": m109,
     "log_analyzer_kill_summary": MessageLookupByLibrary.simpleMessage(
       "Сводка убийств",
     ),
-    "log_analyzer_mode_loading_time": m109,
+    "log_analyzer_mode_loading_time": m110,
     "log_analyzer_no_crash_detected": MessageLookupByLibrary.simpleMessage(
       "Сбои игры не обнаружены",
     ),
@@ -1322,9 +1326,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "log_analyzer_play_time": MessageLookupByLibrary.simpleMessage(
       "Время игры",
     ),
-    "log_analyzer_play_time_format": m110,
-    "log_analyzer_player_location": m111,
-    "log_analyzer_player_login": m112,
+    "log_analyzer_play_time_format": m111,
+    "log_analyzer_player_location": m112,
+    "log_analyzer_player_login": m113,
     "log_analyzer_search_placeholder": MessageLookupByLibrary.simpleMessage(
       "Введите ключевые слова для поиска",
     ),
@@ -1337,7 +1341,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "log_analyzer_title": MessageLookupByLibrary.simpleMessage(
       "Анализатор логов",
     ),
-    "log_analyzer_vehicle_damage_details": m113,
+    "log_analyzer_vehicle_damage_details": m114,
     "log_analyzer_view_local_inventory": MessageLookupByLibrary.simpleMessage(
       "Просмотр локального инвентаря",
     ),
@@ -1380,7 +1384,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "performance_info_applied": MessageLookupByLibrary.simpleMessage(
       "Применено",
     ),
-    "performance_info_current_status": m114,
+    "performance_info_current_status": m115,
     "performance_info_delete_config_file": MessageLookupByLibrary.simpleMessage(
       "Удаление файла конфигурации...",
     ),
@@ -1398,7 +1402,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "performance_info_graphics": MessageLookupByLibrary.simpleMessage(
       "Графика",
     ),
-    "performance_info_min_max_values": m115,
+    "performance_info_min_max_values": m116,
     "performance_info_not_applied": MessageLookupByLibrary.simpleMessage(
       "Не применено",
     ),
@@ -1581,7 +1585,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "performance_json_text_water_info": MessageLookupByLibrary.simpleMessage(
       "Уровень всех водных эффектов",
     ),
-    "performance_title_performance_optimization": m116,
+    "performance_title_performance_optimization": m117,
     "setting_action_clear_translation_file_cache":
         MessageLookupByLibrary.simpleMessage("Очистить кэш файлов локализации"),
     "setting_action_create_desktop_shortcut":
@@ -1596,7 +1600,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "setting_action_info_autofill_data_cleared":
         MessageLookupByLibrary.simpleMessage("Данные автозаполнения очищены"),
-    "setting_action_info_cache_clearing_info": m117,
+    "setting_action_info_cache_clearing_info": m118,
     "setting_action_info_clear_cache_warning":
         MessageLookupByLibrary.simpleMessage(
           "Это не повлияет на уже установленные локализации.",
@@ -1659,7 +1663,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "setting_action_reset_auto_password_fill":
         MessageLookupByLibrary.simpleMessage("Сбросить автозаполнение пароля"),
-    "setting_action_set_core_count": m118,
+    "setting_action_set_core_count": m119,
     "setting_action_set_game_file": MessageLookupByLibrary.simpleMessage(
       "Установить файл игры (StarCitizen.exe)",
     ),
@@ -1722,39 +1726,39 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_analytics_done": MessageLookupByLibrary.simpleMessage(
       "✓ AnalyticsApi.touch(\"launch\") выполнено",
     ),
-    "splash_analytics_error": m119,
+    "splash_analytics_error": m120,
     "splash_analytics_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ AnalyticsApi.touch() таймаут (10с) - продолжение",
     ),
     "splash_app_init_done": MessageLookupByLibrary.simpleMessage(
       "✓ appModel.initApp() выполнено",
     ),
-    "splash_app_init_error": m120,
+    "splash_app_init_error": m121,
     "splash_app_init_timeout": MessageLookupByLibrary.simpleMessage(
       "✗ appModel.initApp() таймаут (10с)",
     ),
     "splash_aria2c_done": MessageLookupByLibrary.simpleMessage(
       "✓ aria2cModelProvider инициализация завершена",
     ),
-    "splash_aria2c_error": m121,
+    "splash_aria2c_error": m122,
     "splash_check_host_done": MessageLookupByLibrary.simpleMessage(
       "✓ URLConf.checkHost() выполнено",
     ),
-    "splash_check_host_error": m122,
+    "splash_check_host_error": m123,
     "splash_check_host_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ URLConf.checkHost() таймаут (10с) - продолжение",
     ),
     "splash_check_update_done": MessageLookupByLibrary.simpleMessage(
       "✓ appModel.checkUpdate() выполнено",
     ),
-    "splash_check_update_error": m123,
+    "splash_check_update_error": m124,
     "splash_check_update_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ appModel.checkUpdate() таймаут (10с) - продолжение",
     ),
     "splash_check_version": MessageLookupByLibrary.simpleMessage(
       "Проверка splash_alert_info_version...",
     ),
-    "splash_close_hive_failed": m124,
+    "splash_close_hive_failed": m125,
     "splash_context_unmounted": MessageLookupByLibrary.simpleMessage(
       "✗ Context размонтирован",
     ),
@@ -1770,16 +1774,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_db_deleted": MessageLookupByLibrary.simpleMessage(
       "[Диагностика] Директория базы данных удалена",
     ),
-    "splash_db_not_exist": m125,
+    "splash_db_not_exist": m126,
     "splash_db_reset_done": MessageLookupByLibrary.simpleMessage(
       "[Диагностика] Сброс базы данных завершён, подготовка к выходу из приложения",
     ),
     "splash_db_reset_msg": MessageLookupByLibrary.simpleMessage(
       "База данных сброшена, приложение будет закрыто. Пожалуйста, перезапустите приложение.",
     ),
-    "splash_deleting_db": m126,
-    "splash_diagnostic_log": m127,
-    "splash_diagnostic_mode": m128,
+    "splash_deleting_db": m127,
+    "splash_diagnostic_log": m128,
+    "splash_diagnostic_mode": m129,
     "splash_error": MessageLookupByLibrary.simpleMessage("Ошибка"),
     "splash_exec_analytics": MessageLookupByLibrary.simpleMessage(
       "Выполнение AnalyticsApi.touch(\"launch\")...",
@@ -1802,7 +1806,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_hive_done": MessageLookupByLibrary.simpleMessage(
       "✓ Hive.openBox(\"app_conf\") выполнено",
     ),
-    "splash_hive_error": m129,
+    "splash_hive_error": m130,
     "splash_hive_timeout": MessageLookupByLibrary.simpleMessage(
       "✗ Hive.openBox(\"app_conf\") таймаут (10с)",
     ),
@@ -1812,27 +1816,27 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_init_task_status": MessageLookupByLibrary.simpleMessage(
       "Статус задач инициализации:",
     ),
-    "splash_log_not_exist": m130,
-    "splash_log_read_done": m131,
+    "splash_log_not_exist": m131,
+    "splash_log_read_done": m132,
     "splash_open_hive_box": MessageLookupByLibrary.simpleMessage(
       "Открытие Hive app_conf box...",
     ),
     "splash_read_full_log": MessageLookupByLibrary.simpleMessage(
       "Прочитать полный лог",
     ),
-    "splash_read_log_failed": m132,
+    "splash_read_log_failed": m133,
     "splash_reset_database": MessageLookupByLibrary.simpleMessage(
       "Сбросить базу данных",
     ),
-    "splash_reset_db_failed": m133,
+    "splash_reset_db_failed": m134,
     "splash_show_agreement": MessageLookupByLibrary.simpleMessage(
       "Необходимо показать диалог пользовательского соглашения...",
     ),
     "splash_show_free_software_notice": MessageLookupByLibrary.simpleMessage(
       "Необходимо показать диалог уведомления о бесплатном ПО...",
     ),
-    "splash_start_init": m134,
-    "splash_start_read_log": m135,
+    "splash_start_init": m135,
+    "splash_start_read_log": m136,
     "splash_step0_done": MessageLookupByLibrary.simpleMessage(
       "--- Шаг 0 завершён, переход к Шагу 1 ---",
     ),
@@ -1910,7 +1914,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_cleanup_complete": MessageLookupByLibrary.simpleMessage(
       "Очистка завершена, пожалуйста, выполните установку или запуск игры.",
     ),
-    "tools_action_info_cleanup_failed": m136,
+    "tools_action_info_cleanup_failed": m137,
     "tools_action_info_config_file_not_exist":
         MessageLookupByLibrary.simpleMessage(
           "Конфигурационный файл не существует, попробуйте запустить игру один раз",
@@ -1918,7 +1922,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_eac_file_removed": MessageLookupByLibrary.simpleMessage(
       "Файлы EAC удалены. Сейчас откроется RSI Launcher. Нажмите значок шестерёнки рядом с версией игры на главном экране, затем выберите VERIFY, чтобы переустановить EAC.",
     ),
-    "tools_action_info_error_occurred": m137,
+    "tools_action_info_error_occurred": m138,
     "tools_action_info_fix_success_restart":
         MessageLookupByLibrary.simpleMessage(
           "Исправление успешно, попробуйте перезагрузить компьютер и продолжить установку игры! Если изменения реестра вызвали проблемы совместимости с другими программами, используйте инструмент очистки реестра NVME в разделе Инструменты.",
@@ -1931,7 +1935,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Запись IP-адресов в файл Hosts для решения проблем с DNS-загрязнением, препятствующих входу на официальный сайт в некоторых регионах.\nЭта функция находится на первом этапе тестирования, пожалуйста, сообщайте о любых проблемах.",
         ),
-    "tools_action_info_init_failed": m138,
+    "tools_action_info_init_failed": m139,
     "tools_action_info_log_file_not_exist":
         MessageLookupByLibrary.simpleMessage(
           "Лог-файл не существует, попробуйте запустить игру или начать установку и выйти из лаунчера. Если проблема не решена, попробуйте обновить лаунчер до последней версии!",
@@ -1946,7 +1950,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_not_installed": MessageLookupByLibrary.simpleMessage(
       "Не установлен",
     ),
-    "tools_action_info_nvme_patch_issue": m139,
+    "tools_action_info_nvme_patch_issue": m140,
     "tools_action_info_one_key_close_lens_shake":
         MessageLookupByLibrary.simpleMessage(
           "Одним кликом отключить дрожание камеры в игре для упрощения фотосъёмки.\n\nИнформация о параметрах предоставлена @拉邦那 Lapernum.",
@@ -1959,7 +1963,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Эта функция скоро будет отключена. Используйте раздел «Загрузка / обновление игры» на главной странице.",
         ),
-    "tools_action_info_p4k_download_repair_tip": m140,
+    "tools_action_info_p4k_download_repair_tip": m141,
     "tools_action_info_p4k_file_description":
         MessageLookupByLibrary.simpleMessage(
           "P4k - это основной файл игры Star Citizen, размером более 100 ГБ. Автономное скачивание, предоставляемое SCToolbox, помогает пользователям с медленной загрузкой p4k или для исправления файла p4k, который не может быть исправлен официальным лаунчером.\n\nДалее появится диалоговое окно с запросом места сохранения (можно выбрать папку Star Citizen или другое место). После завершения загрузки убедитесь, что файл P4K находится в папке LIVE, затем используйте лаунчер Star Citizen для проверки обновлений.",
@@ -1979,7 +1983,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Директория RSI Launcher не найдена, пожалуйста, выполните операцию вручную.",
         ),
-    "tools_action_info_rsi_launcher_log_issue": m141,
+    "tools_action_info_rsi_launcher_log_issue": m142,
     "tools_action_info_rsi_launcher_not_found":
         MessageLookupByLibrary.simpleMessage(
           "RSI Launcher не найден, попробуйте переустановить его или добавить вручную в настройках.",
@@ -1991,12 +1995,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_run_rsi_as_admin": MessageLookupByLibrary.simpleMessage(
       "Запуск RSI Launcher от имени администратора может решить некоторые проблемы.\n\nЕсли настроены параметры блокировки энергоэффективных ядер, они также будут применены здесь.",
     ),
-    "tools_action_info_shader_cache_issue": m142,
+    "tools_action_info_shader_cache_issue": m143,
     "tools_action_info_star_citizen_not_found":
         MessageLookupByLibrary.simpleMessage(
           "Местоположение установки Star Citizen не найдено, пожалуйста, запустите игру хотя бы один раз или добавьте местоположение вручную в настройках.",
         ),
-    "tools_action_info_system_info_content": m143,
+    "tools_action_info_system_info_content": m144,
     "tools_action_info_system_info_title": MessageLookupByLibrary.simpleMessage(
       "Информация о системе",
     ),
@@ -2070,7 +2074,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_info_game_install_location": MessageLookupByLibrary.simpleMessage(
       "Место установки игры:  ",
     ),
-    "tools_info_processing_failed": m146,
+    "tools_info_processing_failed": m147,
     "tools_info_rsi_launcher_location": MessageLookupByLibrary.simpleMessage(
       "Местоположение RSI Launcher:",
     ),
@@ -2100,15 +2104,15 @@ class MessageLookup extends MessageLookupByLibrary {
           "Не удалось прочитать информацию о лаунчере!",
         ),
     "tools_rsi_launcher_enhance_msg_error_get_launcher_info_error_with_args":
-        m147,
+        m148,
     "tools_rsi_launcher_enhance_msg_error_launcher_notfound":
         MessageLookupByLibrary.simpleMessage("RSI Launcher не найден"),
-    "tools_rsi_launcher_enhance_msg_patch_status": m148,
+    "tools_rsi_launcher_enhance_msg_patch_status": m149,
     "tools_rsi_launcher_enhance_msg_uninstall":
         MessageLookupByLibrary.simpleMessage(
           "* Чтобы удалить патч улучшений, переустановите RSI Launcher.",
         ),
-    "tools_rsi_launcher_enhance_msg_version": m149,
+    "tools_rsi_launcher_enhance_msg_version": m150,
     "tools_rsi_launcher_enhance_note_msg": MessageLookupByLibrary.simpleMessage(
       "Улучшения RSI Launcher - это функция сообщества, которая распаковывает \"RSI Launcher\" на вашем компьютере и добавляет дополнительные функции улучшений. Какие функции использовать - решать вам.\n\nВ настоящее время CIG разрешает нам только операции с мультиязычностью. Ускорение загрузки лаунчера - это дополнительная функция, которую мы считаем полезной. Нарушение пользовательского соглашения CIG (https://robertsspaceindustries.com/eula) может привести к серьезным последствиям, включая блокировку аккаунта. Решение об использовании остается за вами, мы не несем ответственности за возможные последствия (повреждение игры, блокировка аккаунта и т.д.).\n\nДля модификаций лаунчера мы открыли исходный код на: https://github.com/StarCitizenToolBox/RSILauncherEnhance, при необходимости вы можете его изучить.\n\nЕсли по какой-либо причине вам нужно отменить этот патч улучшений, просто переустановите официальный лаунчер поверх текущего.",
     ),
@@ -2158,8 +2162,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_after_a_certain_day": MessageLookupByLibrary.simpleMessage(
       "после определенного дня",
     ),
-    "tools_unp4k_audio_decoding_failed": m155,
-    "tools_unp4k_audio_preview_failed": m156,
+    "tools_unp4k_audio_decoding_failed": m156,
+    "tools_unp4k_audio_preview_failed": m157,
     "tools_unp4k_audio_preview_failed_no_playable_file_found":
         MessageLookupByLibrary.simpleMessage(
           "Не удалось просмотреть аудио: файл, пригодный для воспроизведения, не найден.",
@@ -2170,7 +2174,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_batch_export_options": MessageLookupByLibrary.simpleMessage(
       "Опции пакетного экспорта",
     ),
-    "tools_unp4k_can_only_jump_to_buffered_areas_currently_buffered_s": m157,
+    "tools_unp4k_can_only_jump_to_buffered_areas_currently_buffered_s": m158,
     "tools_unp4k_clear": MessageLookupByLibrary.simpleMessage("Очистить"),
     "tools_unp4k_common_formats": MessageLookupByLibrary.simpleMessage(
       "Общие форматы",
@@ -2203,8 +2207,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "После выхода потребуется повторно загрузить P4K. Вернуться на главную страницу?",
         ),
-    "tools_unp4k_export_completed_successfully_skipped": m159,
-    "tools_unp4k_export_completed_total_files": m160,
+    "tools_unp4k_export_completed_successfully_skipped": m160,
+    "tools_unp4k_export_completed_total_files": m161,
     "tools_unp4k_export_directly_by_file_name_when_single_file_is_selected_the_fi":
         MessageLookupByLibrary.simpleMessage(
           "Экспорт напрямую по имени файла; когда выбран один файл, файл будет сохранен напрямую.",
@@ -2221,7 +2225,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tools_unp4k_finish": MessageLookupByLibrary.simpleMessage("Готово!"),
     "tools_unp4k_finish_2": MessageLookupByLibrary.simpleMessage("Конец"),
-    "tools_unp4k_from_cache": m164,
+    "tools_unp4k_from_cache": m165,
     "tools_unp4k_global_search": MessageLookupByLibrary.simpleMessage(
       "глобальный поиск",
     ),
@@ -2246,21 +2250,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_missing_runtime_info": MessageLookupByLibrary.simpleMessage(
       "Для использования этой функции необходимо установить среду выполнения .NET8. Пожалуйста, нажмите кнопку ниже для загрузки и установки, после успешной установки перезапустите эту страницу для продолжения использования.",
     ),
-    "tools_unp4k_more_failed_files_skipped": m165,
+    "tools_unp4k_more_failed_files_skipped": m166,
     "tools_unp4k_msg_init": MessageLookupByLibrary.simpleMessage(
       "Инициализация...",
     ),
-    "tools_unp4k_msg_open_file": m166,
-    "tools_unp4k_msg_read_completed": m167,
-    "tools_unp4k_msg_read_file": m168,
+    "tools_unp4k_msg_open_file": m167,
+    "tools_unp4k_msg_read_completed": m168,
+    "tools_unp4k_msg_read_file": m169,
     "tools_unp4k_msg_reading": MessageLookupByLibrary.simpleMessage(
       "Чтение файла P4K...",
     ),
     "tools_unp4k_msg_reading2": MessageLookupByLibrary.simpleMessage(
       "Обработка файлов...",
     ),
-    "tools_unp4k_msg_reading3": m169,
-    "tools_unp4k_msg_unknown_file_type": m170,
+    "tools_unp4k_msg_reading3": m170,
+    "tools_unp4k_msg_unknown_file_type": m171,
     "tools_unp4k_music_browser": MessageLookupByLibrary.simpleMessage(
       "музыкальный браузер",
     ),
@@ -2271,7 +2275,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Автоматическое воспроизведение при переключении музыки",
         ),
-    "tools_unp4k_progress": m171,
+    "tools_unp4k_progress": m172,
     "tools_unp4k_return_to_homepage": MessageLookupByLibrary.simpleMessage(
       "Вернуться на домашнюю страницу",
     ),
@@ -2322,7 +2326,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Срок действия аудиопотока истек. Пожалуйста, снова откройте аудио.",
         ),
     "tools_unp4k_the_current_wem_encoding_is_not_supported_by_the_built_in_decodi":
-        m172,
+        m173,
     "tools_unp4k_there_is_no_convertible_format_in_the_current_selection_and_the":
         MessageLookupByLibrary.simpleMessage(
           "В текущем выборе нет конвертируемого формата, и будет экспортирован исходный файл.",
@@ -2330,7 +2334,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_time_range": MessageLookupByLibrary.simpleMessage(
       "временной диапазон",
     ),
-    "tools_unp4k_title": m173,
+    "tools_unp4k_title": m174,
     "tools_unp4k_view_file": MessageLookupByLibrary.simpleMessage(
       "Нажмите на файл для предварительного просмотра",
     ),
@@ -2349,7 +2353,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("Всего приглашений:"),
     "webview_localization_unfinished_invitations":
         MessageLookupByLibrary.simpleMessage("Незавершённые приглашения"),
-    "yearly_report_account_count": m174,
+    "yearly_report_account_count": m175,
     "yearly_report_account_expand": MessageLookupByLibrary.simpleMessage(
       "Показать все аккаунты",
     ),
@@ -2359,12 +2363,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_account_title": MessageLookupByLibrary.simpleMessage(
       "Статистика аккаунта",
     ),
-    "yearly_report_account_total": m175,
+    "yearly_report_account_total": m176,
     "yearly_report_analyzing_logs": MessageLookupByLibrary.simpleMessage(
       "Анализ данных игровых журналов",
     ),
-    "yearly_report_card_desc": m176,
-    "yearly_report_card_title": m177,
+    "yearly_report_card_desc": m177,
+    "yearly_report_card_title": m178,
     "yearly_report_crash_desc": MessageLookupByLibrary.simpleMessage(
       "Нестабильные моменты этого года",
     ),
@@ -2380,13 +2384,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_crash_title": MessageLookupByLibrary.simpleMessage(
       "Количество сбоев игры",
     ),
-    "yearly_report_date_range": m178,
+    "yearly_report_date_range": m179,
     "yearly_report_disclaimer": MessageLookupByLibrary.simpleMessage(
       "Данные генерируются из ваших локальных логов и не отправляются третьим лицам. Из-за значительных изменений логов в разных версиях данные могут быть неполными. Только для развлечения.",
     ),
-    "yearly_report_duration_hours_minutes": m179,
-    "yearly_report_duration_minutes": m180,
-    "yearly_report_earliest_play_desc": m181,
+    "yearly_report_duration_hours_minutes": m180,
+    "yearly_report_duration_minutes": m181,
+    "yearly_report_earliest_play_desc": m182,
     "yearly_report_earliest_play_title": MessageLookupByLibrary.simpleMessage(
       "Самая ранняя игровая сессия",
     ),
@@ -2410,7 +2414,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_kd_title": MessageLookupByLibrary.simpleMessage(
       "Статистика убийств",
     ),
-    "yearly_report_latest_play_desc": m182,
+    "yearly_report_latest_play_desc": m183,
     "yearly_report_latest_play_title": MessageLookupByLibrary.simpleMessage(
       "Самая поздняя игровая сессия",
     ),
@@ -2423,7 +2427,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_launch_count_title": MessageLookupByLibrary.simpleMessage(
       "Количество запусков игры",
     ),
-    "yearly_report_launch_count_value": m183,
+    "yearly_report_launch_count_value": m184,
     "yearly_report_location_frequent": MessageLookupByLibrary.simpleMessage(
       "Частые локации",
     ),
@@ -2436,15 +2440,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_location_title": MessageLookupByLibrary.simpleMessage(
       "Статистика локаций",
     ),
-    "yearly_report_month_format": m184,
+    "yearly_report_month_format": m185,
     "yearly_report_monthly_least": MessageLookupByLibrary.simpleMessage(
       "Меньше всего игр",
     ),
-    "yearly_report_monthly_least_count": m185,
+    "yearly_report_monthly_least_count": m186,
     "yearly_report_monthly_most": MessageLookupByLibrary.simpleMessage(
       "Больше всего игр",
     ),
-    "yearly_report_monthly_most_count": m186,
+    "yearly_report_monthly_most_count": m187,
     "yearly_report_monthly_title": MessageLookupByLibrary.simpleMessage(
       "Ежемесячная статистика",
     ),
@@ -2465,14 +2469,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_play_time_unit": MessageLookupByLibrary.simpleMessage(
       "часов",
     ),
-    "yearly_report_play_time_value": m187,
+    "yearly_report_play_time_value": m188,
     "yearly_report_powered_by": MessageLookupByLibrary.simpleMessage(
       "Представлено SCToolbox",
     ),
     "yearly_report_session_average": MessageLookupByLibrary.simpleMessage(
       "Среднее",
     ),
-    "yearly_report_session_date": m188,
+    "yearly_report_session_date": m189,
     "yearly_report_session_longest": MessageLookupByLibrary.simpleMessage(
       "Самое долгое",
     ),
@@ -2518,13 +2522,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_summary_respawn_count": MessageLookupByLibrary.simpleMessage(
       "Количество возрождений",
     ),
-    "yearly_report_thanks_message": m189,
-    "yearly_report_thanks_next": m190,
+    "yearly_report_thanks_message": m190,
+    "yearly_report_thanks_next": m191,
     "yearly_report_thanks_title": MessageLookupByLibrary.simpleMessage(
       "Спасибо, что вы с нами",
     ),
-    "yearly_report_title": m191,
-    "yearly_report_vehicle_destruction_count": m192,
+    "yearly_report_title": m192,
+    "yearly_report_vehicle_destruction_count": m193,
     "yearly_report_vehicle_destruction_desc":
         MessageLookupByLibrary.simpleMessage("В этом году вы уничтожили"),
     "yearly_report_vehicle_destruction_most":
@@ -2535,8 +2539,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("кораблей"),
     "yearly_report_vehicle_pilot_collapse":
         MessageLookupByLibrary.simpleMessage("Свернуть детали"),
-    "yearly_report_vehicle_pilot_count": m193,
-    "yearly_report_vehicle_pilot_expand": m194,
+    "yearly_report_vehicle_pilot_count": m194,
+    "yearly_report_vehicle_pilot_expand": m195,
     "yearly_report_vehicle_pilot_most": MessageLookupByLibrary.simpleMessage(
       "Самый пилотируемый транспорт",
     ),
@@ -2549,6 +2553,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_welcome_subtitle": MessageLookupByLibrary.simpleMessage(
       "Вспомните свои незабываемые моменты в Star Citizen",
     ),
-    "yearly_report_welcome_title": m195,
+    "yearly_report_welcome_title": m196,
   };
 }

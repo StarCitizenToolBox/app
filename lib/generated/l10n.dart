@@ -1640,6 +1640,16 @@ class S {
     );
   }
 
+  /// `Failed to load the localization list. Click the refresh button at the top right to try again. ({v0})`
+  String localization_info_list_load_failed(Object v0) {
+    return Intl.message(
+      'Failed to load the localization list. Click the refresh button at the top right to try again. ($v0)',
+      name: 'localization_info_list_load_failed',
+      desc: '',
+      args: [v0],
+    );
+  }
+
   /// `Install`
   String get localization_action_install {
     return Intl.message(
