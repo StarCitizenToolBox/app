@@ -20,6 +20,12 @@ jobs:
             - name: Set up MSbuild
               uses: microsoft/setup-msbuild@v3
 
+            # The windows-2025-vs2026 image has no unzip, which flutter-action
+            # needs to extract the SDK on a cache miss (subosito/flutter-action#408).
+            - name: Install unzip
+              shell: pwsh
+              run: choco install unzip --no-progress -y
+
             - name: Set up Flutter
               uses: subosito/flutter-action@v2
               with:
