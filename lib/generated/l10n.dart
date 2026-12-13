@@ -920,13 +920,37 @@ class S {
     );
   }
 
-  /// `You need at least 16GB of physical memory (RAM) to run this game. (Current size: {v0})`
-  String doctor_info_result_memory_requirement(Object v0) {
+  /// `You need at least {v0}GB of physical memory (RAM) to run this game; {v1}GB or more is recommended. (Current size: {v2}GB)`
+  String doctor_info_result_memory_requirement(
+    Object v0,
+    Object v1,
+    Object v2,
+  ) {
     return Intl.message(
-      'You need at least 16GB of physical memory (RAM) to run this game. (Current size: $v0)',
+      'You need at least ${v0}GB of physical memory (RAM) to run this game; ${v1}GB or more is recommended. (Current size: ${v2}GB)',
       name: 'doctor_info_result_memory_requirement',
       desc: '',
-      args: [v0],
+      args: [v0, v1, v2],
+    );
+  }
+
+  /// `Physical memory below recommended`
+  String get doctor_info_result_memory_below_recommended {
+    return Intl.message(
+      'Physical memory below recommended',
+      name: 'doctor_info_result_memory_below_recommended',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{v0}GB or more of physical memory (RAM) is recommended; with less, the game is prone to crashing. (Current size: {v1}GB)`
+  String doctor_info_result_memory_recommendation(Object v0, Object v1) {
+    return Intl.message(
+      '${v0}GB or more of physical memory (RAM) is recommended; with less, the game is prone to crashing. (Current size: ${v1}GB)',
+      name: 'doctor_info_result_memory_recommendation',
+      desc: '',
+      args: [v0, v1],
     );
   }
 

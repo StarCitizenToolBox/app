@@ -75,249 +75,252 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m26(v0) => "修正提案： ${v0}";
 
-  static String m27(v0) =>
-      "このゲームを実行するには、少なくとも16GBの物理メモリ（RAM）が必要です。（現在のサイズ：${v0}）";
+  static String m27(v0, v1) =>
+      "${v0}GB以上の物理メモリ（RAM）を推奨します。不足しているとゲームがクラッシュしやすくなります。（現在のサイズ：${v1}GB）";
 
-  static String m28(v0) => "システムをアップグレードしてください (${v0})";
+  static String m28(v0, v1, v2) =>
+      "このゲームを実行するには、少なくとも${v0}GBの物理メモリ（RAM）が必要です。${v1}GB以上を推奨します。（現在のサイズ：${v2}GB）";
 
-  static String m29(v0) => "ワンクリック診断 -> ${v0}";
+  static String m29(v0) => "システムをアップグレードしてください (${v0})";
 
-  static String m30(v0) => "検証済み：${v0}";
+  static String m30(v0) => "ワンクリック診断 -> ${v0}";
 
-  static String m31(v0) => "検証中... (${v0}%)";
+  static String m31(v0) => "検証済み：${v0}";
 
-  static String m32(v0, v1) => "ダウンロード： ${v0}/s    アップロード：${v1}/s";
+  static String m32(v0) => "検証中... (${v0}%)";
 
-  static String m33(v0) => "ダウンロード済み：${v0}";
+  static String m33(v0, v1) => "ダウンロード： ${v0}/s    アップロード：${v1}/s";
 
-  static String m34(v0) => "ダウンロード中... (${v0}%)";
+  static String m34(v0) => "ダウンロード済み：${v0}";
 
-  static String m35(v0) => "ステータス：${v0}";
+  static String m35(v0) => "ダウンロード中... (${v0}%)";
 
-  static String m36(v1) => "合計サイズ：${v1}";
+  static String m36(v0) => "ステータス：${v0}";
 
-  static String m37(v0) => "アップロード済み：${v0}";
+  static String m37(v1) => "合計サイズ：${v1}";
 
-  static String m38(v0) => "ウェブローカリゼーションリソースの初期化に失敗しました！${v0}";
+  static String m38(v0) => "アップロード済み：${v0}";
 
-  static String m39(v0) => "スキャン完了、${v0}個の有効なインストールディレクトリが見つかりました";
+  static String m39(v0) => "ウェブローカリゼーションリソースの初期化に失敗しました！${v0}";
 
-  static String m40(v0) => "${v0}日  ";
+  static String m40(v0) => "スキャン完了、${v0}個の有効なインストールディレクトリが見つかりました";
 
-  static String m41(v0) => "読み込まれたローカリゼーションバージョン：${v0}";
+  static String m41(v0) => "${v0}日  ";
 
-  static String m42(v0) => "高度なローカリゼーション -> ${v0}";
+  static String m42(v0) => "読み込まれたローカリゼーションバージョン：${v0}";
 
-  static String m43(v0, v1) => "ローカリゼーションテキスト行数：${v0}  P4Kテキスト行数：${v1}";
+  static String m43(v0) => "高度なローカリゼーション -> ${v0}";
 
-  static String m44(v0) => "プレビュー：${v0}";
+  static String m44(v0, v1) => "ローカリゼーションテキスト行数：${v0}  P4Kテキスト行数：${v1}";
 
-  static String m45(v0) => "${v0}にインストールしたローカリゼーションに新しいバージョンがあります！";
+  static String m45(v0) => "プレビュー：${v0}";
 
-  static String m48(v0) => "コミュニティ入力メソッドサポート：${v0}";
+  static String m46(v0) => "${v0}にインストールしたローカリゼーションに新しいバージョンがあります！";
 
-  static String m49(v0) => "起動に失敗しました：${v0}";
+  static String m49(v0) => "コミュニティ入力メソッドサポート：${v0}";
 
-  static String m50(v0) =>
-      "次の文字は変換できず、スペースに置き換えられます：${v0}　もう一度 Enter を押すとそのまま送信します";
+  static String m50(v0) => "起動に失敗しました：${v0}";
 
   static String m51(v0) =>
+      "次の文字は変換できず、スペースに置き換えられます：${v0}　もう一度 Enter を押すとそのまま送信します";
+
+  static String m52(v0) =>
       "使い方：ゲーム中に ${v0} を押す → 中国語を入力 → Enter で送信、Esc でキャンセル。入力ボックスの空白部分をドラッグして移動できます。";
 
-  static String m52(v0) => "コミュニティ入力メソッドサポートが更新されました：${v0}";
+  static String m53(v0) => "コミュニティ入力メソッドサポートが更新されました：${v0}";
 
-  static String m97(v0, v1) =>
+  static String m98(v0, v1) =>
       "${v0}個の拡張に更新があります：${v1}。ローカライズ管理で再インストールしてください。";
 
-  static String m98(v0, v1) => "${v0}に新バージョン${v1}があります。ローカライズ管理で再インストールしてください。";
+  static String m99(v0, v1) => "${v0}に新バージョン${v1}があります。ローカライズ管理で再インストールしてください。";
 
-  static String m99(v0) => "チャネル：${v0}";
+  static String m100(v0) => "チャネル：${v0}";
 
-  static String m100(v0) => "有効（${v0}）：";
+  static String m101(v0) => "有効（${v0}）：";
 
-  static String m101(v0) => "インストールエラー！\n\n ${v0}";
+  static String m102(v0) => "インストールエラー！\n\n ${v0}";
 
-  static String m102(v0) => "インストール済みバージョン：${v0}";
+  static String m103(v0) => "インストール済みバージョン：${v0}";
 
-  static String m103(v0) =>
+  static String m104(v0) =>
       "ローカリゼーション一覧の読み込みに失敗しました。右上の更新ボタンを押して再試行してください。（${v0}）";
 
-  static String m104(v0) => "更新時間：${v0}";
+  static String m105(v0) => "更新時間：${v0}";
 
-  static String m105(v0) => "バージョン番号：${v0}";
+  static String m106(v0) => "バージョン番号：${v0}";
 
-  static String m106(v0, v1, v2, v3, v4) =>
+  static String m107(v0, v1, v2, v3, v4) =>
       "エリア：${v0}   プレイヤー操縦：${v1}   衝突エンティティ：${v2} \n衝突ビークル：${v3}   衝突距離：${v4} ";
 
-  static String m107(v0, v2, v3) => "被害者ID：${v0}    \n位置：${v2}  \nエリア：${v3}";
+  static String m108(v0, v2, v3) => "被害者ID：${v0}    \n位置：${v2}  \nエリア：${v3}";
 
-  static String m108(v0) => "詳細情報：${v0}";
+  static String m109(v0) => "詳細情報：${v0}";
 
-  static String m109(v0, v1, v2, v3, v4) =>
+  static String m110(v0, v1, v2, v3, v4) =>
       "キル数：${v0}   デス数：${v1}   自殺回数：${v2}  \n機体破壊（ソフトデス）：${v3}   機体破壊（解体）：${v4}";
 
-  static String m110(v0, v1) => "モード：${v0}   所要時間：${v1}秒";
+  static String m111(v0, v1) => "モード：${v0}   所要時間：${v1}秒";
 
-  static String m111(v0, v1, v2) => "${v0}時間${v1}分${v2}秒";
+  static String m112(v0, v1, v2) => "${v0}時間${v1}分${v2}秒";
 
-  static String m112(v0, v1) => "プレイヤーID：${v0}   位置：${v1}";
+  static String m113(v0, v1) => "プレイヤーID：${v0}   位置：${v1}";
 
-  static String m113(v0) => "プレイヤー ${v0} ログイン中...";
+  static String m114(v0) => "プレイヤー ${v0} ログイン中...";
 
-  static String m114(v0, v1, v2, v3, v4) =>
+  static String m115(v0, v1, v2, v3, v4) =>
       "ビークルモデル：${v0}   \nエリア：${v1} \n損傷レベル：${v2} （${v3}）   責任者：${v4}";
 
-  static String m115(v0) => "現在の状態：${v0}";
+  static String m116(v0) => "現在の状態：${v0}";
 
-  static String m116(v0, v1, v2) => "${v0}    最小値: ${v1} / 最大値: ${v2}";
+  static String m117(v0, v1, v2) => "${v0}    最小値: ${v1} / 最大値: ${v2}";
 
-  static String m117(v0) => "パフォーマンス最適化 -> ${v0}";
-
-  static String m118(v0) =>
-      "キャッシュサイズ ${v0}MB、ツールボックスがダウンロードしたローカリゼーションファイルキャッシュをクリアします。インストール済みのローカリゼーションには影響しません";
+  static String m118(v0) => "パフォーマンス最適化 -> ${v0}";
 
   static String m119(v0) =>
+      "キャッシュサイズ ${v0}MB、ツールボックスがダウンロードしたローカリゼーションファイルキャッシュをクリアします。インストール済みのローカリゼーションには影響しません";
+
+  static String m120(v0) =>
       "設定されたコア数：${v0}   （この機能はホームページのツールボックスワンクリック起動またはツールのRSIランチャー管理者モードに適用されます。0の場合、この機能は有効になりません）";
 
-  static String m120(v0) => "⚠ AnalyticsApi.touch(\"launch\") エラー: ${v0} - 続行";
+  static String m121(v0) => "⚠ AnalyticsApi.touch(\"launch\") エラー: ${v0} - 続行";
 
-  static String m121(v0) => "✗ appModel.initApp() エラー: ${v0}";
+  static String m122(v0) => "✗ appModel.initApp() エラー: ${v0}";
 
-  static String m122(v0) => "⚠ aria2cModelProvider 初期化エラー: ${v0}";
+  static String m123(v0) => "⚠ aria2cModelProvider 初期化エラー: ${v0}";
 
-  static String m123(v0) => "⚠ URLConf.checkHost() エラー: ${v0} - 続行";
+  static String m124(v0) => "⚠ URLConf.checkHost() エラー: ${v0} - 続行";
 
-  static String m124(v0) => "⚠ appModel.checkUpdate() エラー: ${v0} - 続行";
+  static String m125(v0) => "⚠ appModel.checkUpdate() エラー: ${v0} - 続行";
 
-  static String m125(v0) => "[診断] Hive boxesを閉じることに失敗: ${v0}";
+  static String m126(v0) => "[診断] Hive boxesを閉じることに失敗: ${v0}";
 
-  static String m126(v0) => "[診断] データベースディレクトリが存在しません: ${v0}";
+  static String m127(v0) => "[診断] データベースディレクトリが存在しません: ${v0}";
 
-  static String m127(v0) => "[診断] データベースディレクトリを削除中: ${v0}";
+  static String m128(v0) => "[診断] データベースディレクトリを削除中: ${v0}";
 
-  static String m128(v0) => "[診断] ${v0}";
+  static String m129(v0) => "[診断] ${v0}";
 
-  static String m129(v0) => "診断モード - ステップ ${v0}";
+  static String m130(v0) => "診断モード - ステップ ${v0}";
 
-  static String m130(v0) => "✗ Hive.openBox(\"app_conf\") エラー: ${v0}";
+  static String m131(v0) => "✗ Hive.openBox(\"app_conf\") エラー: ${v0}";
 
-  static String m131(v0) => "[${v0}] ⚠ ログファイルが存在しません";
+  static String m132(v0) => "[${v0}] ⚠ ログファイルが存在しません";
 
-  static String m132(v0) => "[${v0}] --- ログ読み取り完了 (最後の1000行を表示) ---";
+  static String m133(v0) => "[${v0}] --- ログ読み取り完了 (最後の1000行を表示) ---";
 
-  static String m133(v0, v1) => "[${v0}] ✗ ログ読み取りに失敗: ${v1}";
+  static String m134(v0, v1) => "[${v0}] ✗ ログ読み取りに失敗: ${v1}";
 
-  static String m134(v0) => "[診断] データベースリセットに失敗: ${v0}";
+  static String m135(v0) => "[診断] データベースリセットに失敗: ${v0}";
 
-  static String m135(v0) => "[${v0}] 初期化を開始...";
+  static String m136(v0) => "[${v0}] 初期化を開始...";
 
-  static String m136(v0) => "[${v0}] --- 完全なログファイルの読み取りを開始 ---";
+  static String m137(v0) => "[${v0}] --- 完全なログファイルの読み取りを開始 ---";
 
-  static String m137(v0) => "クリーンアップに失敗しました。手動で削除してください。ファイルの場所：${v0}";
+  static String m138(v0) => "クリーンアップに失敗しました。手動で削除してください。ファイルの場所：${v0}";
 
-  static String m138(v0) => "エラーが発生しました：${v0}";
+  static String m139(v0) => "エラーが発生しました：${v0}";
 
-  static String m139(v0) => "初期化に失敗しました。スクリーンショットを撮って開発者に報告してください。${v0}";
-
-  static String m140(v0) =>
-      "nvmeパッチを使用して問題が発生した場合は、このツールを実行してください。（ゲームのインストール/更新が使用できなくなる可能性があります。）\n\n現在のパッチ状態：${v0}";
+  static String m140(v0) => "初期化に失敗しました。スクリーンショットを撮って開発者に報告してください。${v0}";
 
   static String m141(v0) =>
-      "Star Citizen中国語百科事典が提供する分散ダウンロードサービスを使用して、p4kのダウンロードや修復ができます。 \nバージョン情報：${v0}";
+      "nvmeパッチを使用して問題が発生した場合は、このツールを実行してください。（ゲームのインストール/更新が使用できなくなる可能性があります。）\n\n現在のパッチ状態：${v0}";
 
   static String m142(v0) =>
-      "特定の状況でRSIランチャーのログファイルが破損し、問題スキャンが完了できなくなることがあります。このツールを使用して破損したログファイルをクリーンアップしてください。\n\n現在のログファイルサイズ：${v0} MB";
+      "Star Citizen中国語百科事典が提供する分散ダウンロードサービスを使用して、p4kのダウンロードや修復ができます。 \nバージョン情報：${v0}";
 
   static String m143(v0) =>
+      "特定の状況でRSIランチャーのログファイルが破損し、問題スキャンが完了できなくなることがあります。このツールを使用して破損したログファイルをクリーンアップしてください。\n\n現在のログファイルサイズ：${v0} MB";
+
+  static String m144(v0) =>
       "ゲームの表示に異常が発生した場合や、バージョン更新後に、このツールを使用して古いシェーダーをクリアできます \n\nキャッシュサイズ：${v0} MB";
 
-  static String m144(v0, v1, v2, v3, v4) =>
+  static String m145(v0, v1, v2, v3, v4) =>
       "システム：${v0}\n\nプロセッサ：${v1}\n\nメモリサイズ：${v2}GB\n\nグラフィックカード情報：\n${v3}\n\nハードドライブ情報：\n${v4}\n\n";
 
-  static String m147(v0) => "処理に失敗しました！：${v0}";
+  static String m148(v0) => "処理に失敗しました！：${v0}";
 
-  static String m148(v0) => "ランチャー情報の読み込みに失敗：${v0}";
+  static String m149(v0) => "ランチャー情報の読み込みに失敗：${v0}";
 
-  static String m149(v0) => "パッチ状態：${v0}";
+  static String m150(v0) => "パッチ状態：${v0}";
 
-  static String m150(v0) => "ランチャー内部バージョン情報：${v0}";
+  static String m151(v0) => "ランチャー内部バージョン情報：${v0}";
 
-  static String m156(v0) => "オーディオのデコードに失敗しました: ${v0}";
+  static String m157(v0) => "オーディオのデコードに失敗しました: ${v0}";
 
-  static String m157(v0) => "音声プレビューに失敗しました: ${v0}";
+  static String m158(v0) => "音声プレビューに失敗しました: ${v0}";
 
-  static String m158(v0) => "バッファ済みの範囲にのみ移動できます（現在 ${v0} 秒までバッファ済み）";
+  static String m159(v0) => "バッファ済みの範囲にのみ移動できます（現在 ${v0} 秒までバッファ済み）";
 
-  static String m160(v0, v1) => "エクスポート完了：成功 ${v0} 件、スキップ ${v1} 件";
+  static String m161(v0, v1) => "エクスポート完了：成功 ${v0} 件、スキップ ${v1} 件";
 
-  static String m161(v0) => "エクスポート完了：合計 ${v0} ファイル";
+  static String m162(v0) => "エクスポート完了：合計 ${v0} ファイル";
 
-  static String m165(v0) => "${v0}\n(キャッシュから)";
+  static String m166(v0) => "${v0}\n(キャッシュから)";
 
-  static String m166(v0, v1) => "${v0}\n失敗したファイルがほかに ${v1} 件スキップされました";
+  static String m167(v0, v1) => "${v0}\n失敗したファイルがほかに ${v1} 件スキップされました";
 
-  static String m167(v0) => "ファイルを開く：${v0}";
+  static String m168(v0) => "ファイルを開く：${v0}";
 
-  static String m168(v0, v1) => "読み込み完了：${v0}ファイル、所要時間：${v1} ms";
+  static String m169(v0, v1) => "読み込み完了：${v0}ファイル、所要時間：${v1} ms";
 
-  static String m169(v0) => "ファイルを読み込み中：${v0}...";
+  static String m170(v0) => "ファイルを読み込み中：${v0}...";
 
-  static String m170(v0, v1) => "ファイルを処理中(${v0}/${v1})...";
+  static String m171(v0, v1) => "ファイルを処理中(${v0}/${v1})...";
 
-  static String m171(v0) => "不明なファイルタイプ\n${v0}";
+  static String m172(v0) => "不明なファイルタイプ\n${v0}";
 
-  static String m172(v0, v1) => "進行状況: ${v0}/${v1}";
+  static String m173(v0, v1) => "進行状況: ${v0}/${v1}";
 
-  static String m173(v0) =>
+  static String m174(v0) =>
       "現在の WEM エンコードは、組み込みのデコード (format=0x${v0}) ではサポートされていません。\n現在のバージョンは、PCM (0x0001) および Wwise Vorbis (0xFFFF) の WEM プレビューをサポートしています。";
 
-  static String m174(v0) => "P4Kビューア -> ${v0}";
+  static String m175(v0) => "P4Kビューア -> ${v0}";
 
-  static String m175(v0) => "${v0} 回ログイン";
+  static String m176(v0) => "${v0} 回ログイン";
 
-  static String m176(v0) => "合計 ${v0} アカウントを検出";
+  static String m177(v0) => "合計 ${v0} アカウントを検出";
 
-  static String m177(year) =>
+  static String m178(year) =>
       "${year}年のStar Citizenプレイ統計を表示します。データはローカルログからのものです。メインのコンピュータで確認してください。";
 
-  static String m178(year) => "${year} 年間レポート（期間限定）";
+  static String m179(year) => "${year} 年間レポート（期間限定）";
 
-  static String m179(v0, v1, v2, v3) => "${v0}月${v1}日 - ${v2}月${v3}日";
+  static String m180(v0, v1, v2, v3) => "${v0}月${v1}日 - ${v2}月${v3}日";
 
-  static String m180(v0, v1) => "${v0} 時間 ${v1} 分";
+  static String m181(v0, v1) => "${v0} 時間 ${v1} 分";
 
-  static String m181(v0) => "${v0} 分";
+  static String m182(v0) => "${v0} 分";
 
-  static String m182(v0, v1) => "あなたは ${v0}月${v1}日 の夜明けに宇宙の旅を始めました";
+  static String m183(v0, v1) => "あなたは ${v0}月${v1}日 の夜明けに宇宙の旅を始めました";
 
-  static String m183(v0, v1) => "${v0}月${v1}日 の深夜、あなたはまだ宇宙を探索していました";
+  static String m184(v0, v1) => "${v0}月${v1}日 の深夜、あなたはまだ宇宙を探索していました";
 
-  static String m184(v0) => "${v0} 回";
+  static String m185(v0) => "${v0} 回";
 
-  static String m185(v0) => "${v0}月";
+  static String m186(v0) => "${v0}月";
 
-  static String m186(v0) => "わずか ${v0} 回起動";
+  static String m187(v0) => "わずか ${v0} 回起動";
 
-  static String m187(v0) => "${v0} 回起動";
+  static String m188(v0) => "${v0} 回起動";
 
-  static String m188(v0) => "${v0} 時間";
+  static String m189(v0) => "${v0} 時間";
 
-  static String m189(v0, v1) => "${v0}月${v1}日";
+  static String m190(v0, v1) => "${v0}月${v1}日";
 
-  static String m190(year) =>
+  static String m191(year) =>
       "${year} 年、私たちはStar Citizenで\n数え切れないほどの素晴らしい思い出を作りました";
 
-  static String m191(nextYear) => "${nextYear} 年もよろしくお願いします！";
+  static String m192(nextYear) => "${nextYear} 年もよろしくお願いします！";
 
-  static String m192(year) => "Star Citizen ${year} 年間レポート";
+  static String m193(year) => "Star Citizen ${year} 年間レポート";
 
-  static String m193(v0) => "${v0} 回破壊";
+  static String m194(v0) => "${v0} 回破壊";
 
-  static String m194(v0) => "${v0} 回操縦";
+  static String m195(v0) => "${v0} 回操縦";
 
-  static String m195(v0) => "全 ${v0} 車両を表示";
+  static String m196(v0) => "全 ${v0} 車両を表示";
 
-  static String m196(year) => "${year} 年間レポート";
+  static String m197(year) => "${year} 年間レポート";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -603,7 +606,10 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "doctor_info_result_low_physical_memory":
         MessageLookupByLibrary.simpleMessage("物理メモリが不足しています"),
-    "doctor_info_result_memory_requirement": m27,
+    "doctor_info_result_memory_below_recommended":
+        MessageLookupByLibrary.simpleMessage("物理メモリが推奨値を下回っています"),
+    "doctor_info_result_memory_recommendation": m27,
+    "doctor_info_result_memory_requirement": m28,
     "doctor_info_result_missing_easyanticheat_files":
         MessageLookupByLibrary.simpleMessage("EasyAntiCheatファイルが見つかりません"),
     "doctor_info_result_missing_live_folder":
@@ -616,7 +622,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "doctor_info_result_unsupported_os": MessageLookupByLibrary.simpleMessage(
       "サポートされていないオペレーティングシステムです。ゲームが実行できない可能性があります",
     ),
-    "doctor_info_result_upgrade_system": m28,
+    "doctor_info_result_upgrade_system": m29,
     "doctor_info_result_verify_files_with_rsi_launcher":
         MessageLookupByLibrary.simpleMessage(
           "LIVEフォルダ内にEasyAntiCheatファイルが見つからないか、ファイルが不完全です。RSIランチャーを使用してファイルを検証してください",
@@ -631,7 +637,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "ホームページでゲームインストールディレクトリを選択してください。",
         ),
-    "doctor_title_one_click_diagnosis": m29,
+    "doctor_title_one_click_diagnosis": m30,
     "downloader_action_cancel_all": MessageLookupByLibrary.simpleMessage(
       "すべてキャンセル",
     ),
@@ -667,9 +673,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "downloader_action_resume_all": MessageLookupByLibrary.simpleMessage(
       "すべて再開",
     ),
-    "downloader_info_checked": m30,
+    "downloader_info_checked": m31,
     "downloader_info_checking": MessageLookupByLibrary.simpleMessage("検証中"),
-    "downloader_info_checking_progress": m31,
+    "downloader_info_checking_progress": m32,
     "downloader_info_deleted": MessageLookupByLibrary.simpleMessage("削除済み"),
     "downloader_info_download_completed": MessageLookupByLibrary.simpleMessage(
       "ダウンロード完了",
@@ -681,9 +687,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "ダウンロード単位を入力してください。例：1、100k、10m、0または空白で制限なし。",
         ),
-    "downloader_info_download_upload_speed": m32,
-    "downloader_info_downloaded": m33,
-    "downloader_info_downloading": m34,
+    "downloader_info_download_upload_speed": m33,
+    "downloader_info_downloaded": m34,
+    "downloader_info_downloading": m35,
     "downloader_info_downloading_status": MessageLookupByLibrary.simpleMessage(
       "ダウンロード中...",
     ),
@@ -706,9 +712,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "速度制限設定が保存されました。次回のダウンローダー起動時に適用されます。",
         ),
-    "downloader_info_status": m35,
-    "downloader_info_total_size": m36,
-    "downloader_info_uploaded": m37,
+    "downloader_info_status": m36,
+    "downloader_info_total_size": m37,
+    "downloader_info_uploaded": m38,
     "downloader_info_waiting": MessageLookupByLibrary.simpleMessage("待機中"),
     "downloader_input_download_speed_limit":
         MessageLookupByLibrary.simpleMessage("ダウンロード制限："),
@@ -758,7 +764,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "home_action_info_game_built_in": MessageLookupByLibrary.simpleMessage(
       "ゲーム内蔵",
     ),
-    "home_action_info_initialization_failed": m38,
+    "home_action_info_initialization_failed": m39,
     "home_action_info_initializing_resources":
         MessageLookupByLibrary.simpleMessage("ローカリゼーションリソースを初期化中..."),
     "home_action_info_log_file_parse_fail":
@@ -773,7 +779,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Roberts Space Industries、すべての始まり",
         ),
-    "home_action_info_scan_complete_valid_directories_found": m39,
+    "home_action_info_scan_complete_valid_directories_found": m40,
     "home_action_info_scanning": MessageLookupByLibrary.simpleMessage(
       "スキャン中 ...",
     ),
@@ -819,7 +825,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "home_announcement_details": MessageLookupByLibrary.simpleMessage("お知らせ詳細"),
     "home_holiday_countdown": MessageLookupByLibrary.simpleMessage("祝日カウントダウン"),
-    "home_holiday_countdown_days": m40,
+    "home_holiday_countdown_days": m41,
     "home_holiday_countdown_disclaimer": MessageLookupByLibrary.simpleMessage(
       "* 上記の祝日日付は手動で収集・管理されており、誤りがある可能性があります。フィードバックを歓迎します！",
     ),
@@ -888,10 +894,10 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("p4kファイルを読み込み中..."),
     "home_localization_advanced_msg_reading_server_localization_text":
         MessageLookupByLibrary.simpleMessage("ローカリゼーションテキストを取得中..."),
-    "home_localization_advanced_msg_version": m41,
-    "home_localization_advanced_title": m42,
-    "home_localization_advanced_title_msg": m43,
-    "home_localization_advanced_title_preview": m44,
+    "home_localization_advanced_msg_version": m42,
+    "home_localization_advanced_title": m43,
+    "home_localization_advanced_title_msg": m44,
+    "home_localization_advanced_title_preview": m45,
     "home_localization_msg_no_note": MessageLookupByLibrary.simpleMessage(
       "このバージョンには説明がありません",
     ),
@@ -899,7 +905,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(" (高度なローカリゼーション)"),
     "home_localization_new_version_available":
         MessageLookupByLibrary.simpleMessage("ローカリゼーションの新しいバージョンが利用可能です！"),
-    "home_localization_new_version_installed": m45,
+    "home_localization_new_version_installed": m46,
     "home_localization_select_customize_file":
         MessageLookupByLibrary.simpleMessage("カスタムローカリゼーションファイルを選択してください"),
     "home_localization_select_customize_file_ini":
@@ -922,7 +928,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "input_method_community_input_method_not_installed":
         MessageLookupByLibrary.simpleMessage("コミュニティ入力メソッドサポートがインストールされていません"),
-    "input_method_community_input_method_support_version": m48,
+    "input_method_community_input_method_support_version": m49,
     "input_method_confirm_install_advanced_localization":
         MessageLookupByLibrary.simpleMessage("高度なローカリゼーションをインストールしますか？"),
     "input_method_disclaimer": MessageLookupByLibrary.simpleMessage(
@@ -1009,7 +1015,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "input_method_hotkey_settings": MessageLookupByLibrary.simpleMessage(
       "クイック入力の設定",
     ),
-    "input_method_hotkey_start_failed": m49,
+    "input_method_hotkey_start_failed": m50,
     "input_method_hotkey_switch": MessageLookupByLibrary.simpleMessage(
       "ゲーム内クイック入力：",
     ),
@@ -1023,8 +1029,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "input_method_hotkey_translating": MessageLookupByLibrary.simpleMessage(
       "翻訳中…",
     ),
-    "input_method_hotkey_unsupported_chars": m50,
-    "input_method_hotkey_usage": m51,
+    "input_method_hotkey_unsupported_chars": m51,
+    "input_method_hotkey_usage": m52,
     "input_method_hotkey_window_position": MessageLookupByLibrary.simpleMessage(
       "入力ボックスの位置",
     ),
@@ -1047,7 +1053,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "input_method_support_updated": MessageLookupByLibrary.simpleMessage(
       "コミュニティ入力メソッドサポートが更新されました",
     ),
-    "input_method_support_updated_to_version": m52,
+    "input_method_support_updated_to_version": m53,
     "input_method_usage_instructions": MessageLookupByLibrary.simpleMessage(
       "使用方法",
     ),
@@ -1076,9 +1082,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "localization_extension_update_available":
         MessageLookupByLibrary.simpleMessage("ローカライズ拡張の更新があります"),
-    "localization_extension_update_multiple": m97,
-    "localization_extension_update_single": m98,
-    "localization_info_channel": m99,
+    "localization_extension_update_multiple": m98,
+    "localization_extension_update_single": m99,
+    "localization_info_channel": m100,
     "localization_info_community_translation":
         MessageLookupByLibrary.simpleMessage("コミュニティローカリゼーション"),
     "localization_info_corrupted_file": MessageLookupByLibrary.simpleMessage(
@@ -1090,20 +1096,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "localization_info_download_timeout": MessageLookupByLibrary.simpleMessage(
       "ダウンロードがタイムアウトしました。ネットワークを確認して再試行してください。",
     ),
-    "localization_info_enabled": m100,
+    "localization_info_enabled": m101,
     "localization_info_incompatible_translation_params_warning":
         MessageLookupByLibrary.simpleMessage(
           "USER.cfgに互換性のないローカリゼーションパラメータが含まれています。これは以前のローカリゼーションファイルの残りである可能性があります。\n\nこれによりローカリゼーションが無効になったり文字化けしたりする可能性があります。確認をクリックすると、ワンクリックで削除されます（他の設定には影響しません）。",
         ),
-    "localization_info_installation_error": m101,
+    "localization_info_installation_error": m102,
     "localization_info_installed": MessageLookupByLibrary.simpleMessage(
       "インストール済み",
     ),
-    "localization_info_installed_version": m102,
+    "localization_info_installed_version": m103,
     "localization_info_language": MessageLookupByLibrary.simpleMessage(
       "言語：   ",
     ),
-    "localization_info_list_load_failed": m103,
+    "localization_info_list_load_failed": m104,
     "localization_info_machine_translation_warning":
         MessageLookupByLibrary.simpleMessage(
           "ゲーム内蔵テキストを使用しています。公式テキストは現在機械翻訳です（3.21.0まで）。下記のコミュニティローカリゼーションをインストールすることをお勧めします。",
@@ -1121,8 +1127,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "localization_info_unavailable": MessageLookupByLibrary.simpleMessage(
       "利用不可",
     ),
-    "localization_info_update_time": m104,
-    "localization_info_version_number": m105,
+    "localization_info_update_time": m105,
+    "localization_info_version_number": m106,
     "log_analyze_game_log_current": MessageLookupByLibrary.simpleMessage(
       "Game.log (現在)",
     ),
@@ -1133,12 +1139,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "log_analyze_select_log_file": MessageLookupByLibrary.simpleMessage(
       "ログファイルの選択",
     ),
-    "log_analyzer_collision_details": m106,
-    "log_analyzer_death_details": m107,
+    "log_analyzer_collision_details": m107,
+    "log_analyzer_death_details": m108,
     "log_analyzer_description": MessageLookupByLibrary.simpleMessage(
       "プレイ記録を分析（ログイン、死亡、キルなどの情報）",
     ),
-    "log_analyzer_details_info": m108,
+    "log_analyzer_details_info": m109,
     "log_analyzer_disintegration": MessageLookupByLibrary.simpleMessage("崩壊"),
     "log_analyzer_filter_account_related": MessageLookupByLibrary.simpleMessage(
       "アカウント関連",
@@ -1176,9 +1182,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "ゲーム読み込み",
     ),
     "log_analyzer_game_start": MessageLookupByLibrary.simpleMessage("ゲーム起動"),
-    "log_analyzer_kill_death_suicide_count": m109,
+    "log_analyzer_kill_death_suicide_count": m110,
     "log_analyzer_kill_summary": MessageLookupByLibrary.simpleMessage("キル概要"),
-    "log_analyzer_mode_loading_time": m110,
+    "log_analyzer_mode_loading_time": m111,
     "log_analyzer_no_crash_detected": MessageLookupByLibrary.simpleMessage(
       "ゲームクラッシュ情報は検出されませんでした",
     ),
@@ -1188,9 +1194,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "log_analyzer_one_click_diagnosis_header":
         MessageLookupByLibrary.simpleMessage("----- SCToolbox ワンクリック診断 -----"),
     "log_analyzer_play_time": MessageLookupByLibrary.simpleMessage("プレイ時間"),
-    "log_analyzer_play_time_format": m111,
-    "log_analyzer_player_location": m112,
-    "log_analyzer_player_login": m113,
+    "log_analyzer_play_time_format": m112,
+    "log_analyzer_player_location": m113,
+    "log_analyzer_player_login": m114,
     "log_analyzer_search_placeholder": MessageLookupByLibrary.simpleMessage(
       "キーワードを入力して内容を検索",
     ),
@@ -1199,7 +1205,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "log_analyzer_soft_death": MessageLookupByLibrary.simpleMessage("ソフト死亡"),
     "log_analyzer_title": MessageLookupByLibrary.simpleMessage("logアナライザ"),
-    "log_analyzer_vehicle_damage_details": m114,
+    "log_analyzer_vehicle_damage_details": m115,
     "log_analyzer_view_local_inventory": MessageLookupByLibrary.simpleMessage(
       "ローカルインベントリを表示",
     ),
@@ -1230,7 +1236,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "performance_action_super": MessageLookupByLibrary.simpleMessage("超高"),
     "performance_info_applied": MessageLookupByLibrary.simpleMessage("適用済み"),
-    "performance_info_current_status": m115,
+    "performance_info_current_status": m116,
     "performance_info_delete_config_file": MessageLookupByLibrary.simpleMessage(
       "設定ファイルを削除中...",
     ),
@@ -1244,7 +1250,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "この機能はグラフィックカードのボトルネックの最適化に役立ちますが、CPUのボトルネックには逆効果になることがあります。グラフィックカードの性能が高い場合は、より良い画質を使用してグラフィックカードの利用率を高めることができます。",
         ),
     "performance_info_graphics": MessageLookupByLibrary.simpleMessage("グラフィック"),
-    "performance_info_min_max_values": m116,
+    "performance_info_min_max_values": m117,
     "performance_info_not_applied": MessageLookupByLibrary.simpleMessage("未適用"),
     "performance_info_shader_clearing_warning":
         MessageLookupByLibrary.simpleMessage(
@@ -1407,7 +1413,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "performance_json_text_water_info": MessageLookupByLibrary.simpleMessage(
       "様々な水のレベル",
     ),
-    "performance_title_performance_optimization": m117,
+    "performance_title_performance_optimization": m118,
     "setting_action_clear_translation_file_cache":
         MessageLookupByLibrary.simpleMessage("ローカリゼーションファイルキャッシュをクリア"),
     "setting_action_create_desktop_shortcut":
@@ -1420,7 +1426,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "setting_action_info_autofill_data_cleared":
         MessageLookupByLibrary.simpleMessage("自動入力データがクリアされました"),
-    "setting_action_info_cache_clearing_info": m118,
+    "setting_action_info_cache_clearing_info": m119,
     "setting_action_info_clear_cache_warning":
         MessageLookupByLibrary.simpleMessage("これはインストール済みのローカリゼーションには影響しません。"),
     "setting_action_info_confirm_clear_cache":
@@ -1473,7 +1479,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "setting_action_reset_auto_password_fill":
         MessageLookupByLibrary.simpleMessage("自動パスワード入力をリセット"),
-    "setting_action_set_core_count": m119,
+    "setting_action_set_core_count": m120,
     "setting_action_set_game_file": MessageLookupByLibrary.simpleMessage(
       "ゲームファイルを設定（StarCitizen.exe）",
     ),
@@ -1528,39 +1534,39 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_analytics_done": MessageLookupByLibrary.simpleMessage(
       "✓ AnalyticsApi.touch(\"launch\") 完了",
     ),
-    "splash_analytics_error": m120,
+    "splash_analytics_error": m121,
     "splash_analytics_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ AnalyticsApi.touch() タイムアウト (10秒) - 続行",
     ),
     "splash_app_init_done": MessageLookupByLibrary.simpleMessage(
       "✓ appModel.initApp() 完了",
     ),
-    "splash_app_init_error": m121,
+    "splash_app_init_error": m122,
     "splash_app_init_timeout": MessageLookupByLibrary.simpleMessage(
       "✗ appModel.initApp() タイムアウト (10秒)",
     ),
     "splash_aria2c_done": MessageLookupByLibrary.simpleMessage(
       "✓ aria2cModelProvider 初期化完了",
     ),
-    "splash_aria2c_error": m122,
+    "splash_aria2c_error": m123,
     "splash_check_host_done": MessageLookupByLibrary.simpleMessage(
       "✓ URLConf.checkHost() 完了",
     ),
-    "splash_check_host_error": m123,
+    "splash_check_host_error": m124,
     "splash_check_host_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ URLConf.checkHost() タイムアウト (10秒) - 続行",
     ),
     "splash_check_update_done": MessageLookupByLibrary.simpleMessage(
       "✓ appModel.checkUpdate() 完了",
     ),
-    "splash_check_update_error": m124,
+    "splash_check_update_error": m125,
     "splash_check_update_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ appModel.checkUpdate() タイムアウト (10秒) - 続行",
     ),
     "splash_check_version": MessageLookupByLibrary.simpleMessage(
       "splash_alert_info_versionを確認中...",
     ),
-    "splash_close_hive_failed": m125,
+    "splash_close_hive_failed": m126,
     "splash_context_unmounted": MessageLookupByLibrary.simpleMessage(
       "✗ Contextがアンマウントされました",
     ),
@@ -1576,16 +1582,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_db_deleted": MessageLookupByLibrary.simpleMessage(
       "[診断] データベースディレクトリを削除しました",
     ),
-    "splash_db_not_exist": m126,
+    "splash_db_not_exist": m127,
     "splash_db_reset_done": MessageLookupByLibrary.simpleMessage(
       "[診断] データベースリセット完了、アプリケーション終了準備中",
     ),
     "splash_db_reset_msg": MessageLookupByLibrary.simpleMessage(
       "データベースがリセットされました。アプリケーションは終了します。アプリケーションを再起動してください。",
     ),
-    "splash_deleting_db": m127,
-    "splash_diagnostic_log": m128,
-    "splash_diagnostic_mode": m129,
+    "splash_deleting_db": m128,
+    "splash_diagnostic_log": m129,
+    "splash_diagnostic_mode": m130,
     "splash_error": MessageLookupByLibrary.simpleMessage("エラー"),
     "splash_exec_analytics": MessageLookupByLibrary.simpleMessage(
       "AnalyticsApi.touch(\"launch\")を実行中...",
@@ -1608,7 +1614,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_hive_done": MessageLookupByLibrary.simpleMessage(
       "✓ Hive.openBox(\"app_conf\") 完了",
     ),
-    "splash_hive_error": m130,
+    "splash_hive_error": m131,
     "splash_hive_timeout": MessageLookupByLibrary.simpleMessage(
       "✗ Hive.openBox(\"app_conf\") タイムアウト (10秒)",
     ),
@@ -1618,25 +1624,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_init_task_status": MessageLookupByLibrary.simpleMessage(
       "初期化タスクの状態：",
     ),
-    "splash_log_not_exist": m131,
-    "splash_log_read_done": m132,
+    "splash_log_not_exist": m132,
+    "splash_log_read_done": m133,
     "splash_open_hive_box": MessageLookupByLibrary.simpleMessage(
       "Hive app_conf boxを開いています...",
     ),
     "splash_read_full_log": MessageLookupByLibrary.simpleMessage("完全なログを読み取り"),
-    "splash_read_log_failed": m133,
+    "splash_read_log_failed": m134,
     "splash_reset_database": MessageLookupByLibrary.simpleMessage(
       "データベースをリセット",
     ),
-    "splash_reset_db_failed": m134,
+    "splash_reset_db_failed": m135,
     "splash_show_agreement": MessageLookupByLibrary.simpleMessage(
       "ユーザー同意ダイアログを表示する必要があります...",
     ),
     "splash_show_free_software_notice": MessageLookupByLibrary.simpleMessage(
       "無料ソフトウェア声明ダイアログを表示する必要があります...",
     ),
-    "splash_start_init": m135,
-    "splash_start_read_log": m136,
+    "splash_start_init": m136,
+    "splash_start_read_log": m137,
     "splash_step0_done": MessageLookupByLibrary.simpleMessage(
       "--- ステップ0完了、ステップ1に進みます ---",
     ),
@@ -1706,13 +1712,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_cleanup_complete": MessageLookupByLibrary.simpleMessage(
       "クリーンアップが完了しました。インストールまたはゲーム起動操作を完了してください。",
     ),
-    "tools_action_info_cleanup_failed": m137,
+    "tools_action_info_cleanup_failed": m138,
     "tools_action_info_config_file_not_exist":
         MessageLookupByLibrary.simpleMessage("設定ファイルが存在しません。一度ゲームを実行してみてください"),
     "tools_action_info_eac_file_removed": MessageLookupByLibrary.simpleMessage(
       "EACファイルを削除しました。次にRSIランチャーを開きます。メイン画面のゲームバージョン横にある歯車アイコンをクリックし、VERIFYを選択してEACを再インストールしてください。",
     ),
-    "tools_action_info_error_occurred": m138,
+    "tools_action_info_error_occurred": m139,
     "tools_action_info_fix_success_restart":
         MessageLookupByLibrary.simpleMessage(
           "修復が成功しました。コンピュータを再起動してからゲームのインストールを続けてみてください！レジストリの変更が他のソフトウェアに互換性の問題を引き起こす場合は、ツールの「NVMEレジストリクリーナー」を使用してください。",
@@ -1723,7 +1729,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "IP情報をHostsファイルに書き込み、一部の地域でのDNS汚染による公式サイトへのログイン問題などを解決します。\nこの機能は第一段階のテスト中です。問題が発生した場合はすぐにフィードバックしてください。",
         ),
-    "tools_action_info_init_failed": m139,
+    "tools_action_info_init_failed": m140,
     "tools_action_info_log_file_not_exist":
         MessageLookupByLibrary.simpleMessage(
           "ログファイルが存在しません。ゲームを一度起動またはインストールしてから、ランチャーを終了してください。問題が解決しない場合は、ランチャーを最新バージョンに更新してみてください！",
@@ -1738,7 +1744,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_not_installed": MessageLookupByLibrary.simpleMessage(
       "インストールされていません",
     ),
-    "tools_action_info_nvme_patch_issue": m140,
+    "tools_action_info_nvme_patch_issue": m141,
     "tools_action_info_one_key_close_lens_shake":
         MessageLookupByLibrary.simpleMessage(
           "ゲーム内のレンズの揺れをワンクリックでオフにして、撮影操作を容易にします。\n\n @拉邦那 Lapernum 提供のパラメータ情報。",
@@ -1751,7 +1757,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "この機能は近日中に提供を終了します。ホームの「ゲームダウンローダー / アップデーター」を使用してください。",
         ),
-    "tools_action_info_p4k_download_repair_tip": m141,
+    "tools_action_info_p4k_download_repair_tip": m142,
     "tools_action_info_p4k_file_description":
         MessageLookupByLibrary.simpleMessage(
           "P4kはStar Citizenのコアゲームファイルで、100GB以上のサイズです。SCToolboxが提供するオフラインダウンロードは、p4kファイルのダウンロードが非常に遅いユーザーをサポートするため、または公式ランチャーで修復できないp4kファイルを修正するためのものです。\n\n次に保存先を選択するダイアログが表示されます（Star Citizenフォルダでも他の場所でも選択可能）。ダウンロード完了後、P4KファイルがLIVEフォルダ内にあることを確認し、Star Citizenランチャーで検証と更新を行ってください。",
@@ -1769,7 +1775,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "RSIランチャーディレクトリが見つかりません。手動で操作してください。",
         ),
-    "tools_action_info_rsi_launcher_log_issue": m142,
+    "tools_action_info_rsi_launcher_log_issue": m143,
     "tools_action_info_rsi_launcher_not_found":
         MessageLookupByLibrary.simpleMessage(
           "RSIランチャーが見つかりません。再インストールするか、設定で手動で追加してください。",
@@ -1781,12 +1787,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_run_rsi_as_admin": MessageLookupByLibrary.simpleMessage(
       "RSIランチャーを管理者権限で実行すると、一部の問題が解決する場合があります。\n\n効率コア無視パラメータを設定している場合は、ここでも適用されます。",
     ),
-    "tools_action_info_shader_cache_issue": m143,
+    "tools_action_info_shader_cache_issue": m144,
     "tools_action_info_star_citizen_not_found":
         MessageLookupByLibrary.simpleMessage(
           "Star Citizenゲームのインストール場所が見つかりません。少なくとも1回ゲームを起動するか、設定で手動で追加してください。",
         ),
-    "tools_action_info_system_info_content": m144,
+    "tools_action_info_system_info_content": m145,
     "tools_action_info_system_info_title": MessageLookupByLibrary.simpleMessage(
       "システム情報",
     ),
@@ -1850,7 +1856,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_info_game_install_location": MessageLookupByLibrary.simpleMessage(
       "ゲームインストール場所：  ",
     ),
-    "tools_info_processing_failed": m147,
+    "tools_info_processing_failed": m148,
     "tools_info_rsi_launcher_location": MessageLookupByLibrary.simpleMessage(
       "RSIランチャー場所：",
     ),
@@ -1872,15 +1878,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_rsi_launcher_enhance_msg_error_get_launcher_info_error":
         MessageLookupByLibrary.simpleMessage("ランチャー情報の読み込みに失敗しました！"),
     "tools_rsi_launcher_enhance_msg_error_get_launcher_info_error_with_args":
-        m148,
+        m149,
     "tools_rsi_launcher_enhance_msg_error_launcher_notfound":
         MessageLookupByLibrary.simpleMessage("RSIランチャーが見つかりません"),
-    "tools_rsi_launcher_enhance_msg_patch_status": m149,
+    "tools_rsi_launcher_enhance_msg_patch_status": m150,
     "tools_rsi_launcher_enhance_msg_uninstall":
         MessageLookupByLibrary.simpleMessage(
           "* 機能強化パッチをアンインストールするには、RSIランチャーを上書きインストールしてください。",
         ),
-    "tools_rsi_launcher_enhance_msg_version": m150,
+    "tools_rsi_launcher_enhance_msg_version": m151,
     "tools_rsi_launcher_enhance_note_msg": MessageLookupByLibrary.simpleMessage(
       "RSIランチャー機能強化はコミュニティ機能で、お使いのコンピューターで「RSI Launcher」を解凍し、追加の機能強化を加えます。どの機能を使用するかはあなた次第です。\n\n現在、公式（CIG）は多言語操作のみを許可していますが、ランチャーダウンロード機能強化は私たちが有用だと考える追加機能です。cigユーザー契約（https://robertsspaceindustries.com/eula）に違反すると、アカウント禁止などの深刻な結果を招く可能性があり、使用するかどうかはあなた自身の判断によります。私たちは発生する可能性のある結果（ゲームの損傷、アカウント禁止など）に対して責任を負いません。\n\nランチャーの変更内容については、https://github.com/StarCitizenToolBox/RSILauncherEnhanceでオープンソースとして公開しています。必要に応じて確認できます。\n\n何らかの理由でこの機能強化パッチをキャンセルする必要がある場合は、公式ランチャーを直接上書きインストールしてください。",
     ),
@@ -1922,8 +1928,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_after_a_certain_day": MessageLookupByLibrary.simpleMessage(
       "指定日より後",
     ),
-    "tools_unp4k_audio_decoding_failed": m156,
-    "tools_unp4k_audio_preview_failed": m157,
+    "tools_unp4k_audio_decoding_failed": m157,
+    "tools_unp4k_audio_preview_failed": m158,
     "tools_unp4k_audio_preview_failed_no_playable_file_found":
         MessageLookupByLibrary.simpleMessage(
           "オーディオ プレビューに失敗しました: 再生可能なファイルが見つかりません",
@@ -1934,7 +1940,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_batch_export_options": MessageLookupByLibrary.simpleMessage(
       "バッチエクスポートオプション",
     ),
-    "tools_unp4k_can_only_jump_to_buffered_areas_currently_buffered_s": m158,
+    "tools_unp4k_can_only_jump_to_buffered_areas_currently_buffered_s": m159,
     "tools_unp4k_clear": MessageLookupByLibrary.simpleMessage("クリア"),
     "tools_unp4k_common_formats": MessageLookupByLibrary.simpleMessage(
       "一般的なフォーマット",
@@ -1967,8 +1973,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "終了すると P4K の再読み込みが必要になります。ホームに戻りますか？",
         ),
-    "tools_unp4k_export_completed_successfully_skipped": m160,
-    "tools_unp4k_export_completed_total_files": m161,
+    "tools_unp4k_export_completed_successfully_skipped": m161,
+    "tools_unp4k_export_completed_total_files": m162,
     "tools_unp4k_export_directly_by_file_name_when_single_file_is_selected_the_fi":
         MessageLookupByLibrary.simpleMessage(
           "ファイル名を指定して直接エクスポートします。単一のファイルを選択した場合、ファイルは直接保存されます。",
@@ -1983,7 +1989,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tools_unp4k_finish": MessageLookupByLibrary.simpleMessage("完了！"),
     "tools_unp4k_finish_2": MessageLookupByLibrary.simpleMessage("終了"),
-    "tools_unp4k_from_cache": m165,
+    "tools_unp4k_from_cache": m166,
     "tools_unp4k_global_search": MessageLookupByLibrary.simpleMessage(
       "グローバル検索",
     ),
@@ -2002,24 +2008,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_missing_runtime_info": MessageLookupByLibrary.simpleMessage(
       "この機能を使用するには.NET8ランタイムをインストールする必要があります。下のボタンをクリックしてダウンロードしてインストールし、インストールが成功したらこのページを再度開いて使用を続行してください。",
     ),
-    "tools_unp4k_more_failed_files_skipped": m166,
+    "tools_unp4k_more_failed_files_skipped": m167,
     "tools_unp4k_msg_init": MessageLookupByLibrary.simpleMessage("初期化中..."),
-    "tools_unp4k_msg_open_file": m167,
-    "tools_unp4k_msg_read_completed": m168,
-    "tools_unp4k_msg_read_file": m169,
+    "tools_unp4k_msg_open_file": m168,
+    "tools_unp4k_msg_read_completed": m169,
+    "tools_unp4k_msg_read_file": m170,
     "tools_unp4k_msg_reading": MessageLookupByLibrary.simpleMessage(
       "P4Kファイルを読み込み中...",
     ),
     "tools_unp4k_msg_reading2": MessageLookupByLibrary.simpleMessage(
       "ファイルを処理中...",
     ),
-    "tools_unp4k_msg_reading3": m170,
-    "tools_unp4k_msg_unknown_file_type": m171,
+    "tools_unp4k_msg_reading3": m171,
+    "tools_unp4k_msg_unknown_file_type": m172,
     "tools_unp4k_music_browser": MessageLookupByLibrary.simpleMessage("音楽ブラウザ"),
     "tools_unp4k_no_limit": MessageLookupByLibrary.simpleMessage("制限なし"),
     "tools_unp4k_play_automatically_when_switching_music":
         MessageLookupByLibrary.simpleMessage("音楽を切り替えると自動的に再生されます"),
-    "tools_unp4k_progress": m172,
+    "tools_unp4k_progress": m173,
     "tools_unp4k_return_to_homepage": MessageLookupByLibrary.simpleMessage(
       "ホームページに戻る",
     ),
@@ -2056,13 +2062,13 @@ class MessageLookup extends MessageLookupByLibrary {
           "オーディオ ストリームの有効期限が切れました。音声を再度開いてください。",
         ),
     "tools_unp4k_the_current_wem_encoding_is_not_supported_by_the_built_in_decodi":
-        m173,
+        m174,
     "tools_unp4k_there_is_no_convertible_format_in_the_current_selection_and_the":
         MessageLookupByLibrary.simpleMessage(
           "現在の選択範囲には変換可能な形式がないため、元のファイルがエクスポートされます。",
         ),
     "tools_unp4k_time_range": MessageLookupByLibrary.simpleMessage("時間範囲"),
-    "tools_unp4k_title": m174,
+    "tools_unp4k_title": m175,
     "tools_unp4k_view_file": MessageLookupByLibrary.simpleMessage(
       "プレビューするファイルをクリック",
     ),
@@ -2081,7 +2087,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("招待総数："),
     "webview_localization_unfinished_invitations":
         MessageLookupByLibrary.simpleMessage("未完了の招待"),
-    "yearly_report_account_count": m175,
+    "yearly_report_account_count": m176,
     "yearly_report_account_expand": MessageLookupByLibrary.simpleMessage(
       "すべてのアカウントを表示",
     ),
@@ -2091,12 +2097,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_account_title": MessageLookupByLibrary.simpleMessage(
       "アカウント統計",
     ),
-    "yearly_report_account_total": m176,
+    "yearly_report_account_total": m177,
     "yearly_report_analyzing_logs": MessageLookupByLibrary.simpleMessage(
       "ゲームログデータを分析中",
     ),
-    "yearly_report_card_desc": m177,
-    "yearly_report_card_title": m178,
+    "yearly_report_card_desc": m178,
+    "yearly_report_card_title": m179,
     "yearly_report_crash_desc": MessageLookupByLibrary.simpleMessage(
       "今年の不安定な瞬間",
     ),
@@ -2112,13 +2118,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_crash_title": MessageLookupByLibrary.simpleMessage(
       "ゲームクラッシュ回数",
     ),
-    "yearly_report_date_range": m179,
+    "yearly_report_date_range": m180,
     "yearly_report_disclaimer": MessageLookupByLibrary.simpleMessage(
       "データはローカルログから生成され、第三者に送信されることはありません。バージョン間のログの大幅な変更により、データが不完全な場合があります。娯楽目的のみ。",
     ),
-    "yearly_report_duration_hours_minutes": m180,
-    "yearly_report_duration_minutes": m181,
-    "yearly_report_earliest_play_desc": m182,
+    "yearly_report_duration_hours_minutes": m181,
+    "yearly_report_duration_minutes": m182,
+    "yearly_report_earliest_play_desc": m183,
     "yearly_report_earliest_play_title": MessageLookupByLibrary.simpleMessage(
       "最も早いプレイ",
     ),
@@ -2138,7 +2144,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "yearly_report_kd_suicide": MessageLookupByLibrary.simpleMessage("自殺"),
     "yearly_report_kd_title": MessageLookupByLibrary.simpleMessage("キル統計"),
-    "yearly_report_latest_play_desc": m183,
+    "yearly_report_latest_play_desc": m184,
     "yearly_report_latest_play_title": MessageLookupByLibrary.simpleMessage(
       "最も遅いプレイ",
     ),
@@ -2151,7 +2157,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_launch_count_title": MessageLookupByLibrary.simpleMessage(
       "ゲーム起動回数",
     ),
-    "yearly_report_launch_count_value": m184,
+    "yearly_report_launch_count_value": m185,
     "yearly_report_location_frequent": MessageLookupByLibrary.simpleMessage(
       "よく行く場所",
     ),
@@ -2164,13 +2170,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_location_title": MessageLookupByLibrary.simpleMessage(
       "場所統計",
     ),
-    "yearly_report_month_format": m185,
+    "yearly_report_month_format": m186,
     "yearly_report_monthly_least": MessageLookupByLibrary.simpleMessage(
       "最少プレイ",
     ),
-    "yearly_report_monthly_least_count": m186,
+    "yearly_report_monthly_least_count": m187,
     "yearly_report_monthly_most": MessageLookupByLibrary.simpleMessage("最多プレイ"),
-    "yearly_report_monthly_most_count": m187,
+    "yearly_report_monthly_most_count": m188,
     "yearly_report_monthly_title": MessageLookupByLibrary.simpleMessage("月間統計"),
     "yearly_report_nav_next": MessageLookupByLibrary.simpleMessage("次へ"),
     "yearly_report_nav_prev": MessageLookupByLibrary.simpleMessage("前のページ"),
@@ -2185,12 +2191,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "プレイ時間",
     ),
     "yearly_report_play_time_unit": MessageLookupByLibrary.simpleMessage("時間"),
-    "yearly_report_play_time_value": m188,
+    "yearly_report_play_time_value": m189,
     "yearly_report_powered_by": MessageLookupByLibrary.simpleMessage(
       "SCToolbox 提供",
     ),
     "yearly_report_session_average": MessageLookupByLibrary.simpleMessage("平均"),
-    "yearly_report_session_date": m189,
+    "yearly_report_session_date": m190,
     "yearly_report_session_longest": MessageLookupByLibrary.simpleMessage("最長"),
     "yearly_report_session_note": MessageLookupByLibrary.simpleMessage(
       "(最短は5分以上のセッションのみ集計)",
@@ -2228,13 +2234,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_summary_respawn_count": MessageLookupByLibrary.simpleMessage(
       "リスポーン回数",
     ),
-    "yearly_report_thanks_message": m190,
-    "yearly_report_thanks_next": m191,
+    "yearly_report_thanks_message": m191,
+    "yearly_report_thanks_next": m192,
     "yearly_report_thanks_title": MessageLookupByLibrary.simpleMessage(
       "ご愛顧ありがとうございます",
     ),
-    "yearly_report_title": m192,
-    "yearly_report_vehicle_destruction_count": m193,
+    "yearly_report_title": m193,
+    "yearly_report_vehicle_destruction_count": m194,
     "yearly_report_vehicle_destruction_desc":
         MessageLookupByLibrary.simpleMessage("今年あなたは破壊しました"),
     "yearly_report_vehicle_destruction_most":
@@ -2245,8 +2251,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("隻の船"),
     "yearly_report_vehicle_pilot_collapse":
         MessageLookupByLibrary.simpleMessage("詳細を折りたたむ"),
-    "yearly_report_vehicle_pilot_count": m194,
-    "yearly_report_vehicle_pilot_expand": m195,
+    "yearly_report_vehicle_pilot_count": m195,
+    "yearly_report_vehicle_pilot_expand": m196,
     "yearly_report_vehicle_pilot_most": MessageLookupByLibrary.simpleMessage(
       "最も操縦したビークル",
     ),
@@ -2259,6 +2265,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_welcome_subtitle": MessageLookupByLibrary.simpleMessage(
       "Star Citizenでの思い出深い瞬間を振り返る",
     ),
-    "yearly_report_welcome_title": m196,
+    "yearly_report_welcome_title": m197,
   };
 }
