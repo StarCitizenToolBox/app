@@ -184,11 +184,12 @@ class LocalizationUIModel extends _$LocalizationUIModel {
       (current) => current.copyWith(apiLocalizationLoadError: null),
     );
     for (var lang in languageSupport.keys) {
-      final isSelected = lang == state.selectedLanguage;
+      // Read the selection after the await: the user may switch languages
+      // while the request is pending.
       try {
         final l = await Api.getScLocalizationData(lang);
         if (!_isAlive) return;
-        if (isSelected) {
+        if (lang == state.selectedLanguage) {
           final isPTU = !_scInstallPath.contains("LIVE");
           final apiLocalizationData = isPTU
               ? selectPTULocalizations(l)
@@ -205,7 +206,8 @@ class LocalizationUIModel extends _$LocalizationUIModel {
         _allVersionLocalizationData[lang] = map;
       } catch (e, s) {
         dPrint("load localization data ($lang) error: $e\n$s");
-        if (isSelected) {
+        if (!_isAlive) return;
+        if (lang == state.selectedLanguage) {
           // An empty list plus the error, instead of a spinner that never ends.
           _updateStateIfAlive(
             (current) => current.copyWith(
@@ -939,7 +941,9 @@ class LocalizationUIModel extends _$LocalizationUIModel {
             }
             final curData = _allVersionLocalizationData[lang];
             dPrint("check Localization update $scInstallPath");
-            if (!(curData?.keys.contains(installedVersion) ?? false)) {
+            // The list failed to load; that says nothing about updates.
+            if (curData == null) continue;
+            if (!curData.keys.contains(installedVersion)) {
               // has update
               for (var channel in AppConf.gameChannels) {
                 if (scInstallPath.contains(channel)) {

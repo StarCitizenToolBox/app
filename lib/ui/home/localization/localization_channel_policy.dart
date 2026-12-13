@@ -50,10 +50,11 @@ String? localizationTypeId(ScLocalizationData data) {
 }
 
 /// Whether [pu] should be offered instead of [ptu] (same type) to a PTU
-/// install: only when its game version is newer, or the same version and
-/// updated later. An older-version PU never replaces a newer PTU, however
-/// recently it was updated.
+/// install: only when it is enabled and its game version is newer, or the
+/// same version and updated later. An older-version PU never replaces a newer
+/// PTU, however recently it was updated.
 bool shouldPreferPU(ScLocalizationData pu, ScLocalizationData ptu) {
+  if (pu.enable != true) return false;
   final puInfo = LocalizationVersionInfo.parse(pu.versionName);
   final ptuInfo = LocalizationVersionInfo.parse(ptu.versionName);
   if (puInfo == null || ptuInfo == null) return false;
@@ -70,7 +71,8 @@ Map<String, ScLocalizationData> selectPTULocalizations(
 ) {
   final puByType = <String, ScLocalizationData>{};
   for (final e in all) {
-    if (e.gameChannel != "PU") continue;
+    // A disabled PU entry cannot be installed, so it never displaces a PTU one.
+    if (e.gameChannel != "PU" || e.enable != true) continue;
     final type = localizationTypeId(e);
     if (type == null) continue;
     final cur = puByType[type];
