@@ -238,6 +238,8 @@ class HomeGameDoctorUI extends HookConsumerWidget {
       ),
     };
     bool isCheckedError = errorNames.containsKey(item.key);
+    // Advisories with nothing to fix automatically (more RAM is hardware).
+    const manualOnly = {"low_ram", "ram_below_recommended"};
 
     if (isCheckedError) {
       return Container(
@@ -267,7 +269,10 @@ class HomeGameDoctorUI extends HookConsumerWidget {
             ),
           ),
           trailing: Button(
-            onPressed: (errorNames[item.key]?.value == null || state.isFixing)
+            onPressed:
+                (errorNames[item.key]?.value == null ||
+                    manualOnly.contains(item.key) ||
+                    state.isFixing)
                 ? null
                 : () async {
                     await model.doFix(context, item);
