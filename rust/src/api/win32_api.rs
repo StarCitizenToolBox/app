@@ -49,7 +49,9 @@ pub fn get_system_memory_size_gb() -> anyhow::Result<f64> {
 
         let mut mem_status: MEMORYSTATUSEX = mem::zeroed();
         mem_status.dwLength = mem::size_of::<MEMORYSTATUSEX>() as u32;
-        GlobalMemoryStatusEx(&mut mem_status)?;
+        if GlobalMemoryStatusEx(&mut mem_status).is_err() {
+            return Ok(0.0);
+        }
         Ok(mem_status.ullTotalPhys as f64 / GB)
     }
 }
