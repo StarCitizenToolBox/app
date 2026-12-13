@@ -325,6 +325,8 @@
   "@localization_info_community_translation": {},
   "localization_info_no_translation_available": "Для этого языка/версии пока нет доступной локализации, пожалуйста, ожидайте!",
   "@localization_info_no_translation_available": {},
+  "localization_info_list_load_failed": "Не удалось загрузить список локализаций. Нажмите кнопку обновления в правом верхнем углу, чтобы повторить попытку. ({v0})",
+  "@localization_info_list_load_failed": {},
   "localization_action_install": "Установить",
   "@localization_action_install": {},
   "localization_info_version_number": "Номер версии: {v0}",

@@ -325,6 +325,8 @@
   "@localization_info_community_translation": {},
   "localization_info_no_translation_available": "この言語/バージョンには現在利用可能なローカリゼーションがありません。お待ちください！",
   "@localization_info_no_translation_available": {},
+  "localization_info_list_load_failed": "ローカリゼーション一覧の読み込みに失敗しました。右上の更新ボタンを押して再試行してください。（{v0}）",
+  "@localization_info_list_load_failed": {},
   "localization_action_install": "インストール",
   "@localization_action_install": {},
   "localization_info_version_number": "バージョン番号：{v0}",

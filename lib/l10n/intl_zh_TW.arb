@@ -325,6 +325,8 @@
   "@localization_info_community_translation": {},
   "localization_info_no_translation_available": "該語言/版本可能因為較新而暫時沒有可安裝的社群翻譯，可以使用進階功能安裝其他來源的社群翻譯",
   "@localization_info_no_translation_available": {},
+  "localization_info_list_load_failed": "社群翻譯清單載入失敗，請點擊右上角的重新整理按鈕重試。（{v0}）",
+  "@localization_info_list_load_failed": {},
   "localization_action_install": "安裝",
   "@localization_action_install": {},
   "localization_info_version_number": "版本：{v0}",

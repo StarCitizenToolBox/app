@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LocalizationUIState {
 
- String? get selectedLanguage; String? get installedCommunityInputMethodSupportVersion; InputMethodApiLanguageData? get communityInputMethodLanguageData; Map<String, ScLocalizationData>? get apiLocalizationData; String get workingVersion; MapEntry<bool, String>? get patchStatus; bool? get isInstalledAdvanced; List<String>? get customizeList; List<LocalizationExtensionItemData>? get localizationExtensionList; Map<String, String>? get installedLocalizationExtensions;
+ String? get selectedLanguage; String? get installedCommunityInputMethodSupportVersion; InputMethodApiLanguageData? get communityInputMethodLanguageData; Map<String, ScLocalizationData>? get apiLocalizationData; String? get apiLocalizationLoadError; String get workingVersion; MapEntry<bool, String>? get patchStatus; bool? get isInstalledAdvanced; List<String>? get customizeList; List<LocalizationExtensionItemData>? get localizationExtensionList; Map<String, String>? get installedLocalizationExtensions;
 /// Create a copy of LocalizationUIState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $LocalizationUIStateCopyWith<LocalizationUIState> get copyWith => _$Localization
 @override
 bool operator ==(Object other) {
   final _this = this as LocalizationUIState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocalizationUIState&&(identical(other.selectedLanguage, _this.selectedLanguage) || other.selectedLanguage == _this.selectedLanguage)&&(identical(other.installedCommunityInputMethodSupportVersion, _this.installedCommunityInputMethodSupportVersion) || other.installedCommunityInputMethodSupportVersion == _this.installedCommunityInputMethodSupportVersion)&&(identical(other.communityInputMethodLanguageData, _this.communityInputMethodLanguageData) || other.communityInputMethodLanguageData == _this.communityInputMethodLanguageData)&&const DeepCollectionEquality().equals(other.apiLocalizationData, _this.apiLocalizationData)&&(identical(other.workingVersion, _this.workingVersion) || other.workingVersion == _this.workingVersion)&&(identical(other.patchStatus, _this.patchStatus) || other.patchStatus == _this.patchStatus)&&(identical(other.isInstalledAdvanced, _this.isInstalledAdvanced) || other.isInstalledAdvanced == _this.isInstalledAdvanced)&&const DeepCollectionEquality().equals(other.customizeList, _this.customizeList)&&const DeepCollectionEquality().equals(other.localizationExtensionList, _this.localizationExtensionList)&&const DeepCollectionEquality().equals(other.installedLocalizationExtensions, _this.installedLocalizationExtensions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocalizationUIState&&(identical(other.selectedLanguage, _this.selectedLanguage) || other.selectedLanguage == _this.selectedLanguage)&&(identical(other.installedCommunityInputMethodSupportVersion, _this.installedCommunityInputMethodSupportVersion) || other.installedCommunityInputMethodSupportVersion == _this.installedCommunityInputMethodSupportVersion)&&(identical(other.communityInputMethodLanguageData, _this.communityInputMethodLanguageData) || other.communityInputMethodLanguageData == _this.communityInputMethodLanguageData)&&const DeepCollectionEquality().equals(other.apiLocalizationData, _this.apiLocalizationData)&&(identical(other.apiLocalizationLoadError, _this.apiLocalizationLoadError) || other.apiLocalizationLoadError == _this.apiLocalizationLoadError)&&(identical(other.workingVersion, _this.workingVersion) || other.workingVersion == _this.workingVersion)&&(identical(other.patchStatus, _this.patchStatus) || other.patchStatus == _this.patchStatus)&&(identical(other.isInstalledAdvanced, _this.isInstalledAdvanced) || other.isInstalledAdvanced == _this.isInstalledAdvanced)&&const DeepCollectionEquality().equals(other.customizeList, _this.customizeList)&&const DeepCollectionEquality().equals(other.localizationExtensionList, _this.localizationExtensionList)&&const DeepCollectionEquality().equals(other.installedLocalizationExtensions, _this.installedLocalizationExtensions));
 }
 
 
 @override
 int get hashCode {
   final _this = this as LocalizationUIState;
-  return Object.hash(runtimeType,_this.selectedLanguage,_this.installedCommunityInputMethodSupportVersion,_this.communityInputMethodLanguageData,const DeepCollectionEquality().hash(_this.apiLocalizationData),_this.workingVersion,_this.patchStatus,_this.isInstalledAdvanced,const DeepCollectionEquality().hash(_this.customizeList),const DeepCollectionEquality().hash(_this.localizationExtensionList),const DeepCollectionEquality().hash(_this.installedLocalizationExtensions));
+  return Object.hash(runtimeType,_this.selectedLanguage,_this.installedCommunityInputMethodSupportVersion,_this.communityInputMethodLanguageData,const DeepCollectionEquality().hash(_this.apiLocalizationData),_this.apiLocalizationLoadError,_this.workingVersion,_this.patchStatus,_this.isInstalledAdvanced,const DeepCollectionEquality().hash(_this.customizeList),const DeepCollectionEquality().hash(_this.localizationExtensionList),const DeepCollectionEquality().hash(_this.installedLocalizationExtensions));
 }
 
 @override
 String toString() {
   final _this = this as LocalizationUIState;
-  return 'LocalizationUIState(selectedLanguage: ${_this.selectedLanguage}, installedCommunityInputMethodSupportVersion: ${_this.installedCommunityInputMethodSupportVersion}, communityInputMethodLanguageData: ${_this.communityInputMethodLanguageData}, apiLocalizationData: ${_this.apiLocalizationData}, workingVersion: ${_this.workingVersion}, patchStatus: ${_this.patchStatus}, isInstalledAdvanced: ${_this.isInstalledAdvanced}, customizeList: ${_this.customizeList}, localizationExtensionList: ${_this.localizationExtensionList}, installedLocalizationExtensions: ${_this.installedLocalizationExtensions})';
+  return 'LocalizationUIState(selectedLanguage: ${_this.selectedLanguage}, installedCommunityInputMethodSupportVersion: ${_this.installedCommunityInputMethodSupportVersion}, communityInputMethodLanguageData: ${_this.communityInputMethodLanguageData}, apiLocalizationData: ${_this.apiLocalizationData}, apiLocalizationLoadError: ${_this.apiLocalizationLoadError}, workingVersion: ${_this.workingVersion}, patchStatus: ${_this.patchStatus}, isInstalledAdvanced: ${_this.isInstalledAdvanced}, customizeList: ${_this.customizeList}, localizationExtensionList: ${_this.localizationExtensionList}, installedLocalizationExtensions: ${_this.installedLocalizationExtensions})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $LocalizationUIStateCopyWith<$Res>  {
   factory $LocalizationUIStateCopyWith(LocalizationUIState value, $Res Function(LocalizationUIState) _then) = _$LocalizationUIStateCopyWithImpl;
 @useResult
 $Res call({
- String? selectedLanguage, String? installedCommunityInputMethodSupportVersion, InputMethodApiLanguageData? communityInputMethodLanguageData, Map<String, ScLocalizationData>? apiLocalizationData, String workingVersion, MapEntry<bool, String>? patchStatus, bool? isInstalledAdvanced, List<String>? customizeList, List<LocalizationExtensionItemData>? localizationExtensionList, Map<String, String>? installedLocalizationExtensions
+ String? selectedLanguage, String? installedCommunityInputMethodSupportVersion, InputMethodApiLanguageData? communityInputMethodLanguageData, Map<String, ScLocalizationData>? apiLocalizationData, String? apiLocalizationLoadError, String workingVersion, MapEntry<bool, String>? patchStatus, bool? isInstalledAdvanced, List<String>? customizeList, List<LocalizationExtensionItemData>? localizationExtensionList, Map<String, String>? installedLocalizationExtensions
 });
 
 
@@ -68,13 +68,14 @@ class _$LocalizationUIStateCopyWithImpl<$Res>
 
 /// Create a copy of LocalizationUIState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? selectedLanguage = freezed,Object? installedCommunityInputMethodSupportVersion = freezed,Object? communityInputMethodLanguageData = freezed,Object? apiLocalizationData = freezed,Object? workingVersion = null,Object? patchStatus = freezed,Object? isInstalledAdvanced = freezed,Object? customizeList = freezed,Object? localizationExtensionList = freezed,Object? installedLocalizationExtensions = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? selectedLanguage = freezed,Object? installedCommunityInputMethodSupportVersion = freezed,Object? communityInputMethodLanguageData = freezed,Object? apiLocalizationData = freezed,Object? apiLocalizationLoadError = freezed,Object? workingVersion = null,Object? patchStatus = freezed,Object? isInstalledAdvanced = freezed,Object? customizeList = freezed,Object? localizationExtensionList = freezed,Object? installedLocalizationExtensions = freezed,}) {
   return _then(LocalizationUIState(
 selectedLanguage: freezed == selectedLanguage ? _self.selectedLanguage : selectedLanguage // ignore: cast_nullable_to_non_nullable
 as String?,installedCommunityInputMethodSupportVersion: freezed == installedCommunityInputMethodSupportVersion ? _self.installedCommunityInputMethodSupportVersion : installedCommunityInputMethodSupportVersion // ignore: cast_nullable_to_non_nullable
 as String?,communityInputMethodLanguageData: freezed == communityInputMethodLanguageData ? _self.communityInputMethodLanguageData : communityInputMethodLanguageData // ignore: cast_nullable_to_non_nullable
 as InputMethodApiLanguageData?,apiLocalizationData: freezed == apiLocalizationData ? _self.apiLocalizationData : apiLocalizationData // ignore: cast_nullable_to_non_nullable
-as Map<String, ScLocalizationData>?,workingVersion: null == workingVersion ? _self.workingVersion : workingVersion // ignore: cast_nullable_to_non_nullable
+as Map<String, ScLocalizationData>?,apiLocalizationLoadError: freezed == apiLocalizationLoadError ? _self.apiLocalizationLoadError : apiLocalizationLoadError // ignore: cast_nullable_to_non_nullable
+as String?,workingVersion: null == workingVersion ? _self.workingVersion : workingVersion // ignore: cast_nullable_to_non_nullable
 as String,patchStatus: freezed == patchStatus ? _self.patchStatus : patchStatus // ignore: cast_nullable_to_non_nullable
 as MapEntry<bool, String>?,isInstalledAdvanced: freezed == isInstalledAdvanced ? _self.isInstalledAdvanced : isInstalledAdvanced // ignore: cast_nullable_to_non_nullable
 as bool?,customizeList: freezed == customizeList ? _self.customizeList : customizeList // ignore: cast_nullable_to_non_nullable
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? selectedLanguage,  String? installedCommunityInputMethodSupportVersion,  InputMethodApiLanguageData? communityInputMethodLanguageData,  Map<String, ScLocalizationData>? apiLocalizationData,  String workingVersion,  MapEntry<bool, String>? patchStatus,  bool? isInstalledAdvanced,  List<String>? customizeList,  List<LocalizationExtensionItemData>? localizationExtensionList,  Map<String, String>? installedLocalizationExtensions)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? selectedLanguage,  String? installedCommunityInputMethodSupportVersion,  InputMethodApiLanguageData? communityInputMethodLanguageData,  Map<String, ScLocalizationData>? apiLocalizationData,  String? apiLocalizationLoadError,  String workingVersion,  MapEntry<bool, String>? patchStatus,  bool? isInstalledAdvanced,  List<String>? customizeList,  List<LocalizationExtensionItemData>? localizationExtensionList,  Map<String, String>? installedLocalizationExtensions)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LocalizationUIState() when $default != null:
-return $default(_that.selectedLanguage,_that.installedCommunityInputMethodSupportVersion,_that.communityInputMethodLanguageData,_that.apiLocalizationData,_that.workingVersion,_that.patchStatus,_that.isInstalledAdvanced,_that.customizeList,_that.localizationExtensionList,_that.installedLocalizationExtensions);case _:
+return $default(_that.selectedLanguage,_that.installedCommunityInputMethodSupportVersion,_that.communityInputMethodLanguageData,_that.apiLocalizationData,_that.apiLocalizationLoadError,_that.workingVersion,_that.patchStatus,_that.isInstalledAdvanced,_that.customizeList,_that.localizationExtensionList,_that.installedLocalizationExtensions);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.selectedLanguage,_that.installedCommunityInputMethodSuppor
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? selectedLanguage,  String? installedCommunityInputMethodSupportVersion,  InputMethodApiLanguageData? communityInputMethodLanguageData,  Map<String, ScLocalizationData>? apiLocalizationData,  String workingVersion,  MapEntry<bool, String>? patchStatus,  bool? isInstalledAdvanced,  List<String>? customizeList,  List<LocalizationExtensionItemData>? localizationExtensionList,  Map<String, String>? installedLocalizationExtensions)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? selectedLanguage,  String? installedCommunityInputMethodSupportVersion,  InputMethodApiLanguageData? communityInputMethodLanguageData,  Map<String, ScLocalizationData>? apiLocalizationData,  String? apiLocalizationLoadError,  String workingVersion,  MapEntry<bool, String>? patchStatus,  bool? isInstalledAdvanced,  List<String>? customizeList,  List<LocalizationExtensionItemData>? localizationExtensionList,  Map<String, String>? installedLocalizationExtensions)  $default,) {final _that = this;
 switch (_that) {
 case _LocalizationUIState():
-return $default(_that.selectedLanguage,_that.installedCommunityInputMethodSupportVersion,_that.communityInputMethodLanguageData,_that.apiLocalizationData,_that.workingVersion,_that.patchStatus,_that.isInstalledAdvanced,_that.customizeList,_that.localizationExtensionList,_that.installedLocalizationExtensions);case _:
+return $default(_that.selectedLanguage,_that.installedCommunityInputMethodSupportVersion,_that.communityInputMethodLanguageData,_that.apiLocalizationData,_that.apiLocalizationLoadError,_that.workingVersion,_that.patchStatus,_that.isInstalledAdvanced,_that.customizeList,_that.localizationExtensionList,_that.installedLocalizationExtensions);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.selectedLanguage,_that.installedCommunityInputMethodSuppor
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? selectedLanguage,  String? installedCommunityInputMethodSupportVersion,  InputMethodApiLanguageData? communityInputMethodLanguageData,  Map<String, ScLocalizationData>? apiLocalizationData,  String workingVersion,  MapEntry<bool, String>? patchStatus,  bool? isInstalledAdvanced,  List<String>? customizeList,  List<LocalizationExtensionItemData>? localizationExtensionList,  Map<String, String>? installedLocalizationExtensions)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? selectedLanguage,  String? installedCommunityInputMethodSupportVersion,  InputMethodApiLanguageData? communityInputMethodLanguageData,  Map<String, ScLocalizationData>? apiLocalizationData,  String? apiLocalizationLoadError,  String workingVersion,  MapEntry<bool, String>? patchStatus,  bool? isInstalledAdvanced,  List<String>? customizeList,  List<LocalizationExtensionItemData>? localizationExtensionList,  Map<String, String>? installedLocalizationExtensions)?  $default,) {final _that = this;
 switch (_that) {
 case _LocalizationUIState() when $default != null:
-return $default(_that.selectedLanguage,_that.installedCommunityInputMethodSupportVersion,_that.communityInputMethodLanguageData,_that.apiLocalizationData,_that.workingVersion,_that.patchStatus,_that.isInstalledAdvanced,_that.customizeList,_that.localizationExtensionList,_that.installedLocalizationExtensions);case _:
+return $default(_that.selectedLanguage,_that.installedCommunityInputMethodSupportVersion,_that.communityInputMethodLanguageData,_that.apiLocalizationData,_that.apiLocalizationLoadError,_that.workingVersion,_that.patchStatus,_that.isInstalledAdvanced,_that.customizeList,_that.localizationExtensionList,_that.installedLocalizationExtensions);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.selectedLanguage,_that.installedCommunityInputMethodSuppor
 
 
 class _LocalizationUIState implements LocalizationUIState {
-   _LocalizationUIState({this.selectedLanguage, this.installedCommunityInputMethodSupportVersion, this.communityInputMethodLanguageData,  Map<String, ScLocalizationData>? apiLocalizationData, this.workingVersion = "", this.patchStatus, this.isInstalledAdvanced,  List<String>? customizeList,  List<LocalizationExtensionItemData>? localizationExtensionList,  Map<String, String>? installedLocalizationExtensions}): _apiLocalizationData = apiLocalizationData,_customizeList = customizeList,_localizationExtensionList = localizationExtensionList,_installedLocalizationExtensions = installedLocalizationExtensions;
+   _LocalizationUIState({this.selectedLanguage, this.installedCommunityInputMethodSupportVersion, this.communityInputMethodLanguageData,  Map<String, ScLocalizationData>? apiLocalizationData, this.apiLocalizationLoadError, this.workingVersion = "", this.patchStatus, this.isInstalledAdvanced,  List<String>? customizeList,  List<LocalizationExtensionItemData>? localizationExtensionList,  Map<String, String>? installedLocalizationExtensions}): _apiLocalizationData = apiLocalizationData,_customizeList = customizeList,_localizationExtensionList = localizationExtensionList,_installedLocalizationExtensions = installedLocalizationExtensions;
   
 
 @override final  String? selectedLanguage;
@@ -236,6 +237,7 @@ class _LocalizationUIState implements LocalizationUIState {
   return EqualUnmodifiableMapView(value);
 }
 
+@override final  String? apiLocalizationLoadError;
 @override@JsonKey() final  String workingVersion;
 @override final  MapEntry<bool, String>? patchStatus;
 @override final  bool? isInstalledAdvanced;
@@ -277,18 +279,18 @@ _$LocalizationUIStateCopyWith<_LocalizationUIState> get copyWith => __$Localizat
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocalizationUIState&&(identical(other.selectedLanguage, selectedLanguage) || other.selectedLanguage == selectedLanguage)&&(identical(other.installedCommunityInputMethodSupportVersion, installedCommunityInputMethodSupportVersion) || other.installedCommunityInputMethodSupportVersion == installedCommunityInputMethodSupportVersion)&&(identical(other.communityInputMethodLanguageData, communityInputMethodLanguageData) || other.communityInputMethodLanguageData == communityInputMethodLanguageData)&&const DeepCollectionEquality().equals(other.apiLocalizationData, _apiLocalizationData)&&(identical(other.workingVersion, workingVersion) || other.workingVersion == workingVersion)&&(identical(other.patchStatus, patchStatus) || other.patchStatus == patchStatus)&&(identical(other.isInstalledAdvanced, isInstalledAdvanced) || other.isInstalledAdvanced == isInstalledAdvanced)&&const DeepCollectionEquality().equals(other.customizeList, _customizeList)&&const DeepCollectionEquality().equals(other.localizationExtensionList, _localizationExtensionList)&&const DeepCollectionEquality().equals(other.installedLocalizationExtensions, _installedLocalizationExtensions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocalizationUIState&&(identical(other.selectedLanguage, selectedLanguage) || other.selectedLanguage == selectedLanguage)&&(identical(other.installedCommunityInputMethodSupportVersion, installedCommunityInputMethodSupportVersion) || other.installedCommunityInputMethodSupportVersion == installedCommunityInputMethodSupportVersion)&&(identical(other.communityInputMethodLanguageData, communityInputMethodLanguageData) || other.communityInputMethodLanguageData == communityInputMethodLanguageData)&&const DeepCollectionEquality().equals(other.apiLocalizationData, _apiLocalizationData)&&(identical(other.apiLocalizationLoadError, apiLocalizationLoadError) || other.apiLocalizationLoadError == apiLocalizationLoadError)&&(identical(other.workingVersion, workingVersion) || other.workingVersion == workingVersion)&&(identical(other.patchStatus, patchStatus) || other.patchStatus == patchStatus)&&(identical(other.isInstalledAdvanced, isInstalledAdvanced) || other.isInstalledAdvanced == isInstalledAdvanced)&&const DeepCollectionEquality().equals(other.customizeList, _customizeList)&&const DeepCollectionEquality().equals(other.localizationExtensionList, _localizationExtensionList)&&const DeepCollectionEquality().equals(other.installedLocalizationExtensions, _installedLocalizationExtensions));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,selectedLanguage,installedCommunityInputMethodSupportVersion,communityInputMethodLanguageData,const DeepCollectionEquality().hash(_apiLocalizationData),workingVersion,patchStatus,isInstalledAdvanced,const DeepCollectionEquality().hash(_customizeList),const DeepCollectionEquality().hash(_localizationExtensionList),const DeepCollectionEquality().hash(_installedLocalizationExtensions));
+    return Object.hash(runtimeType,selectedLanguage,installedCommunityInputMethodSupportVersion,communityInputMethodLanguageData,const DeepCollectionEquality().hash(_apiLocalizationData),apiLocalizationLoadError,workingVersion,patchStatus,isInstalledAdvanced,const DeepCollectionEquality().hash(_customizeList),const DeepCollectionEquality().hash(_localizationExtensionList),const DeepCollectionEquality().hash(_installedLocalizationExtensions));
 }
 
 @override
 String toString() {
-    return 'LocalizationUIState(selectedLanguage: $selectedLanguage, installedCommunityInputMethodSupportVersion: $installedCommunityInputMethodSupportVersion, communityInputMethodLanguageData: $communityInputMethodLanguageData, apiLocalizationData: $apiLocalizationData, workingVersion: $workingVersion, patchStatus: $patchStatus, isInstalledAdvanced: $isInstalledAdvanced, customizeList: $customizeList, localizationExtensionList: $localizationExtensionList, installedLocalizationExtensions: $installedLocalizationExtensions)';
+    return 'LocalizationUIState(selectedLanguage: $selectedLanguage, installedCommunityInputMethodSupportVersion: $installedCommunityInputMethodSupportVersion, communityInputMethodLanguageData: $communityInputMethodLanguageData, apiLocalizationData: $apiLocalizationData, apiLocalizationLoadError: $apiLocalizationLoadError, workingVersion: $workingVersion, patchStatus: $patchStatus, isInstalledAdvanced: $isInstalledAdvanced, customizeList: $customizeList, localizationExtensionList: $localizationExtensionList, installedLocalizationExtensions: $installedLocalizationExtensions)';
 }
 
 
@@ -299,7 +301,7 @@ abstract mixin class _$LocalizationUIStateCopyWith<$Res> implements $Localizatio
   factory _$LocalizationUIStateCopyWith(_LocalizationUIState value, $Res Function(_LocalizationUIState) _then) = __$LocalizationUIStateCopyWithImpl;
 @override @useResult
 $Res call({
- String? selectedLanguage, String? installedCommunityInputMethodSupportVersion, InputMethodApiLanguageData? communityInputMethodLanguageData, Map<String, ScLocalizationData>? apiLocalizationData, String workingVersion, MapEntry<bool, String>? patchStatus, bool? isInstalledAdvanced, List<String>? customizeList, List<LocalizationExtensionItemData>? localizationExtensionList, Map<String, String>? installedLocalizationExtensions
+ String? selectedLanguage, String? installedCommunityInputMethodSupportVersion, InputMethodApiLanguageData? communityInputMethodLanguageData, Map<String, ScLocalizationData>? apiLocalizationData, String? apiLocalizationLoadError, String workingVersion, MapEntry<bool, String>? patchStatus, bool? isInstalledAdvanced, List<String>? customizeList, List<LocalizationExtensionItemData>? localizationExtensionList, Map<String, String>? installedLocalizationExtensions
 });
 
 
@@ -316,13 +318,14 @@ class __$LocalizationUIStateCopyWithImpl<$Res>
 
 /// Create a copy of LocalizationUIState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? selectedLanguage = freezed,Object? installedCommunityInputMethodSupportVersion = freezed,Object? communityInputMethodLanguageData = freezed,Object? apiLocalizationData = freezed,Object? workingVersion = null,Object? patchStatus = freezed,Object? isInstalledAdvanced = freezed,Object? customizeList = freezed,Object? localizationExtensionList = freezed,Object? installedLocalizationExtensions = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? selectedLanguage = freezed,Object? installedCommunityInputMethodSupportVersion = freezed,Object? communityInputMethodLanguageData = freezed,Object? apiLocalizationData = freezed,Object? apiLocalizationLoadError = freezed,Object? workingVersion = null,Object? patchStatus = freezed,Object? isInstalledAdvanced = freezed,Object? customizeList = freezed,Object? localizationExtensionList = freezed,Object? installedLocalizationExtensions = freezed,}) {
   return _then(_LocalizationUIState(
 selectedLanguage: freezed == selectedLanguage ? _self.selectedLanguage : selectedLanguage // ignore: cast_nullable_to_non_nullable
 as String?,installedCommunityInputMethodSupportVersion: freezed == installedCommunityInputMethodSupportVersion ? _self.installedCommunityInputMethodSupportVersion : installedCommunityInputMethodSupportVersion // ignore: cast_nullable_to_non_nullable
 as String?,communityInputMethodLanguageData: freezed == communityInputMethodLanguageData ? _self.communityInputMethodLanguageData : communityInputMethodLanguageData // ignore: cast_nullable_to_non_nullable
 as InputMethodApiLanguageData?,apiLocalizationData: freezed == apiLocalizationData ? _self._apiLocalizationData : apiLocalizationData // ignore: cast_nullable_to_non_nullable
-as Map<String, ScLocalizationData>?,workingVersion: null == workingVersion ? _self.workingVersion : workingVersion // ignore: cast_nullable_to_non_nullable
+as Map<String, ScLocalizationData>?,apiLocalizationLoadError: freezed == apiLocalizationLoadError ? _self.apiLocalizationLoadError : apiLocalizationLoadError // ignore: cast_nullable_to_non_nullable
+as String?,workingVersion: null == workingVersion ? _self.workingVersion : workingVersion // ignore: cast_nullable_to_non_nullable
 as String,patchStatus: freezed == patchStatus ? _self.patchStatus : patchStatus // ignore: cast_nullable_to_non_nullable
 as MapEntry<bool, String>?,isInstalledAdvanced: freezed == isInstalledAdvanced ? _self.isInstalledAdvanced : isInstalledAdvanced // ignore: cast_nullable_to_non_nullable
 as bool?,customizeList: freezed == customizeList ? _self._customizeList : customizeList // ignore: cast_nullable_to_non_nullable
