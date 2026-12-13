@@ -21,7 +21,7 @@ Future<void> sendNotify({
   appId: appId,
 );
 
-Future<BigInt> getSystemMemorySizeGb() =>
+Future<double> getSystemMemorySizeGb() =>
     RustLib.instance.api.crateApiWin32ApiGetSystemMemorySizeGb();
 
 Future<int> getNumberOfLogicalProcessors() =>

@@ -5,6 +5,7 @@ import 'package:flutter_tilt/flutter_tilt.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:starcitizen_doctor/api/analytics.dart';
 import 'package:starcitizen_doctor/common/helper/log_helper.dart';
+import 'package:starcitizen_doctor/common/helper/memory_requirement.dart';
 import 'package:starcitizen_doctor/common/helper/system_helper.dart';
 import 'package:starcitizen_doctor/common/utils/log.dart';
 import 'package:starcitizen_doctor/ui/home/home_ui_model.dart';
@@ -222,10 +223,23 @@ class HomeGameDoctorUI extends HookConsumerWidget {
       ),
       "low_ram": MapEntry(
         S.current.doctor_info_result_low_physical_memory,
-        S.current.doctor_info_result_memory_requirement(item.value),
+        S.current.doctor_info_result_memory_requirement(
+          MemoryRequirement.minimumGB,
+          MemoryRequirement.recommendedGB,
+          item.value,
+        ),
+      ),
+      "ram_below_recommended": MapEntry(
+        S.current.doctor_info_result_memory_below_recommended,
+        S.current.doctor_info_result_memory_recommendation(
+          MemoryRequirement.recommendedGB,
+          item.value,
+        ),
       ),
     };
     bool isCheckedError = errorNames.containsKey(item.key);
+    // Advisories with nothing to fix automatically (more RAM is hardware).
+    const manualOnly = {"low_ram", "ram_below_recommended"};
 
     if (isCheckedError) {
       return Container(
@@ -255,7 +269,10 @@ class HomeGameDoctorUI extends HookConsumerWidget {
             ),
           ),
           trailing: Button(
-            onPressed: (errorNames[item.key]?.value == null || state.isFixing)
+            onPressed:
+                (errorNames[item.key]?.value == null ||
+                    manualOnly.contains(item.key) ||
+                    state.isFixing)
                 ? null
                 : () async {
                     await model.doFix(context, item);

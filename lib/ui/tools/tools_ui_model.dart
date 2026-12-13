@@ -13,6 +13,7 @@ import 'package:starcitizen_doctor/api/analytics.dart';
 import 'package:starcitizen_doctor/api/api.dart';
 import 'package:starcitizen_doctor/common/conf/conf.dart';
 import 'package:starcitizen_doctor/common/helper/log_helper.dart';
+import 'package:starcitizen_doctor/common/helper/memory_requirement.dart';
 import 'package:starcitizen_doctor/common/helper/system_helper.dart';
 import 'package:starcitizen_doctor/common/io/rs_http.dart';
 import 'package:starcitizen_doctor/common/utils/log.dart';
@@ -560,7 +561,7 @@ class ToolsUIModel extends _$ToolsUIModel {
     return S.current.tools_action_info_system_info_content(
       await SystemHelper.getSystemName(),
       await SystemHelper.getCpuName(),
-      await SystemHelper.getSystemMemorySizeGB(),
+      MemoryRequirement.displayGB(await SystemHelper.getSystemMemorySizeGB()),
       await SystemHelper.getGpuInfo(),
       await SystemHelper.getDiskInfo(),
     );
@@ -911,7 +912,10 @@ class ToolsUIModel extends _$ToolsUIModel {
 
   Future<void> _keybinding(BuildContext context) async {
     if (state.scInstalledPath.isEmpty) {
-      showToast(context, S.current.tools_action_info_valid_game_directory_needed);
+      showToast(
+        context,
+        S.current.tools_action_info_valid_game_directory_needed,
+      );
       return;
     }
     context.push("/tools/keybinding", extra: {'path': state.scInstalledPath});

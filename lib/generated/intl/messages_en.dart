@@ -83,397 +83,400 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m26(v0) => "Fix suggestion: ${v0}";
 
-  static String m27(v0) =>
-      "You need at least 16GB of physical memory (RAM) to run this game. (Current size: ${v0})";
+  static String m27(v0, v1) =>
+      "${v0}GB or more of physical memory (RAM) is recommended; with less, the game is prone to crashing. (Current size: ${v1}GB)";
 
-  static String m28(v0) => "Please upgrade your system (${v0})";
+  static String m28(v0, v1, v2) =>
+      "You need at least ${v0}GB of physical memory (RAM) to run this game; ${v1}GB or more is recommended. (Current size: ${v2}GB)";
 
-  static String m29(v0) => "One-Click Diagnosis -> ${v0}";
+  static String m29(v0) => "Please upgrade your system (${v0})";
 
-  static String m30(v0) => "Checked: ${v0}";
+  static String m30(v0) => "One-Click Diagnosis -> ${v0}";
 
-  static String m31(v0) => "Checking... (${v0}%)";
+  static String m31(v0) => "Checked: ${v0}";
 
-  static String m32(v0, v1) => "Download: ${v0}/s    Upload: ${v1}/s";
+  static String m32(v0) => "Checking... (${v0}%)";
 
-  static String m33(v0) => "Downloaded: ${v0}";
+  static String m33(v0, v1) => "Download: ${v0}/s    Upload: ${v1}/s";
 
-  static String m34(v0) => "Downloading... (${v0}%)";
+  static String m34(v0) => "Downloaded: ${v0}";
 
-  static String m35(v0) => "Status: ${v0}";
+  static String m35(v0) => "Downloading... (${v0}%)";
 
-  static String m36(v1) => "Total Size: ${v1}";
+  static String m36(v0) => "Status: ${v0}";
 
-  static String m37(v0) => "Uploaded: ${v0}";
+  static String m37(v1) => "Total Size: ${v1}";
 
-  static String m38(v0) =>
-      "Failed to initialize web localization resources! ${v0}";
+  static String m38(v0) => "Uploaded: ${v0}";
 
   static String m39(v0) =>
+      "Failed to initialize web localization resources! ${v0}";
+
+  static String m40(v0) =>
       "Scan complete, found ${v0} valid installation directories";
 
-  static String m40(v0) => "${v0} days ";
+  static String m41(v0) => "${v0} days ";
 
-  static String m41(v0) => "Loaded localization version: ${v0}";
+  static String m42(v0) => "Loaded localization version: ${v0}";
 
-  static String m42(v0) => "Advanced Localization -> ${v0}";
+  static String m43(v0) => "Advanced Localization -> ${v0}";
 
-  static String m43(v0, v1) =>
+  static String m44(v0, v1) =>
       "Localization text lines: ${v0}  P4K text lines: ${v1}";
 
-  static String m44(v0) => "Preview: ${v0}";
-
-  static String m45(v0) =>
-      "There\'s a new version of the localization you installed on ${v0}!";
+  static String m45(v0) => "Preview: ${v0}";
 
   static String m46(v0) =>
-      "Delete the local file? You can try downloading it again later. Error message:\n${v0}";
+      "There\'s a new version of the localization you installed on ${v0}!";
 
   static String m47(v0) =>
+      "Delete the local file? You can try downloading it again later. Error message:\n${v0}";
+
+  static String m48(v0) =>
       "${v0}\n\nThe local translation model has poor handling of mixed Chinese and English; if needed, it is recommended to send them separately.";
 
-  static String m48(v0) => "Community Input Method Support: ${v0}";
+  static String m49(v0) => "Community Input Method Support: ${v0}";
 
-  static String m49(v0) => "Failed to start: ${v0}";
-
-  static String m50(v0) =>
-      "These characters cannot be converted and will become spaces: ${v0}  Press Enter again to send anyway";
+  static String m50(v0) => "Failed to start: ${v0}";
 
   static String m51(v0) =>
+      "These characters cannot be converted and will become spaces: ${v0}  Press Enter again to send anyway";
+
+  static String m52(v0) =>
       "Usage: press ${v0} in game → type Chinese → Enter to send; Esc to cancel. Drag the empty area of the input box to move it.";
 
-  static String m52(v0) => "Community input method support updated to: ${v0}";
+  static String m53(v0) => "Community input method support updated to: ${v0}";
 
-  static String m53(v0) => "${v0} actions";
+  static String m54(v0) => "${v0} actions";
 
-  static String m54(v0) => "${v0} bound";
+  static String m55(v0) => "${v0} bound";
 
-  static String m55(v0, v1) => "\"${v0}\" (${v1})";
+  static String m56(v0, v1) => "\"${v0}\" (${v1})";
 
-  static String m56(v0) => "Default: ${v0}";
+  static String m57(v0) => "Default: ${v0}";
 
-  static String m57(v0) =>
+  static String m58(v0) =>
       "actionmaps.xml changed after this tool loaded it (for example, bindings changed in-game). Saving replaces those changes; the current file is backed up to:\n${v0}";
 
-  static String m58(v0, v1) =>
+  static String m59(v0, v1) =>
       "Exported to ${v0}\n\nLoad it from the game\'s keybinding options, or enter in the console:\n${v1}";
 
-  static String m59(v0, v1, v2) =>
+  static String m60(v0, v1, v2) =>
       "Exported to ${v0} channel(s): ${v1}\n\nLoad it from the game\'s keybinding options, or enter in the console:\n${v2}";
 
-  static String m60(v0) => "Apply ${v0} changes";
+  static String m61(v0) => "Apply ${v0} changes";
 
-  static String m61(v0) => "${v0} changes";
+  static String m62(v0) => "${v0} changes";
 
-  static String m62(v0) => "Import failed: ${v0}";
+  static String m63(v0) => "Import failed: ${v0}";
 
-  static String m63(v0) => "Import: ${v0}";
+  static String m64(v0) => "Import: ${v0}";
 
-  static String m64(v0) => "${v0} inputs in use";
+  static String m65(v0) => "${v0} inputs in use";
 
-  static String m65(v0) =>
+  static String m66(v0) =>
       "Each action has one ${v0} slot; binding here replaces its current ${v0} input.";
 
-  static String m66(v0) => "Bound to ${v0} actions";
+  static String m67(v0) => "Bound to ${v0} actions";
 
-  static String m67(v0) => "${v0} axis";
+  static String m68(v0) => "${v0} axis";
 
-  static String m68(v0) => "Button ${v0}";
+  static String m69(v0) => "Button ${v0}";
 
-  static String m69(v0, v1) => "Hat${v0} ${v1}";
+  static String m70(v0, v1) => "Hat${v0} ${v1}";
 
-  static String m70(v0) => "${v0} rotation";
+  static String m71(v0) => "${v0} rotation";
 
-  static String m71(v0) => "Slider ${v0}";
+  static String m72(v0) => "Slider ${v0}";
 
-  static String m72(v0) =>
+  static String m73(v0) =>
       "These files already exist and will be replaced:\n${v0}";
 
-  static String m73(v0) => "Fires after holding for ${v0} s";
+  static String m74(v0) => "Fires after holding for ${v0} s";
 
-  static String m74(v0) => "Fires on ${v0} quick presses";
-
-  static String m75(v0) =>
-      "A tap toggles on/off; holding longer than ${v0} s keeps it on only while held";
+  static String m75(v0) => "Fires on ${v0} quick presses";
 
   static String m76(v0) =>
+      "A tap toggles on/off; holding longer than ${v0} s keeps it on only while held";
+
+  static String m77(v0) =>
       "Fires when released within ${v0} s; holding longer does nothing";
 
-  static String m77(v0) => "Game default (${v0})";
+  static String m78(v0) => "Game default (${v0})";
 
-  static String m78(v0) => "Mouse ${v0} axis";
+  static String m79(v0) => "Mouse ${v0} axis";
 
-  static String m79(v0) => "Mouse button ${v0}";
+  static String m80(v0) => "Mouse button ${v0}";
 
-  static String m80(v0) => "No action matches \"${v0}\"";
+  static String m81(v0) => "No action matches \"${v0}\"";
 
-  static String m81(v0) => "Action: ${v0}";
+  static String m82(v0) => "Action: ${v0}";
 
-  static String m82(v0) =>
+  static String m83(v0) =>
       "${v0} already uses this input; they would fire together in the same situation.";
 
-  static String m83(v0) => "This input is saved in the ${v0} slot";
+  static String m84(v0) => "This input is saved in the ${v0} slot";
 
-  static String m84(v0) =>
+  static String m85(v0) =>
       "${v0} held — press another key for a combo, or release to bind ${v0} itself";
 
-  static String m85(v0) => "Record ${v0} input";
-
-  static String m86(v0, v1) =>
-      "Also bound to \"${v0}\" (${v1}); both fire in the same situation";
+  static String m86(v0) => "Record ${v0} input";
 
   static String m87(v0, v1) =>
-      "Game default also uses it for \"${v0}\" (${v1})";
+      "Also bound to \"${v0}\" (${v1}); both fire in the same situation";
 
   static String m88(v0, v1) =>
+      "Game default also uses it for \"${v0}\" (${v1})";
+
+  static String m89(v0, v1) =>
       "Also used by \"${v0}\" (${v1}): a tap / hold combo, not a conflict";
 
-  static String m89(v0) =>
+  static String m90(v0) =>
       "The current actionmaps.xml is backed up to ${v0} first.";
 
-  static String m90(v0) =>
+  static String m91(v0) =>
       "${v0} actions still conflict; they will fire together in game.";
 
-  static String m91(v0) => "${v0} customised bindings";
+  static String m92(v0) => "${v0} customised bindings";
 
-  static String m92(v0) => "Saved · ${v0} customised";
+  static String m93(v0) => "Saved · ${v0} customised";
 
-  static String m93(v0, v1, v2) =>
+  static String m94(v0, v1, v2) =>
       "Source: Data.p4k · ${v0} · ${v1} actions · language ${v2}";
 
-  static String m94(v0) => "${v0} customised · unsaved changes";
+  static String m95(v0) => "${v0} customised · unsaved changes";
 
-  static String m95(v0) =>
+  static String m96(v0) =>
       "actionmaps.xml written; it takes effect next time the game starts.\nBackup: ${v0}";
 
-  static String m96(v0, v1) =>
+  static String m97(v0, v1) =>
       "actionmaps.xml written to ${v0} channel(s): ${v1}. Takes effect next time the game starts; the previous files were backed up.";
 
-  static String m97(v0, v1) =>
+  static String m98(v0, v1) =>
       "${v0} extensions have updates: ${v1}. Please go to Localization Management to reinstall.";
 
-  static String m98(v0, v1) =>
+  static String m99(v0, v1) =>
       "${v0} has a new version ${v1}. Please go to Localization Management to reinstall.";
 
-  static String m99(v0) => "Channel: ${v0}";
+  static String m100(v0) => "Channel: ${v0}";
 
-  static String m100(v0) => "Enabled (${v0}):";
+  static String m101(v0) => "Enabled (${v0}):";
 
-  static String m101(v0) => "Installation error!\n\n ${v0}";
+  static String m102(v0) => "Installation error!\n\n ${v0}";
 
-  static String m102(v0) => "Installed version: ${v0}";
+  static String m103(v0) => "Installed version: ${v0}";
 
-  static String m103(v0) => "Update time: ${v0}";
+  static String m104(v0) => "Update time: ${v0}";
 
-  static String m104(v0) => "Version number: ${v0}";
+  static String m105(v0) => "Version number: ${v0}";
 
-  static String m105(v0, v1, v2, v3, v4) =>
+  static String m106(v0, v1, v2, v3, v4) =>
       "Area: ${v0}   Player driving: ${v1}   Collision entity: ${v2} \nCollision vehicle: ${v3}   Collision distance: ${v4} ";
 
-  static String m106(v0, v2, v3) =>
+  static String m107(v0, v2, v3) =>
       "Victim ID: ${v0}   \nLocation: ${v2}  \nArea: ${v3}";
 
-  static String m107(v0) => "Detailed information: ${v0}";
+  static String m108(v0) => "Detailed information: ${v0}";
 
-  static String m108(v0, v1, v2, v3, v4) =>
+  static String m109(v0, v1, v2, v3, v4) =>
       "Kills: ${v0}   Deaths: ${v1}   Suicides: ${v2}  \nVehicle Destruction (Soft Death): ${v3}   Vehicle Destruction (Disintegration): ${v4}";
 
-  static String m109(v0, v1) => "Mode: ${v0}   Time taken: ${v1} seconds";
+  static String m110(v0, v1) => "Mode: ${v0}   Time taken: ${v1} seconds";
 
-  static String m110(v0, v1, v2) => "${v0} hours ${v1} minutes ${v2} seconds";
+  static String m111(v0, v1, v2) => "${v0} hours ${v1} minutes ${v2} seconds";
 
-  static String m111(v0, v1) => "Player ID: ${v0}   Location: ${v1}";
+  static String m112(v0, v1) => "Player ID: ${v0}   Location: ${v1}";
 
-  static String m112(v0) => "Player ${v0} logged in...";
+  static String m113(v0) => "Player ${v0} logged in...";
 
-  static String m113(v0, v1, v2, v3, v4) =>
+  static String m114(v0, v1, v2, v3, v4) =>
       "Vehicle model: ${v0}   \nArea: ${v1} \nDamage level: ${v2} (${v3})   Responsible party: ${v4}";
 
-  static String m114(v0) => "Current status: ${v0}";
+  static String m115(v0) => "Current status: ${v0}";
 
-  static String m115(v0, v1, v2) =>
+  static String m116(v0, v1, v2) =>
       "${v0}    Min value: ${v1} / Max value: ${v2}";
 
-  static String m116(v0) => "Performance Optimization -> ${v0}";
-
-  static String m117(v0) =>
-      "Cache size ${v0}MB, clears the localization file cache downloaded by SCToolbox, does not affect installed localizations";
+  static String m117(v0) => "Performance Optimization -> ${v0}";
 
   static String m118(v0) =>
-      "Number of cores set: ${v0} (This feature applies to SCToolbox one-click launch on the homepage or RSI Launcher admin mode in tools. When set to 0, this feature is not enabled)";
+      "Cache size ${v0}MB, clears the localization file cache downloaded by SCToolbox, does not affect installed localizations";
 
   static String m119(v0) =>
+      "Number of cores set: ${v0} (This feature applies to SCToolbox one-click launch on the homepage or RSI Launcher admin mode in tools. When set to 0, this feature is not enabled)";
+
+  static String m120(v0) =>
       "⚠ AnalyticsApi.touch(\"launch\") error: ${v0} - continuing";
 
-  static String m120(v0) => "✗ appModel.initApp() error: ${v0}";
+  static String m121(v0) => "✗ appModel.initApp() error: ${v0}";
 
-  static String m121(v0) => "⚠ aria2cModelProvider initialization error: ${v0}";
+  static String m122(v0) => "⚠ aria2cModelProvider initialization error: ${v0}";
 
-  static String m122(v0) => "⚠ URLConf.checkHost() error: ${v0} - continuing";
+  static String m123(v0) => "⚠ URLConf.checkHost() error: ${v0} - continuing";
 
-  static String m123(v0) =>
+  static String m124(v0) =>
       "⚠ appModel.checkUpdate() error: ${v0} - continuing";
 
-  static String m124(v0) => "[Diagnostic] Failed to close Hive boxes: ${v0}";
+  static String m125(v0) => "[Diagnostic] Failed to close Hive boxes: ${v0}";
 
-  static String m125(v0) =>
+  static String m126(v0) =>
       "[Diagnostic] Database directory does not exist: ${v0}";
 
-  static String m126(v0) => "[Diagnostic] Deleting database directory: ${v0}";
+  static String m127(v0) => "[Diagnostic] Deleting database directory: ${v0}";
 
-  static String m127(v0) => "[Diagnostic] ${v0}";
+  static String m128(v0) => "[Diagnostic] ${v0}";
 
-  static String m128(v0) => "Diagnostic Mode - Step ${v0}";
+  static String m129(v0) => "Diagnostic Mode - Step ${v0}";
 
-  static String m129(v0) => "✗ Hive.openBox(\"app_conf\") error: ${v0}";
+  static String m130(v0) => "✗ Hive.openBox(\"app_conf\") error: ${v0}";
 
-  static String m130(v0) => "[${v0}] ⚠ Log file does not exist";
+  static String m131(v0) => "[${v0}] ⚠ Log file does not exist";
 
-  static String m131(v0) =>
+  static String m132(v0) =>
       "[${v0}] --- Log reading complete (showing last 1000 lines) ---";
 
-  static String m132(v0, v1) => "[${v0}] ✗ Failed to read log: ${v1}";
+  static String m133(v0, v1) => "[${v0}] ✗ Failed to read log: ${v1}";
 
-  static String m133(v0) => "[Diagnostic] Failed to reset database: ${v0}";
+  static String m134(v0) => "[Diagnostic] Failed to reset database: ${v0}";
 
-  static String m134(v0) => "[${v0}] Starting initialization...";
+  static String m135(v0) => "[${v0}] Starting initialization...";
 
-  static String m135(v0) => "[${v0}] --- Starting to read full log file ---";
+  static String m136(v0) => "[${v0}] --- Starting to read full log file ---";
 
-  static String m136(v0) =>
+  static String m137(v0) =>
       "Cleanup failed, please remove manually, file location: ${v0}";
 
-  static String m137(v0) => "An error occurred: ${v0}";
-
-  static String m138(v0) =>
-      "Initialization failed, please take a screenshot to report to the developer. ${v0}";
+  static String m138(v0) => "An error occurred: ${v0}";
 
   static String m139(v0) =>
-      "If you have issues with the nvme patch, please run this tool. (May cause game installation/updates to be unavailable.)\n\nCurrent patch status: ${v0}";
+      "Initialization failed, please take a screenshot to report to the developer. ${v0}";
 
   static String m140(v0) =>
-      "Use the diversion download service provided by Star Citizen Chinese Wiki for downloading or repairing p4k.\nVersion info: ${v0}";
+      "If you have issues with the nvme patch, please run this tool. (May cause game installation/updates to be unavailable.)\n\nCurrent patch status: ${v0}";
 
   static String m141(v0) =>
-      "In some cases, the log file of the RSI Launcher may be corrupted, preventing problem scanning from completing. Use this tool to clean up corrupted log files.\n\nCurrent log file size: ${v0} MB";
+      "Use the diversion download service provided by Star Citizen Chinese Wiki for downloading or repairing p4k.\nVersion info: ${v0}";
 
   static String m142(v0) =>
+      "In some cases, the log file of the RSI Launcher may be corrupted, preventing problem scanning from completing. Use this tool to clean up corrupted log files.\n\nCurrent log file size: ${v0} MB";
+
+  static String m143(v0) =>
       "If game graphics appear abnormal or after version updates, you can use this tool to clear expired shaders \n\nCache size: ${v0} MB";
 
-  static String m143(v0, v1, v2, v3, v4) =>
+  static String m144(v0, v1, v2, v3, v4) =>
       "System: ${v0}\n\nProcessor: ${v1}\n\nMemory size: ${v2}GB\n\nGPU information:\n${v3}\n\nStorage information:\n${v4}\n\n";
 
-  static String m144(v0) => "Current Renderer: ${v0}";
+  static String m145(v0) => "Current Renderer: ${v0}";
 
-  static String m145(v0) => "Save failed: ${v0}";
+  static String m146(v0) => "Save failed: ${v0}";
 
-  static String m146(v0) => "Processing failed!: ${v0}";
+  static String m147(v0) => "Processing failed!: ${v0}";
 
-  static String m147(v0) => "Failed to read launcher information: ${v0}";
+  static String m148(v0) => "Failed to read launcher information: ${v0}";
 
-  static String m148(v0) => "Patch status: ${v0}";
+  static String m149(v0) => "Patch status: ${v0}";
 
-  static String m149(v0) => "Launcher internal version information: ${v0}";
+  static String m150(v0) => "Launcher internal version information: ${v0}";
 
-  static String m150(v0) => "Failed to copy image: ${v0}";
+  static String m151(v0) => "Failed to copy image: ${v0}";
 
-  static String m151(v0) => "Export Selected (${v0})";
+  static String m152(v0) => "Export Selected (${v0})";
 
-  static String m152(v0) => "Extraction failed: ${v0}";
+  static String m153(v0) => "Extraction failed: ${v0}";
 
-  static String m153(v0) => "Extraction complete: ${v0}";
+  static String m154(v0) => "Extraction complete: ${v0}";
 
-  static String m154(v0) => "Extracting: ${v0}";
+  static String m155(v0) => "Extracting: ${v0}";
 
-  static String m155(v0) => "Audio decoding failed: ${v0}";
+  static String m156(v0) => "Audio decoding failed: ${v0}";
 
-  static String m156(v0) => "Audio preview failed: ${v0}";
+  static String m157(v0) => "Audio preview failed: ${v0}";
 
-  static String m157(v0) =>
+  static String m158(v0) =>
       "Can only jump to buffered areas (currently buffered ${v0}s)";
 
-  static String m158(v0) => "Conversion failed: ${v0}";
+  static String m159(v0) => "Conversion failed: ${v0}";
 
-  static String m159(v0, v1) =>
+  static String m160(v0, v1) =>
       "Export completed, ${v0} successfully, ${v1} skipped";
 
-  static String m160(v0) => "Export completed, total ${v0} files";
+  static String m161(v0) => "Export completed, total ${v0} files";
 
-  static String m161(v0) => "Extraction completed, ${v0} files total";
+  static String m162(v0) => "Extraction completed, ${v0} files total";
 
-  static String m162(v0) => "Current file: ${v0}";
+  static String m163(v0) => "Current file: ${v0}";
 
-  static String m163(v0, v1) => "Extracting (${v0}/${v1})";
+  static String m164(v0, v1) => "Extracting (${v0}/${v1})";
 
-  static String m164(v0) => "${v0}\n(from cache)";
+  static String m165(v0) => "${v0}\n(from cache)";
 
-  static String m165(v0, v1) => "${v0}\n${v1} more failed files skipped";
+  static String m166(v0, v1) => "${v0}\n${v1} more failed files skipped";
 
-  static String m166(v0) => "Opening file: ${v0}";
+  static String m167(v0) => "Opening file: ${v0}";
 
-  static String m167(v0, v1) =>
+  static String m168(v0, v1) =>
       "Loading complete: ${v0} files, time taken: ${v1} ms";
 
-  static String m168(v0) => "Reading file: ${v0}...";
+  static String m169(v0) => "Reading file: ${v0}...";
 
-  static String m169(v0, v1) => "Processing files (${v0}/${v1})...";
+  static String m170(v0, v1) => "Processing files (${v0}/${v1})...";
 
-  static String m170(v0) => "Unknown file type\n${v0}";
+  static String m171(v0) => "Unknown file type\n${v0}";
 
-  static String m171(v0, v1) => "Progress: ${v0}/${v1}";
+  static String m172(v0, v1) => "Progress: ${v0}/${v1}";
 
-  static String m172(v0) =>
+  static String m173(v0) =>
       "The current WEM encoding is not supported by the built-in decoding (format=0x${v0}).\nThe current version supports WEM preview for PCM (0x0001) and Wwise Vorbis (0xFFFF).";
 
-  static String m173(v0) => "P4K Viewer -> ${v0}";
+  static String m174(v0) => "P4K Viewer -> ${v0}";
 
-  static String m174(v0) => "Logged in ${v0} times";
+  static String m175(v0) => "Logged in ${v0} times";
 
-  static String m175(v0) => "Detected ${v0} accounts in total";
+  static String m176(v0) => "Detected ${v0} accounts in total";
 
-  static String m176(year) =>
+  static String m177(year) =>
       "View your Star Citizen gameplay statistics for ${year}. Data is from local logs, please check on your main computer.";
 
-  static String m177(year) => "${year} Yearly Report (Limited Time)";
+  static String m178(year) => "${year} Yearly Report (Limited Time)";
 
-  static String m178(v0, v1, v2, v3) => "${v0}/${v1} - ${v2}/${v3}";
+  static String m179(v0, v1, v2, v3) => "${v0}/${v1} - ${v2}/${v3}";
 
-  static String m179(v0, v1) => "${v0} hours ${v1} minutes";
+  static String m180(v0, v1) => "${v0} hours ${v1} minutes";
 
-  static String m180(v0) => "${v0} minutes";
-
-  static String m181(v0, v1) =>
-      "You started your space journey at dawn on ${v0}/${v1}";
+  static String m181(v0) => "${v0} minutes";
 
   static String m182(v0, v1) =>
+      "You started your space journey at dawn on ${v0}/${v1}";
+
+  static String m183(v0, v1) =>
       "Late night on ${v0}/${v1}, you were still exploring the universe";
 
-  static String m183(v0) => "${v0} times";
+  static String m184(v0) => "${v0} times";
 
-  static String m184(v0) => "Month ${v0}";
+  static String m185(v0) => "Month ${v0}";
 
-  static String m185(v0) => "Only launched ${v0} times";
+  static String m186(v0) => "Only launched ${v0} times";
 
-  static String m186(v0) => "Launched ${v0} times";
+  static String m187(v0) => "Launched ${v0} times";
 
-  static String m187(v0) => "${v0} hours";
+  static String m188(v0) => "${v0} hours";
 
-  static String m188(v0, v1) => "${v0}/${v1}";
+  static String m189(v0, v1) => "${v0}/${v1}";
 
-  static String m189(year) =>
+  static String m190(year) =>
       "In ${year}, together we created\ncountless wonderful memories in Star Citizen";
 
-  static String m190(nextYear) => "Looking forward to ${nextYear} with you!";
+  static String m191(nextYear) => "Looking forward to ${nextYear} with you!";
 
-  static String m191(year) => "Star Citizen ${year} Yearly Report";
+  static String m192(year) => "Star Citizen ${year} Yearly Report";
 
-  static String m192(v0) => "Destroyed ${v0} times";
+  static String m193(v0) => "Destroyed ${v0} times";
 
-  static String m193(v0) => "Piloted ${v0} times";
+  static String m194(v0) => "Piloted ${v0} times";
 
-  static String m194(v0) => "View all ${v0} vehicles";
+  static String m195(v0) => "View all ${v0} vehicles";
 
-  static String m195(year) => "${year} Yearly Report";
+  static String m196(year) => "${year} Yearly Report";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -871,7 +874,12 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "doctor_info_result_low_physical_memory":
         MessageLookupByLibrary.simpleMessage("Low physical memory"),
-    "doctor_info_result_memory_requirement": m27,
+    "doctor_info_result_memory_below_recommended":
+        MessageLookupByLibrary.simpleMessage(
+          "Physical memory below recommended",
+        ),
+    "doctor_info_result_memory_recommendation": m27,
+    "doctor_info_result_memory_requirement": m28,
     "doctor_info_result_missing_easyanticheat_files":
         MessageLookupByLibrary.simpleMessage("EasyAntiCheat files missing"),
     "doctor_info_result_missing_live_folder":
@@ -884,7 +892,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "doctor_info_result_unsupported_os": MessageLookupByLibrary.simpleMessage(
       "Unsupported operating system, the game may not run",
     ),
-    "doctor_info_result_upgrade_system": m28,
+    "doctor_info_result_upgrade_system": m29,
     "doctor_info_result_verify_files_with_rsi_launcher":
         MessageLookupByLibrary.simpleMessage(
           "EasyAntiCheat files not found in LIVE folder or files are incomplete, please use RSI Launcher to verify files",
@@ -899,7 +907,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Please select the game installation directory on the home page.",
         ),
-    "doctor_title_one_click_diagnosis": m29,
+    "doctor_title_one_click_diagnosis": m30,
     "downloader_action_cancel_all": MessageLookupByLibrary.simpleMessage(
       "Cancel All",
     ),
@@ -941,11 +949,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "downloader_action_resume_all": MessageLookupByLibrary.simpleMessage(
       "Resume All",
     ),
-    "downloader_info_checked": m30,
+    "downloader_info_checked": m31,
     "downloader_info_checking": MessageLookupByLibrary.simpleMessage(
       "Checking",
     ),
-    "downloader_info_checking_progress": m31,
+    "downloader_info_checking_progress": m32,
     "downloader_info_deleted": MessageLookupByLibrary.simpleMessage("Deleted"),
     "downloader_info_download_completed": MessageLookupByLibrary.simpleMessage(
       "Download Completed",
@@ -957,9 +965,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Please enter download units, e.g.: 1, 100k, 10m. Enter 0 or leave blank for unlimited speed.",
         ),
-    "downloader_info_download_upload_speed": m32,
-    "downloader_info_downloaded": m33,
-    "downloader_info_downloading": m34,
+    "downloader_info_download_upload_speed": m33,
+    "downloader_info_downloaded": m34,
+    "downloader_info_downloading": m35,
     "downloader_info_downloading_status": MessageLookupByLibrary.simpleMessage(
       "Downloading...",
     ),
@@ -982,9 +990,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Speed limit settings saved. Will apply on next downloader start.",
         ),
-    "downloader_info_status": m35,
-    "downloader_info_total_size": m36,
-    "downloader_info_uploaded": m37,
+    "downloader_info_status": m36,
+    "downloader_info_total_size": m37,
+    "downloader_info_uploaded": m38,
     "downloader_info_waiting": MessageLookupByLibrary.simpleMessage("Waiting"),
     "downloader_input_download_speed_limit":
         MessageLookupByLibrary.simpleMessage("Download Speed Limit:"),
@@ -1036,7 +1044,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "home_action_info_game_built_in": MessageLookupByLibrary.simpleMessage(
       "Game built-in",
     ),
-    "home_action_info_initialization_failed": m38,
+    "home_action_info_initialization_failed": m39,
     "home_action_info_initializing_resources":
         MessageLookupByLibrary.simpleMessage(
           "Initializing localization resources...",
@@ -1059,7 +1067,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Roberts Space Industries, the origin of everything",
         ),
-    "home_action_info_scan_complete_valid_directories_found": m39,
+    "home_action_info_scan_complete_valid_directories_found": m40,
     "home_action_info_scanning": MessageLookupByLibrary.simpleMessage(
       "Scanning ...",
     ),
@@ -1111,7 +1119,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "home_holiday_countdown": MessageLookupByLibrary.simpleMessage(
       "Holiday Countdown",
     ),
-    "home_holiday_countdown_days": m40,
+    "home_holiday_countdown_days": m41,
     "home_holiday_countdown_disclaimer": MessageLookupByLibrary.simpleMessage(
       "* The holiday dates above are manually collected and maintained, and may contain errors. Feedback is welcome!",
     ),
@@ -1182,10 +1190,10 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("Reading p4k file..."),
     "home_localization_advanced_msg_reading_server_localization_text":
         MessageLookupByLibrary.simpleMessage("Getting localization text..."),
-    "home_localization_advanced_msg_version": m41,
-    "home_localization_advanced_title": m42,
-    "home_localization_advanced_title_msg": m43,
-    "home_localization_advanced_title_preview": m44,
+    "home_localization_advanced_msg_version": m42,
+    "home_localization_advanced_title": m43,
+    "home_localization_advanced_title_msg": m44,
+    "home_localization_advanced_title_preview": m45,
     "home_localization_msg_no_note": MessageLookupByLibrary.simpleMessage(
       "This version does not provide a description",
     ),
@@ -1195,7 +1203,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "New localization version available!",
         ),
-    "home_localization_new_version_installed": m45,
+    "home_localization_new_version_installed": m46,
     "home_localization_select_customize_file":
         MessageLookupByLibrary.simpleMessage(
           "Please select custom localization file",
@@ -1224,12 +1232,12 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Download has started. Please re-enable the translation function after the model download is complete.",
         ),
-    "input_method_auto_translate_model_load_failed_content": m46,
+    "input_method_auto_translate_model_load_failed_content": m47,
     "input_method_auto_translate_model_load_failed_title":
         MessageLookupByLibrary.simpleMessage(
           "Translation model loading failed",
         ),
-    "input_method_auto_translate_model_tips": m47,
+    "input_method_auto_translate_model_tips": m48,
     "input_method_auto_translate_model_tips_downloading_tips":
         MessageLookupByLibrary.simpleMessage(
           "Model is downloading, please wait...",
@@ -1238,7 +1246,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Community input method support not installed",
         ),
-    "input_method_community_input_method_support_version": m48,
+    "input_method_community_input_method_support_version": m49,
     "input_method_confirm_install_advanced_localization":
         MessageLookupByLibrary.simpleMessage(
           "Confirm install advanced localization?",
@@ -1339,7 +1347,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "input_method_hotkey_settings": MessageLookupByLibrary.simpleMessage(
       "Quick input settings",
     ),
-    "input_method_hotkey_start_failed": m49,
+    "input_method_hotkey_start_failed": m50,
     "input_method_hotkey_switch": MessageLookupByLibrary.simpleMessage(
       "In-game quick input:",
     ),
@@ -1353,8 +1361,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "input_method_hotkey_translating": MessageLookupByLibrary.simpleMessage(
       "Translating…",
     ),
-    "input_method_hotkey_unsupported_chars": m50,
-    "input_method_hotkey_usage": m51,
+    "input_method_hotkey_unsupported_chars": m51,
+    "input_method_hotkey_usage": m52,
     "input_method_hotkey_window_position": MessageLookupByLibrary.simpleMessage(
       "Input box position",
     ),
@@ -1379,18 +1387,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "input_method_support_updated": MessageLookupByLibrary.simpleMessage(
       "Community input method support updated",
     ),
-    "input_method_support_updated_to_version": m52,
+    "input_method_support_updated_to_version": m53,
     "input_method_usage_instructions": MessageLookupByLibrary.simpleMessage(
       "Instructions",
     ),
-    "keybinding_action_count": m53,
+    "keybinding_action_count": m54,
     "keybinding_activation_mode": MessageLookupByLibrary.simpleMessage(
       "Activation mode",
     ),
     "keybinding_all_sticks": MessageLookupByLibrary.simpleMessage("All sticks"),
     "keybinding_apply": MessageLookupByLibrary.simpleMessage("Apply"),
     "keybinding_bindings": MessageLookupByLibrary.simpleMessage("Bindings"),
-    "keybinding_bound_count": m54,
+    "keybinding_bound_count": m55,
     "keybinding_clear": MessageLookupByLibrary.simpleMessage("Clear"),
     "keybinding_cleared_hint": MessageLookupByLibrary.simpleMessage(
       "Cleared — the game ignores this input for the action",
@@ -1399,11 +1407,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_column_mode": MessageLookupByLibrary.simpleMessage(
       "Activation",
     ),
-    "keybinding_conflict_item": m55,
+    "keybinding_conflict_item": m56,
     "keybinding_conflicts": MessageLookupByLibrary.simpleMessage("Conflicts"),
     "keybinding_connected": MessageLookupByLibrary.simpleMessage("Connected"),
     "keybinding_copy": MessageLookupByLibrary.simpleMessage("Copy"),
-    "keybinding_default_is": m56,
+    "keybinding_default_is": m57,
     "keybinding_default_none": MessageLookupByLibrary.simpleMessage(
       "No default",
     ),
@@ -1439,13 +1447,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_disconnected": MessageLookupByLibrary.simpleMessage(
       "Not connected",
     ),
-    "keybinding_disk_changed": m57,
+    "keybinding_disk_changed": m58,
     "keybinding_disk_changed_title": MessageLookupByLibrary.simpleMessage(
       "Profile changed since loading",
     ),
     "keybinding_done": MessageLookupByLibrary.simpleMessage("Done"),
-    "keybinding_export_done": m58,
-    "keybinding_export_done_multi": m59,
+    "keybinding_export_done": m59,
+    "keybinding_export_done_multi": m60,
     "keybinding_filter_all": MessageLookupByLibrary.simpleMessage("All"),
     "keybinding_filter_gamepad": MessageLookupByLibrary.simpleMessage(
       "Gamepad",
@@ -1483,12 +1491,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Press a key, click, or use a gamepad / stick — the first device used is selected",
     ),
     "keybinding_identify_stop": MessageLookupByLibrary.simpleMessage("Stop"),
-    "keybinding_import_apply": m60,
-    "keybinding_import_change_count": m61,
+    "keybinding_import_apply": m61,
+    "keybinding_import_change_count": m62,
     "keybinding_import_done": MessageLookupByLibrary.simpleMessage(
       "Profile imported. Review it, then save to apply.",
     ),
-    "keybinding_import_failed": m62,
+    "keybinding_import_failed": m63,
     "keybinding_import_layout": MessageLookupByLibrary.simpleMessage(
       "Import profile file…",
     ),
@@ -1502,7 +1510,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_import_preset": MessageLookupByLibrary.simpleMessage(
       "Import game preset…",
     ),
-    "keybinding_import_preview_title": m63,
+    "keybinding_import_preview_title": m64,
     "keybinding_import_replace": MessageLookupByLibrary.simpleMessage(
       "Replace",
     ),
@@ -1512,12 +1520,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_import_stick_mismatch": MessageLookupByLibrary.simpleMessage(
       "This preset was made for other sticks — check the numbering on the Devices page after importing.",
     ),
-    "keybinding_input_count": m64,
+    "keybinding_input_count": m65,
     "keybinding_input_dialog_add": MessageLookupByLibrary.simpleMessage(
       "Bind another action",
     ),
-    "keybinding_input_dialog_add_hint": m65,
-    "keybinding_input_dialog_current": m66,
+    "keybinding_input_dialog_add_hint": m66,
+    "keybinding_input_dialog_current": m67,
     "keybinding_input_dialog_modifiers": MessageLookupByLibrary.simpleMessage(
       "Modifiers",
     ),
@@ -1534,11 +1542,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Remove",
     ),
     "keybinding_joysticks": MessageLookupByLibrary.simpleMessage("Joysticks"),
-    "keybinding_js_axis": m67,
-    "keybinding_js_button": m68,
-    "keybinding_js_hat": m69,
-    "keybinding_js_rotation": m70,
-    "keybinding_js_slider": m71,
+    "keybinding_js_axis": m68,
+    "keybinding_js_button": m69,
+    "keybinding_js_hat": m70,
+    "keybinding_js_rotation": m71,
+    "keybinding_js_slider": m72,
     "keybinding_kb_legend_base": MessageLookupByLibrary.simpleMessage(
       "Tint = how many actions a key carries (keys pressed alone)",
     ),
@@ -1548,7 +1556,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_layer_all": MessageLookupByLibrary.simpleMessage("All"),
     "keybinding_layer_base": MessageLookupByLibrary.simpleMessage("Base layer"),
     "keybinding_layer_modifier": MessageLookupByLibrary.simpleMessage("Combos"),
-    "keybinding_layout_exists": m72,
+    "keybinding_layout_exists": m73,
     "keybinding_layout_exists_title": MessageLookupByLibrary.simpleMessage(
       "Overwrite layout?",
     ),
@@ -1593,8 +1601,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_mode_desc_default": MessageLookupByLibrary.simpleMessage(
       "Uses the game\'s behaviour for this action.",
     ),
-    "keybinding_mode_desc_hold_for": m73,
-    "keybinding_mode_desc_multi_tap": m74,
+    "keybinding_mode_desc_hold_for": m74,
+    "keybinding_mode_desc_multi_tap": m75,
     "keybinding_mode_desc_non_blocking": MessageLookupByLibrary.simpleMessage(
       "single presses still work",
     ),
@@ -1610,8 +1618,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_mode_desc_separator": MessageLookupByLibrary.simpleMessage(
       "; ",
     ),
-    "keybinding_mode_desc_smart_toggle": m75,
-    "keybinding_mode_desc_tap_within": m76,
+    "keybinding_mode_desc_smart_toggle": m76,
+    "keybinding_mode_desc_tap_within": m77,
     "keybinding_mode_desc_until_release": MessageLookupByLibrary.simpleMessage(
       "ends on release",
     ),
@@ -1620,7 +1628,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "keybinding_mode_double_tap_nonblocking":
         MessageLookupByLibrary.simpleMessage("Double tap (non-blocking)"),
-    "keybinding_mode_game_default": m77,
+    "keybinding_mode_game_default": m78,
     "keybinding_mode_hold": MessageLookupByLibrary.simpleMessage("Hold"),
     "keybinding_mode_hold_no_retrigger": MessageLookupByLibrary.simpleMessage(
       "Hold (once)",
@@ -1639,8 +1647,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_mode_tap_quicker": MessageLookupByLibrary.simpleMessage(
       "Tap (quick)",
     ),
-    "keybinding_mouse_axis": m78,
-    "keybinding_mouse_button": m79,
+    "keybinding_mouse_axis": m79,
+    "keybinding_mouse_button": m80,
     "keybinding_mouse_left": MessageLookupByLibrary.simpleMessage("Left mouse"),
     "keybinding_mouse_middle": MessageLookupByLibrary.simpleMessage(
       "Middle mouse",
@@ -1669,7 +1677,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_no_joystick_hint": MessageLookupByLibrary.simpleMessage(
       "Plug in the stick and press Refresh. Sticks already recorded in actionmaps.xml are listed even when unplugged.",
     ),
-    "keybinding_no_search_result": m80,
+    "keybinding_no_search_result": m81,
     "keybinding_numbering_hint": MessageLookupByLibrary.simpleMessage(
       "Numbers follow the game (the <options> in actionmaps.xml). If plugging order changed them, use Swap — nothing is renumbered automatically.",
     ),
@@ -1695,7 +1703,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "keybinding_profile_menu": MessageLookupByLibrary.simpleMessage("Profile"),
     "keybinding_record": MessageLookupByLibrary.simpleMessage("Record"),
-    "keybinding_record_action": m81,
+    "keybinding_record_action": m82,
     "keybinding_record_again": MessageLookupByLibrary.simpleMessage(
       "Record again",
     ),
@@ -1703,14 +1711,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Axes register past half travel. Hold Alt / Ctrl / Shift to record a modifier combo.",
     ),
     "keybinding_record_confirm": MessageLookupByLibrary.simpleMessage("Bind"),
-    "keybinding_record_conflict_body": m82,
+    "keybinding_record_conflict_body": m83,
     "keybinding_record_conflict_title": MessageLookupByLibrary.simpleMessage(
       "Input already in use",
     ),
     "keybinding_record_failed": MessageLookupByLibrary.simpleMessage(
       "Input capture failed",
     ),
-    "keybinding_record_goes_to": m83,
+    "keybinding_record_goes_to": m84,
     "keybinding_record_hint_gamepad": MessageLookupByLibrary.simpleMessage(
       "Press a button or push a stick on the gamepad",
     ),
@@ -1726,17 +1734,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_record_listening_sticks": MessageLookupByLibrary.simpleMessage(
       "Listening to every stick — the one you use decides js1 / js2:",
     ),
-    "keybinding_record_modifier_held": m84,
+    "keybinding_record_modifier_held": m85,
     "keybinding_record_mouse_pad": MessageLookupByLibrary.simpleMessage(
       "Click a mouse button or scroll here",
     ),
     "keybinding_record_replace": MessageLookupByLibrary.simpleMessage(
       "Replace: remove it from the other action(s)",
     ),
-    "keybinding_record_title": m85,
-    "keybinding_relation_conflict": m86,
-    "keybinding_relation_default_overlap": m87,
-    "keybinding_relation_pair": m88,
+    "keybinding_record_title": m86,
+    "keybinding_relation_conflict": m87,
+    "keybinding_relation_default_overlap": m88,
+    "keybinding_relation_pair": m89,
     "keybinding_reset": MessageLookupByLibrary.simpleMessage("Reset"),
     "keybinding_reset_action": MessageLookupByLibrary.simpleMessage(
       "Reset this action",
@@ -1758,8 +1766,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_save_actionmaps": MessageLookupByLibrary.simpleMessage(
       "Write the live profile (actionmaps.xml)",
     ),
-    "keybinding_save_actionmaps_hint": m89,
-    "keybinding_save_conflicts": m90,
+    "keybinding_save_actionmaps_hint": m90,
+    "keybinding_save_conflicts": m91,
     "keybinding_save_failed": MessageLookupByLibrary.simpleMessage(
       "Save failed",
     ),
@@ -1772,7 +1780,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_save_layout_name": MessageLookupByLibrary.simpleMessage(
       "Profile name",
     ),
-    "keybinding_save_summary": m91,
+    "keybinding_save_summary": m92,
     "keybinding_save_title": MessageLookupByLibrary.simpleMessage(
       "Save keybindings",
     ),
@@ -1799,9 +1807,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Modified",
     ),
     "keybinding_state_unbound": MessageLookupByLibrary.simpleMessage("Unbound"),
-    "keybinding_status_saved": m92,
-    "keybinding_status_source": m93,
-    "keybinding_status_unsaved": m94,
+    "keybinding_status_saved": m93,
+    "keybinding_status_source": m94,
+    "keybinding_status_unsaved": m95,
     "keybinding_stick_alias": MessageLookupByLibrary.simpleMessage("Alias"),
     "keybinding_stick_alias_hint": MessageLookupByLibrary.simpleMessage(
       "e.g. Left / Right / Throttle",
@@ -1823,8 +1831,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "keybinding_view": MessageLookupByLibrary.simpleMessage("View"),
     "keybinding_view_diagram": MessageLookupByLibrary.simpleMessage("Diagram"),
     "keybinding_view_list": MessageLookupByLibrary.simpleMessage("List"),
-    "keybinding_write_done": m95,
-    "keybinding_write_done_multi": m96,
+    "keybinding_write_done": m96,
+    "keybinding_write_done_multi": m97,
     "keybinding_zoom_fit": MessageLookupByLibrary.simpleMessage("Fit"),
     "keybinding_zoom_hint": MessageLookupByLibrary.simpleMessage(
       "Scroll to zoom, drag to pan",
@@ -1858,9 +1866,9 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Localization Extensions Update Available",
         ),
-    "localization_extension_update_multiple": m97,
-    "localization_extension_update_single": m98,
-    "localization_info_channel": m99,
+    "localization_extension_update_multiple": m98,
+    "localization_extension_update_single": m99,
+    "localization_info_channel": m100,
     "localization_info_community_translation":
         MessageLookupByLibrary.simpleMessage("Community Localization"),
     "localization_info_corrupted_file": MessageLookupByLibrary.simpleMessage(
@@ -1872,16 +1880,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "localization_info_download_timeout": MessageLookupByLibrary.simpleMessage(
       "The download timed out. Check your network and try again.",
     ),
-    "localization_info_enabled": m100,
+    "localization_info_enabled": m101,
     "localization_info_incompatible_translation_params_warning":
         MessageLookupByLibrary.simpleMessage(
           "USER.cfg contains incompatible localization parameters, which may be residual information from previous localization files.\n\nThis may cause the localization to be invalid or display garbled characters. Click confirm to remove these with one click (will not affect other configurations).",
         ),
-    "localization_info_installation_error": m101,
+    "localization_info_installation_error": m102,
     "localization_info_installed": MessageLookupByLibrary.simpleMessage(
       "Installed",
     ),
-    "localization_info_installed_version": m102,
+    "localization_info_installed_version": m103,
     "localization_info_language": MessageLookupByLibrary.simpleMessage(
       "Language: ",
     ),
@@ -1904,8 +1912,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "localization_info_unavailable": MessageLookupByLibrary.simpleMessage(
       "Unavailable",
     ),
-    "localization_info_update_time": m103,
-    "localization_info_version_number": m104,
+    "localization_info_update_time": m104,
+    "localization_info_version_number": m105,
     "log_analyze_game_log_current": MessageLookupByLibrary.simpleMessage(
       "Game.log (current)",
     ),
@@ -1916,12 +1924,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "log_analyze_select_log_file": MessageLookupByLibrary.simpleMessage(
       "Select log file",
     ),
-    "log_analyzer_collision_details": m105,
-    "log_analyzer_death_details": m106,
+    "log_analyzer_collision_details": m106,
+    "log_analyzer_death_details": m107,
     "log_analyzer_description": MessageLookupByLibrary.simpleMessage(
       "Analyze your gameplay records (login, death, kills, and other information)",
     ),
-    "log_analyzer_details_info": m107,
+    "log_analyzer_details_info": m108,
     "log_analyzer_disintegration": MessageLookupByLibrary.simpleMessage(
       "Disintegration",
     ),
@@ -1965,11 +1973,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "log_analyzer_game_start": MessageLookupByLibrary.simpleMessage(
       "Game Start",
     ),
-    "log_analyzer_kill_death_suicide_count": m108,
+    "log_analyzer_kill_death_suicide_count": m109,
     "log_analyzer_kill_summary": MessageLookupByLibrary.simpleMessage(
       "Kill Summary",
     ),
-    "log_analyzer_mode_loading_time": m109,
+    "log_analyzer_mode_loading_time": m110,
     "log_analyzer_no_crash_detected": MessageLookupByLibrary.simpleMessage(
       "No game crash information detected",
     ),
@@ -1981,9 +1989,9 @@ class MessageLookup extends MessageLookupByLibrary {
           "----- SCToolbox One-Click Diagnosis -----",
         ),
     "log_analyzer_play_time": MessageLookupByLibrary.simpleMessage("Play Time"),
-    "log_analyzer_play_time_format": m110,
-    "log_analyzer_player_location": m111,
-    "log_analyzer_player_login": m112,
+    "log_analyzer_play_time_format": m111,
+    "log_analyzer_player_location": m112,
+    "log_analyzer_player_login": m113,
     "log_analyzer_search_placeholder": MessageLookupByLibrary.simpleMessage(
       "Enter keywords to search content",
     ),
@@ -1994,7 +2002,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Soft Death",
     ),
     "log_analyzer_title": MessageLookupByLibrary.simpleMessage("Log Analyzer"),
-    "log_analyzer_vehicle_damage_details": m113,
+    "log_analyzer_vehicle_damage_details": m114,
     "log_analyzer_view_local_inventory": MessageLookupByLibrary.simpleMessage(
       "View Local Inventory",
     ),
@@ -2043,7 +2051,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "performance_action_super": MessageLookupByLibrary.simpleMessage("Super"),
     "performance_info_applied": MessageLookupByLibrary.simpleMessage("Applied"),
-    "performance_info_current_status": m114,
+    "performance_info_current_status": m115,
     "performance_info_delete_config_file": MessageLookupByLibrary.simpleMessage(
       "Deleting config file...",
     ),
@@ -2059,7 +2067,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "performance_info_graphics": MessageLookupByLibrary.simpleMessage(
       "Graphics",
     ),
-    "performance_info_min_max_values": m115,
+    "performance_info_min_max_values": m116,
     "performance_info_not_applied": MessageLookupByLibrary.simpleMessage(
       "Not applied",
     ),
@@ -2242,7 +2250,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "performance_json_text_water_info": MessageLookupByLibrary.simpleMessage(
       "Various water level effects",
     ),
-    "performance_title_performance_optimization": m116,
+    "performance_title_performance_optimization": m117,
     "setting_action_clear_translation_file_cache":
         MessageLookupByLibrary.simpleMessage("Clear Localization File Cache"),
     "setting_action_create_desktop_shortcut":
@@ -2257,7 +2265,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "setting_action_info_autofill_data_cleared":
         MessageLookupByLibrary.simpleMessage("Auto-fill data cleared"),
-    "setting_action_info_cache_clearing_info": m117,
+    "setting_action_info_cache_clearing_info": m118,
     "setting_action_info_clear_cache_warning":
         MessageLookupByLibrary.simpleMessage(
           "This will not affect installed localizations.",
@@ -2318,7 +2326,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "setting_action_reset_auto_password_fill":
         MessageLookupByLibrary.simpleMessage("Reset Auto Password Fill"),
-    "setting_action_set_core_count": m118,
+    "setting_action_set_core_count": m119,
     "setting_action_set_game_file": MessageLookupByLibrary.simpleMessage(
       "Set Game File (StarCitizen.exe)",
     ),
@@ -2375,39 +2383,39 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_analytics_done": MessageLookupByLibrary.simpleMessage(
       "✓ AnalyticsApi.touch(\"launch\") completed",
     ),
-    "splash_analytics_error": m119,
+    "splash_analytics_error": m120,
     "splash_analytics_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ AnalyticsApi.touch() timeout (10s) - continuing",
     ),
     "splash_app_init_done": MessageLookupByLibrary.simpleMessage(
       "✓ appModel.initApp() completed",
     ),
-    "splash_app_init_error": m120,
+    "splash_app_init_error": m121,
     "splash_app_init_timeout": MessageLookupByLibrary.simpleMessage(
       "✗ appModel.initApp() timeout (10s)",
     ),
     "splash_aria2c_done": MessageLookupByLibrary.simpleMessage(
       "✓ aria2cModelProvider initialization complete",
     ),
-    "splash_aria2c_error": m121,
+    "splash_aria2c_error": m122,
     "splash_check_host_done": MessageLookupByLibrary.simpleMessage(
       "✓ URLConf.checkHost() completed",
     ),
-    "splash_check_host_error": m122,
+    "splash_check_host_error": m123,
     "splash_check_host_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ URLConf.checkHost() timeout (10s) - continuing",
     ),
     "splash_check_update_done": MessageLookupByLibrary.simpleMessage(
       "✓ appModel.checkUpdate() completed",
     ),
-    "splash_check_update_error": m123,
+    "splash_check_update_error": m124,
     "splash_check_update_timeout": MessageLookupByLibrary.simpleMessage(
       "⚠ appModel.checkUpdate() timeout (10s) - continuing",
     ),
     "splash_check_version": MessageLookupByLibrary.simpleMessage(
       "Checking splash_alert_info_version...",
     ),
-    "splash_close_hive_failed": m124,
+    "splash_close_hive_failed": m125,
     "splash_context_unmounted": MessageLookupByLibrary.simpleMessage(
       "✗ Context unmounted",
     ),
@@ -2423,16 +2431,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_db_deleted": MessageLookupByLibrary.simpleMessage(
       "[Diagnostic] Database directory deleted",
     ),
-    "splash_db_not_exist": m125,
+    "splash_db_not_exist": m126,
     "splash_db_reset_done": MessageLookupByLibrary.simpleMessage(
       "[Diagnostic] Database reset complete, preparing to exit application",
     ),
     "splash_db_reset_msg": MessageLookupByLibrary.simpleMessage(
       "Database has been reset, application will exit. Please restart the application.",
     ),
-    "splash_deleting_db": m126,
-    "splash_diagnostic_log": m127,
-    "splash_diagnostic_mode": m128,
+    "splash_deleting_db": m127,
+    "splash_diagnostic_log": m128,
+    "splash_diagnostic_mode": m129,
     "splash_error": MessageLookupByLibrary.simpleMessage("Error"),
     "splash_exec_analytics": MessageLookupByLibrary.simpleMessage(
       "Executing AnalyticsApi.touch(\"launch\")...",
@@ -2455,7 +2463,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_hive_done": MessageLookupByLibrary.simpleMessage(
       "✓ Hive.openBox(\"app_conf\") completed",
     ),
-    "splash_hive_error": m129,
+    "splash_hive_error": m130,
     "splash_hive_timeout": MessageLookupByLibrary.simpleMessage(
       "✗ Hive.openBox(\"app_conf\") timeout (10s)",
     ),
@@ -2465,27 +2473,27 @@ class MessageLookup extends MessageLookupByLibrary {
     "splash_init_task_status": MessageLookupByLibrary.simpleMessage(
       "Initialization Task Status:",
     ),
-    "splash_log_not_exist": m130,
-    "splash_log_read_done": m131,
+    "splash_log_not_exist": m131,
+    "splash_log_read_done": m132,
     "splash_open_hive_box": MessageLookupByLibrary.simpleMessage(
       "Opening Hive app_conf box...",
     ),
     "splash_read_full_log": MessageLookupByLibrary.simpleMessage(
       "Read Full Log",
     ),
-    "splash_read_log_failed": m132,
+    "splash_read_log_failed": m133,
     "splash_reset_database": MessageLookupByLibrary.simpleMessage(
       "Reset Database",
     ),
-    "splash_reset_db_failed": m133,
+    "splash_reset_db_failed": m134,
     "splash_show_agreement": MessageLookupByLibrary.simpleMessage(
       "Need to show user agreement dialog...",
     ),
     "splash_show_free_software_notice": MessageLookupByLibrary.simpleMessage(
       "Need to show free software notice dialog...",
     ),
-    "splash_start_init": m134,
-    "splash_start_read_log": m135,
+    "splash_start_init": m135,
+    "splash_start_read_log": m136,
     "splash_step0_done": MessageLookupByLibrary.simpleMessage(
       "--- Step 0 complete, entering Step 1 ---",
     ),
@@ -2567,7 +2575,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_cleanup_complete": MessageLookupByLibrary.simpleMessage(
       "Cleanup complete, please complete one installation / game launch operation.",
     ),
-    "tools_action_info_cleanup_failed": m136,
+    "tools_action_info_cleanup_failed": m137,
     "tools_action_info_config_file_not_exist":
         MessageLookupByLibrary.simpleMessage(
           "Configuration file does not exist, please try running the game once",
@@ -2575,7 +2583,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_eac_file_removed": MessageLookupByLibrary.simpleMessage(
       "EAC files have been removed. The RSI Launcher will now open. Click the gear icon next to the game version on the main screen, then select VERIFY to reinstall EAC.",
     ),
-    "tools_action_info_error_occurred": m137,
+    "tools_action_info_error_occurred": m138,
     "tools_action_info_fix_success_restart":
         MessageLookupByLibrary.simpleMessage(
           "Fixed successfully, please try restarting your computer and then continue installing the game! If the registry modification causes compatibility issues with other software, please use the NVME Registry Cleanup in Tools.",
@@ -2588,7 +2596,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Write IP information to the Hosts file to solve issues such as DNS pollution in some regions that prevent logging in to the official website.\nThis feature is in its first testing phase, please provide feedback if you encounter any issues.",
         ),
-    "tools_action_info_init_failed": m138,
+    "tools_action_info_init_failed": m139,
     "tools_action_info_log_file_not_exist":
         MessageLookupByLibrary.simpleMessage(
           "Log file does not exist. Please try launching the game or installing the game once and then exit the launcher. If the problem persists, please try updating the launcher to the latest version!",
@@ -2603,7 +2611,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_not_installed": MessageLookupByLibrary.simpleMessage(
       "Not installed",
     ),
-    "tools_action_info_nvme_patch_issue": m139,
+    "tools_action_info_nvme_patch_issue": m140,
     "tools_action_info_one_key_close_lens_shake":
         MessageLookupByLibrary.simpleMessage(
           "One-click disable in-game lens shake for better photography operations.\n\n@Lapernum provides parameter information.",
@@ -2616,7 +2624,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "This feature will be discontinued soon. Please use Game Downloader / Updater on the Home page instead.",
         ),
-    "tools_action_info_p4k_download_repair_tip": m140,
+    "tools_action_info_p4k_download_repair_tip": m141,
     "tools_action_info_p4k_file_description":
         MessageLookupByLibrary.simpleMessage(
           "P4k is Star Citizen\'s core game file, over 100GB+. The offline download provided by SCToolbox is to help users who have extremely slow p4k file downloads or to repair p4k files that the official launcher cannot fix.\n\nNext, a dialog will ask for your save location (you can choose the Star Citizen folder or elsewhere). After downloading, please make sure the P4K file is placed in the LIVE folder, then verify and update using the Star Citizen launcher.",
@@ -2635,7 +2643,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "RSI launcher directory not found, please try manual operation.",
         ),
-    "tools_action_info_rsi_launcher_log_issue": m141,
+    "tools_action_info_rsi_launcher_log_issue": m142,
     "tools_action_info_rsi_launcher_not_found":
         MessageLookupByLibrary.simpleMessage(
           "RSI launcher not found, please try reinstalling or manually adding it in settings.",
@@ -2647,12 +2655,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_action_info_run_rsi_as_admin": MessageLookupByLibrary.simpleMessage(
       "Run the RSI launcher as administrator, which may solve some issues.\n\nIf efficiency core blocking parameters are set, they will also be applied here.",
     ),
-    "tools_action_info_shader_cache_issue": m142,
+    "tools_action_info_shader_cache_issue": m143,
     "tools_action_info_star_citizen_not_found":
         MessageLookupByLibrary.simpleMessage(
           "Star Citizen game installation location not found, please complete at least one game launch operation or manually add it in settings.",
         ),
-    "tools_action_info_system_info_content": m143,
+    "tools_action_info_system_info_content": m144,
     "tools_action_info_system_info_title": MessageLookupByLibrary.simpleMessage(
       "System Information",
     ),
@@ -2694,7 +2702,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tools_action_switch_graphics_renderer":
         MessageLookupByLibrary.simpleMessage("Switch DirectX/Vulkan Renderer"),
-    "tools_action_switch_graphics_renderer_info": m144,
+    "tools_action_switch_graphics_renderer_info": m145,
     "tools_action_unp4k": MessageLookupByLibrary.simpleMessage("P4K Viewer"),
     "tools_action_unp4k_info": MessageLookupByLibrary.simpleMessage(
       "Unpack Star Citizen p4k files",
@@ -2713,7 +2721,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_graphics_renderer_dialog_save": MessageLookupByLibrary.simpleMessage(
       "Save",
     ),
-    "tools_graphics_renderer_dialog_save_failed": m145,
+    "tools_graphics_renderer_dialog_save_failed": m146,
     "tools_graphics_renderer_dialog_save_success":
         MessageLookupByLibrary.simpleMessage("Renderer settings saved"),
     "tools_graphics_renderer_dialog_title":
@@ -2758,7 +2766,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_info_game_install_location": MessageLookupByLibrary.simpleMessage(
       "Game installation location: ",
     ),
-    "tools_info_processing_failed": m146,
+    "tools_info_processing_failed": m147,
     "tools_info_rsi_launcher_location": MessageLookupByLibrary.simpleMessage(
       "RSI Launcher location:",
     ),
@@ -2784,15 +2792,15 @@ class MessageLookup extends MessageLookupByLibrary {
           "Failed to read launcher information!",
         ),
     "tools_rsi_launcher_enhance_msg_error_get_launcher_info_error_with_args":
-        m147,
+        m148,
     "tools_rsi_launcher_enhance_msg_error_launcher_notfound":
         MessageLookupByLibrary.simpleMessage("RSI launcher not found"),
-    "tools_rsi_launcher_enhance_msg_patch_status": m148,
+    "tools_rsi_launcher_enhance_msg_patch_status": m149,
     "tools_rsi_launcher_enhance_msg_uninstall":
         MessageLookupByLibrary.simpleMessage(
           "* To uninstall the enhancement patch, please reinstall the RSI launcher.",
         ),
-    "tools_rsi_launcher_enhance_msg_version": m149,
+    "tools_rsi_launcher_enhance_msg_version": m150,
     "tools_rsi_launcher_enhance_note_msg": MessageLookupByLibrary.simpleMessage(
       "RSI Launcher Enhancement is a community feature that unpacks the \"RSI Launcher\" on your computer and adds additional enhancement features. Which features to use is up to you.\n\nCurrently, only multi-language operations are officially permitted by CIG. Launcher download enhancement is an extra feature we consider useful, but violating the CIG user agreement (https://robertsspaceindustries.com/eula) may result in serious consequences such as account banning. Whether to enable it is your decision, and we are not responsible for any consequences (game damage, account banning, etc.) that may arise.\n\nThe modifications to the launcher are open-sourced at: https://github.com/StarCitizenToolBox/RSILauncherEnhance, which you can check if needed.\n\nIf for any reason you need to cancel this enhancement patch, please directly reinstall the official launcher.",
     ),
@@ -2847,16 +2855,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_action_copy_image": MessageLookupByLibrary.simpleMessage(
       "Copy Image",
     ),
-    "tools_unp4k_action_copy_image_failed": m150,
+    "tools_unp4k_action_copy_image_failed": m151,
     "tools_unp4k_action_copy_image_success":
         MessageLookupByLibrary.simpleMessage("Image copied to clipboard"),
     "tools_unp4k_action_deselect_all": MessageLookupByLibrary.simpleMessage(
       "Deselect All",
     ),
-    "tools_unp4k_action_export_selected": m151,
-    "tools_unp4k_action_extract_failed": m152,
-    "tools_unp4k_action_extract_success": m153,
-    "tools_unp4k_action_extracting": m154,
+    "tools_unp4k_action_export_selected": m152,
+    "tools_unp4k_action_extract_failed": m153,
+    "tools_unp4k_action_extract_success": m154,
+    "tools_unp4k_action_extracting": m155,
     "tools_unp4k_action_multi_select": MessageLookupByLibrary.simpleMessage(
       "Multi-Select",
     ),
@@ -2869,8 +2877,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_after_a_certain_day": MessageLookupByLibrary.simpleMessage(
       "After date",
     ),
-    "tools_unp4k_audio_decoding_failed": m155,
-    "tools_unp4k_audio_preview_failed": m156,
+    "tools_unp4k_audio_decoding_failed": m156,
+    "tools_unp4k_audio_preview_failed": m157,
     "tools_unp4k_audio_preview_failed_no_playable_file_found":
         MessageLookupByLibrary.simpleMessage(
           "Audio preview failed: No playable file found",
@@ -2881,7 +2889,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_batch_export_options": MessageLookupByLibrary.simpleMessage(
       "Batch export options",
     ),
-    "tools_unp4k_can_only_jump_to_buffered_areas_currently_buffered_s": m157,
+    "tools_unp4k_can_only_jump_to_buffered_areas_currently_buffered_s": m158,
     "tools_unp4k_clear": MessageLookupByLibrary.simpleMessage("Clear"),
     "tools_unp4k_common_formats": MessageLookupByLibrary.simpleMessage(
       "Common formats",
@@ -2895,7 +2903,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_conversion_successful": MessageLookupByLibrary.simpleMessage(
       "Conversion successful",
     ),
-    "tools_unp4k_convert_failed": m158,
+    "tools_unp4k_convert_failed": m159,
     "tools_unp4k_convert_in_progress": MessageLookupByLibrary.simpleMessage(
       "Conversion in progress...",
     ),
@@ -2924,8 +2932,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Do you need to reload P4K after exiting? Are you sure you want to return to the home page?",
         ),
-    "tools_unp4k_export_completed_successfully_skipped": m159,
-    "tools_unp4k_export_completed_total_files": m160,
+    "tools_unp4k_export_completed_successfully_skipped": m160,
+    "tools_unp4k_export_completed_total_files": m161,
     "tools_unp4k_export_directly_by_file_name_when_single_file_is_selected_the_fi":
         MessageLookupByLibrary.simpleMessage(
           "Export directly by file name; when single file is selected, the file will be saved directly.",
@@ -2940,18 +2948,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_extract_cancelled": MessageLookupByLibrary.simpleMessage(
       "Extraction cancelled",
     ),
-    "tools_unp4k_extract_completed": m161,
-    "tools_unp4k_extract_current_file": m162,
+    "tools_unp4k_extract_completed": m162,
+    "tools_unp4k_extract_current_file": m163,
     "tools_unp4k_extract_dialog_title": MessageLookupByLibrary.simpleMessage(
       "Extract Files",
     ),
-    "tools_unp4k_extract_progress": m163,
+    "tools_unp4k_extract_progress": m164,
     "tools_unp4k_file_browser": MessageLookupByLibrary.simpleMessage(
       "File browser",
     ),
     "tools_unp4k_finish": MessageLookupByLibrary.simpleMessage("Done!"),
     "tools_unp4k_finish_2": MessageLookupByLibrary.simpleMessage("End"),
-    "tools_unp4k_from_cache": m164,
+    "tools_unp4k_from_cache": m165,
     "tools_unp4k_global_search": MessageLookupByLibrary.simpleMessage(
       "global search",
     ),
@@ -2974,21 +2982,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_missing_runtime_info": MessageLookupByLibrary.simpleMessage(
       "Using this feature requires .NET8 runtime. Please click the button below to download and install it. After successful installation, reopen this page to continue using.",
     ),
-    "tools_unp4k_more_failed_files_skipped": m165,
+    "tools_unp4k_more_failed_files_skipped": m166,
     "tools_unp4k_msg_init": MessageLookupByLibrary.simpleMessage(
       "Initializing...",
     ),
-    "tools_unp4k_msg_open_file": m166,
-    "tools_unp4k_msg_read_completed": m167,
-    "tools_unp4k_msg_read_file": m168,
+    "tools_unp4k_msg_open_file": m167,
+    "tools_unp4k_msg_read_completed": m168,
+    "tools_unp4k_msg_read_file": m169,
     "tools_unp4k_msg_reading": MessageLookupByLibrary.simpleMessage(
       "Reading P4K file...",
     ),
     "tools_unp4k_msg_reading2": MessageLookupByLibrary.simpleMessage(
       "Processing files...",
     ),
-    "tools_unp4k_msg_reading3": m169,
-    "tools_unp4k_msg_unknown_file_type": m170,
+    "tools_unp4k_msg_reading3": m170,
+    "tools_unp4k_msg_unknown_file_type": m171,
     "tools_unp4k_music_browser": MessageLookupByLibrary.simpleMessage(
       "Music browser",
     ),
@@ -2997,7 +3005,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Play automatically when switching music",
         ),
-    "tools_unp4k_progress": m171,
+    "tools_unp4k_progress": m172,
     "tools_unp4k_return_to_homepage": MessageLookupByLibrary.simpleMessage(
       "Return to homepage",
     ),
@@ -3070,7 +3078,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "The audio stream has expired. Please reopen the audio.",
         ),
     "tools_unp4k_the_current_wem_encoding_is_not_supported_by_the_built_in_decodi":
-        m172,
+        m173,
     "tools_unp4k_there_is_no_convertible_format_in_the_current_selection_and_the":
         MessageLookupByLibrary.simpleMessage(
           "There is no convertible format in the current selection and the original file will be exported.",
@@ -3078,7 +3086,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tools_unp4k_time_range": MessageLookupByLibrary.simpleMessage(
       "time range",
     ),
-    "tools_unp4k_title": m173,
+    "tools_unp4k_title": m174,
     "tools_unp4k_view_file": MessageLookupByLibrary.simpleMessage(
       "Click file to preview",
     ),
@@ -3112,7 +3120,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("Total invitations:"),
     "webview_localization_unfinished_invitations":
         MessageLookupByLibrary.simpleMessage("Unfinished invitations"),
-    "yearly_report_account_count": m174,
+    "yearly_report_account_count": m175,
     "yearly_report_account_expand": MessageLookupByLibrary.simpleMessage(
       "View all accounts",
     ),
@@ -3122,12 +3130,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_account_title": MessageLookupByLibrary.simpleMessage(
       "Account Statistics",
     ),
-    "yearly_report_account_total": m175,
+    "yearly_report_account_total": m176,
     "yearly_report_analyzing_logs": MessageLookupByLibrary.simpleMessage(
       "Analyzing game log data",
     ),
-    "yearly_report_card_desc": m176,
-    "yearly_report_card_title": m177,
+    "yearly_report_card_desc": m177,
+    "yearly_report_card_title": m178,
     "yearly_report_crash_desc": MessageLookupByLibrary.simpleMessage(
       "Unstable moments this year",
     ),
@@ -3143,13 +3151,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_crash_title": MessageLookupByLibrary.simpleMessage(
       "Game Crash Count",
     ),
-    "yearly_report_date_range": m178,
+    "yearly_report_date_range": m179,
     "yearly_report_disclaimer": MessageLookupByLibrary.simpleMessage(
       "Data is generated from your local logs and will not be sent to any third party. Due to significant log changes across versions, data may be incomplete. For entertainment purposes only.",
     ),
-    "yearly_report_duration_hours_minutes": m179,
-    "yearly_report_duration_minutes": m180,
-    "yearly_report_earliest_play_desc": m181,
+    "yearly_report_duration_hours_minutes": m180,
+    "yearly_report_duration_minutes": m181,
+    "yearly_report_earliest_play_desc": m182,
     "yearly_report_earliest_play_title": MessageLookupByLibrary.simpleMessage(
       "Earliest Play Session",
     ),
@@ -3173,7 +3181,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_kd_title": MessageLookupByLibrary.simpleMessage(
       "Kill Statistics",
     ),
-    "yearly_report_latest_play_desc": m182,
+    "yearly_report_latest_play_desc": m183,
     "yearly_report_latest_play_title": MessageLookupByLibrary.simpleMessage(
       "Latest Play Session",
     ),
@@ -3186,7 +3194,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_launch_count_title": MessageLookupByLibrary.simpleMessage(
       "Game Launch Count",
     ),
-    "yearly_report_launch_count_value": m183,
+    "yearly_report_launch_count_value": m184,
     "yearly_report_location_frequent": MessageLookupByLibrary.simpleMessage(
       "Frequent Locations",
     ),
@@ -3199,15 +3207,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_location_title": MessageLookupByLibrary.simpleMessage(
       "Location Statistics",
     ),
-    "yearly_report_month_format": m184,
+    "yearly_report_month_format": m185,
     "yearly_report_monthly_least": MessageLookupByLibrary.simpleMessage(
       "Least played",
     ),
-    "yearly_report_monthly_least_count": m185,
+    "yearly_report_monthly_least_count": m186,
     "yearly_report_monthly_most": MessageLookupByLibrary.simpleMessage(
       "Most played",
     ),
-    "yearly_report_monthly_most_count": m186,
+    "yearly_report_monthly_most_count": m187,
     "yearly_report_monthly_title": MessageLookupByLibrary.simpleMessage(
       "Monthly Statistics",
     ),
@@ -3230,14 +3238,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_play_time_unit": MessageLookupByLibrary.simpleMessage(
       "hours",
     ),
-    "yearly_report_play_time_value": m187,
+    "yearly_report_play_time_value": m188,
     "yearly_report_powered_by": MessageLookupByLibrary.simpleMessage(
       "Presented by SCToolbox",
     ),
     "yearly_report_session_average": MessageLookupByLibrary.simpleMessage(
       "Average",
     ),
-    "yearly_report_session_date": m188,
+    "yearly_report_session_date": m189,
     "yearly_report_session_longest": MessageLookupByLibrary.simpleMessage(
       "Longest",
     ),
@@ -3283,13 +3291,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_summary_respawn_count": MessageLookupByLibrary.simpleMessage(
       "Respawn Count",
     ),
-    "yearly_report_thanks_message": m189,
-    "yearly_report_thanks_next": m190,
+    "yearly_report_thanks_message": m190,
+    "yearly_report_thanks_next": m191,
     "yearly_report_thanks_title": MessageLookupByLibrary.simpleMessage(
       "Thank You for Being With Us",
     ),
-    "yearly_report_title": m191,
-    "yearly_report_vehicle_destruction_count": m192,
+    "yearly_report_title": m192,
+    "yearly_report_vehicle_destruction_count": m193,
     "yearly_report_vehicle_destruction_desc":
         MessageLookupByLibrary.simpleMessage("This year you destroyed"),
     "yearly_report_vehicle_destruction_most":
@@ -3300,8 +3308,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("ships"),
     "yearly_report_vehicle_pilot_collapse":
         MessageLookupByLibrary.simpleMessage("Collapse details"),
-    "yearly_report_vehicle_pilot_count": m193,
-    "yearly_report_vehicle_pilot_expand": m194,
+    "yearly_report_vehicle_pilot_count": m194,
+    "yearly_report_vehicle_pilot_expand": m195,
     "yearly_report_vehicle_pilot_most": MessageLookupByLibrary.simpleMessage(
       "Most piloted vehicle",
     ),
@@ -3314,6 +3322,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "yearly_report_welcome_subtitle": MessageLookupByLibrary.simpleMessage(
       "Relive your memorable moments in Star Citizen",
     ),
-    "yearly_report_welcome_title": m195,
+    "yearly_report_welcome_title": m196,
   };
 }

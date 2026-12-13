@@ -42,7 +42,8 @@ class SystemHelper {
     if (path != null && path != "") {
       if (await File(path).exists()) {
         if (skipEXE) {
-          return "${path.toString().replaceAll("\\RSI Launcher.exe".platformPath, "")}\\".platformPath;
+          return "${path.toString().replaceAll("\\RSI Launcher.exe".platformPath, "")}\\"
+              .platformPath;
         }
         return path;
       }
@@ -123,17 +124,21 @@ class SystemHelper {
     dPrint(path);
   }
 
-  static Future<int> getSystemMemorySizeGB() async {
+  /// Fractional GB, 0 when it cannot be read. Round with
+  /// `MemoryRequirement.displayGB` before showing it.
+  static Future<double> getSystemMemorySizeGB() async {
     try {
-      final memoryGb = await win32.getSystemMemorySizeGb();
-      return memoryGb.toInt();
+      return await win32.getSystemMemorySizeGb();
     } catch (e) {
       dPrint("getSystemMemorySizeGB error: $e");
       return 0;
     }
   }
 
-  static Future<String> getSystemCimInstance(String win32InstanceName, {pathName = "Name"}) async {
+  static Future<String> getSystemCimInstance(
+    String win32InstanceName, {
+    pathName = "Name",
+  }) async {
     // This method is deprecated, use getSystemInfo() instead
     try {
       final sysInfo = await win32.getSystemInfo();
@@ -232,7 +237,11 @@ class SystemHelper {
 
   static Future<String?> getCpuAffinity() async {
     final confBox = await AppHive.openBox("app_conf");
-    final eCoreCount = int.tryParse(confBox.get("gameLaunch_eCore_count", defaultValue: "0")) ?? 0;
+    final eCoreCount =
+        int.tryParse(
+          confBox.get("gameLaunch_eCore_count", defaultValue: "0"),
+        ) ??
+        0;
     final cpuNumber = await getNumberOfLogicalProcessors();
     if (cpuNumber == 0 || eCoreCount == 0 || eCoreCount > cpuNumber) {
       return null;
@@ -249,7 +258,10 @@ class SystemHelper {
     final binaryString = sb.toString();
     int hexDigits = (binaryString.length / 4).ceil();
     dPrint("Affinity sb ==== $sb");
-    return int.parse(binaryString, radix: 2).toRadixString(16).padLeft(hexDigits, '0').toUpperCase();
+    return int.parse(
+      binaryString,
+      radix: 2,
+    ).toRadixString(16).padLeft(hexDigits, '0').toUpperCase();
   }
 
   static Future openDir(dynamic path, {bool isFile = false}) async {
