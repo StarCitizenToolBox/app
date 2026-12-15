@@ -15,7 +15,7 @@ dependencies:
     sdk: flutter
   flutter_riverpod: ^3.5.0
   riverpod_annotation: ^4.0.3
-  flutter_hooks: ^0.21.3+1
+  flutter_hooks: ^0.21.4
   hooks_riverpod: ^3.5.0
   json_annotation: ^4.12.0
   go_router: ^18.1.2
