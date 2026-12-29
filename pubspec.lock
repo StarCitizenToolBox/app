@@ -45,10 +45,10 @@ packages:
     dependency: transitive
     description:
       name: android_file_picker
-      sha256: "6450f61b8d4b1642e262fc1bef25b258eef91ae0a61ca56e766cc91b844c7e59"
+      sha256: f7f2815a7da15596137b59ab398475d03d3f85f498b505432dce09fce0a942da
       url: "https://pub.dev"
     source: hosted
-    version: "2.1.4"
+    version: "2.4.1"
   animate_do:
     dependency: "direct main"
     description:
@@ -365,42 +365,42 @@ packages:
     dependency: "direct main"
     description:
       name: file_picker
-      sha256: c64036857780d7125f011d543f89eedcb5df61da473668bace4eee9ab875284d
+      sha256: "97854995ab7735490bb57036332a65f035810141d370676ddec816fd361b2e38"
       url: "https://pub.dev"
     source: hosted
-    version: "13.3.2"
+    version: "13.6.3"
   file_picker_darwin:
     dependency: transitive
     description:
       name: file_picker_darwin
-      sha256: "8232e6998a4ad33053d92f935dcfb7f2b018a0c5082c3c0d31a6c25fb9a1fb9e"
+      sha256: aaba39cfab1d393faeb2ab1dd7acbf5e7e0ec72d5dda536fced126a3a34a4e18
       url: "https://pub.dev"
     source: hosted
-    version: "2.5.0"
+    version: "2.7.1"
   file_picker_linux:
     dependency: transitive
     description:
       name: file_picker_linux
-      sha256: eb00de71b123e91d3c61f389a05b8cc90f9cbe7e4c88da30ebe2f0442b281b61
+      sha256: bb50ad23ba926b90b572705a7d13e1db4d84261e841d09d72218a749b292b678
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.3"
+    version: "2.1.0"
   file_picker_platform_interface:
     dependency: transitive
     description:
       name: file_picker_platform_interface
-      sha256: "336e7168306834a2b68e6168ed768e00d3fabeac23154d5793e277ca9f97cf20"
+      sha256: "9d94eb4c82bb1cc49a986fe8c463f320c65b429c0b47caa1d3e857645babb8d4"
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.0"
+    version: "4.5.0"
   file_picker_web:
     dependency: transitive
     description:
       name: file_picker_web
-      sha256: a2288008280aabe371aff029466b3405e60838e0a1d714767488c59b926c8b8c
+      sha256: "8a1ed3d12401f10ec42a91a568b30207e7937a5a116956b83ba9301344c6da59"
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.0"
+    version: "4.4.0"
   file_sizes:
     dependency: "direct main"
     description:
@@ -1478,10 +1478,10 @@ packages:
     dependency: transitive
     description:
       name: windows_file_picker
-      sha256: "18452aa293de3b6961c6d05b0e71b4be7bb90c67635abdd3aa5c4e75dd875072"
+      sha256: b71e85917b0ec2bae23c2c08336c22384590231e6572cc61b6e1060eff66c892
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.1"
+    version: "2.2.0"
   xdg_directories:
     dependency: transitive
     description:
