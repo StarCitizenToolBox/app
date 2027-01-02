@@ -4,12 +4,13 @@ use crate::Told;
 use crate::filters::Filters;
 use anyhow::Result;
 use std::path::Path;
+use std::rc::Rc;
 use tao::event_loop::EventLoopBuilder;
 use tao::platform::windows::IconExtWindows;
 use tao::window::{Icon, Window, WindowBuilder};
 use webview2_com::Microsoft::Web::WebView2::Win32::*;
-use webview2_com::{WebResourceRequestedEventHandler, take_pwstr};
-use windows::core::{BOOL, PWSTR, w};
+use webview2_com::{NavigationStartingEventHandler, WebResourceRequestedEventHandler, take_pwstr};
+use windows::core::{BOOL, Interface, PWSTR, w};
 use wry::{WebView, WebViewBuilder, WebViewExtWindows};
 
 pub fn prepare(_: &mut EventLoopBuilder<Told>) {}
@@ -37,10 +38,9 @@ pub fn ways(view: &WebView) -> (bool, bool) {
     (back.as_bool(), forward.as_bool())
 }
 
-/// As the lists name it; `None` for what a link leads to, which the user wanted.
-fn kind_of(kind: COREWEBVIEW2_WEB_RESOURCE_CONTEXT, goal: &str) -> Option<&'static str> {
+/// As the lists name it; `None` for what a window or a frame leads to.
+fn kind_of(kind: COREWEBVIEW2_WEB_RESOURCE_CONTEXT) -> Option<&'static str> {
     Some(match kind {
-        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT if matches!(goal, "iframe" | "frame") => "subdocument",
         COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT => return None,
         COREWEBVIEW2_WEB_RESOURCE_CONTEXT_STYLESHEET => "stylesheet",
         COREWEBVIEW2_WEB_RESOURCE_CONTEXT_IMAGE => "image",
@@ -54,54 +54,56 @@ fn kind_of(kind: COREWEBVIEW2_WEB_RESOURCE_CONTEXT, goal: &str) -> Option<&'stat
     })
 }
 
-/// SAFETY: in the thread of `view`.
-unsafe fn blocked(
-    filters: &Filters,
-    view: &ICoreWebView2,
-    asked: &ICoreWebView2WebResourceRequestedEventArgs,
-) -> windows::core::Result<bool> {
-    let text = |read: &dyn Fn(*mut PWSTR) -> windows::core::Result<()>| {
-        let mut text = PWSTR::null();
-        read(&mut text).map(|()| take_pwstr(text))
-    };
-    // SAFETY: all of them write to what they get before they return, and the
-    // texts are ours to free.
-    unsafe {
-        let mut kind = COREWEBVIEW2_WEB_RESOURCE_CONTEXT::default();
-        asked.ResourceContext(&mut kind)?;
-        let request = asked.Request()?;
-        let goal = match kind {
-            COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT => {
-                let headers = request.Headers()?;
-                text(&|goal| headers.GetHeader(w!("Sec-Fetch-Dest"), goal)).unwrap_or_default()
-            }
-            _ => String::new(),
-        };
-        let Some(kind) = kind_of(kind, &goal) else { return Ok(false) };
-        let (url, method) = (text(&|url| request.Uri(url))?, text(&|method| request.Method(method))?);
-        Ok(filters.block(&url, &text(&|page| view.Source(page))?, kind, &method))
-    }
+fn text(read: impl FnOnce(*mut PWSTR) -> windows::core::Result<()>) -> windows::core::Result<String> {
+    let mut text = PWSTR::null();
+    read(&mut text).map(|()| take_pwstr(text))
 }
 
 /// `done` is called once it works.
 pub fn block(view: &WebView, _: &Path, done: Box<dyn FnOnce()>) -> Result<()> {
-    let filters = Filters::new()?;
+    let filters = Rc::new(Filters::new()?);
     let (environment, view) = (view.environment(), view.webview());
+    let of_frames = filters.clone();
+    // SAFETY (both): called in the thread of the view; all of them write to
+    // what they get before they return, and the texts are ours to free.
     let answer = WebResourceRequestedEventHandler::create(Box::new(move |view, asked| {
         let (Some(view), Some(asked)) = (view, asked) else { return Ok(()) };
-        // SAFETY: this is called in the thread of the view.
         unsafe {
-            if blocked(&filters, &view, &asked)? {
+            let mut kind = COREWEBVIEW2_WEB_RESOURCE_CONTEXT::default();
+            asked.ResourceContext(&mut kind)?;
+            let Some(kind) = kind_of(kind) else { return Ok(()) };
+            let request = asked.Request()?;
+            let (url, method) = (text(|url| request.Uri(url))?, text(|method| request.Method(method))?);
+            if filters.block(&url, &text(|page| view.Source(page))?, kind, &method) {
                 let none = environment.CreateWebResourceResponse(None, 403, w!("Blocked"), w!(""))?;
                 asked.SetResponse(&none)?;
             }
         }
         Ok(())
     }));
+    let leads = NavigationStartingEventHandler::create(Box::new(move |view, asked| {
+        let (Some(view), Some(asked)) = (view, asked) else { return Ok(()) };
+        unsafe {
+            if of_frames.block(&text(|url| asked.Uri(url))?, &text(|page| view.Source(page))?, "subdocument", "GET") {
+                asked.SetCancel(true)?;
+            }
+        }
+        Ok(())
+    }));
     // SAFETY: the view keeps what it is given.
     unsafe {
-        view.AddWebResourceRequestedFilter(w!("*"), COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL)?;
+        let all = COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL;
+        match view.cast::<ICoreWebView2_22>() {
+            Ok(view) => view.AddWebResourceRequestedFilterWithRequestSourceKinds(
+                w!("*"),
+                all,
+                COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_ALL,
+            )?,
+            // Before 2024. Doesn't tell of what frames of other sites load.
+            Err(_) => view.AddWebResourceRequestedFilter(w!("*"), all)?,
+        }
         view.add_WebResourceRequested(&answer, &mut 0)?;
+        view.add_FrameNavigationStarting(&leads, &mut 0)?;
     }
     done();
     Ok(())

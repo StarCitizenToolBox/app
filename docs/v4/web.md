@@ -14,7 +14,7 @@ The RSI website, its server status, UEX and Erkul open in windows of their own. 
 - **A program of its own.** Linked with WebKitGTK, the main program would not start on a system without it. It also keeps crashes of the web engine apart. One process has all windows; it ends with the last one or with the main program.
 - **No scripts from elsewhere.** Pages get only `page.js` from the program itself. v3 loaded one from a public CDN into pages with sign-ins.
 - **Advertisers and trackers are blocked** by [EasyList and EasyPrivacy](https://easylist.to), read with [adblock-rust](https://github.com/brave/adblock-rust) (`filters.rs`). Only rules for requests are used; elements of a page are not hidden.
-  - Windows: each request is checked when WebView2 asks.
+  - Windows: each request is checked when WebView2 asks, and each frame before it opens. WebView2 older than 2024 does not report what frames of other sites load.
   - Linux: the rules are translated to WebKit's content filters. WebKit compiles them once per version, which takes about 4 seconds and 500 MB of memory, and keeps 40 MB in `web/filters`. Frames of the same site are not checked.
   - A page opens only after the rules are in place.
   - The lists are in `crates/web-window/filters`. `python3 scripts/filters.py` updates them; the program does not download any.

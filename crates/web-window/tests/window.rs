@@ -17,9 +17,11 @@ const PAGE: &str = r#"<!DOCTYPE html><meta charset="UTF-8"><title>Page</title>
 <script src="/kept.js"></script><script src="/ajax-link-tracker.js"></script>
 <script>
   // From another site, as those of advertisers are.
-  const frame = document.createElement('iframe')
-  frame.src = `http://localhost:${location.port}/ajax-link-tracker.js?frame`
-  document.body.append(frame)
+  for (const path of ['ajax-link-tracker.js?frame', 'frame']) {
+    const frame = document.createElement('iframe')
+    frame.src = `http://localhost:${location.port}/${path}`
+    document.body.append(frame)
+  }
   setTimeout(() => { later.textContent = 'Empty' }, 800)
   setTimeout(() => { later.firstChild.data = 'Ships' }, 2000)
   let step = 0
@@ -36,6 +38,9 @@ const PAGE: &str = r#"<!DOCTYPE html><meta charset="UTF-8"><title>Page</title>
   }, 250)
 </script>"#;
 
+/// In one of the frames.
+const FRAME: &str = r#"<script src="/kept.js?inside"></script><script src="/ajax-link-tracker.js?inside"></script>"#;
+
 /// Its address, and the paths it is asked for.
 fn serve() -> (String, Receiver<String>) {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
@@ -48,9 +53,11 @@ fn serve() -> (String, Receiver<String>) {
                 let mut lines = BufReader::new(stream.try_clone().unwrap()).lines().map_while(Result::ok);
                 let Some(first) = lines.next() else { return };
                 lines.take_while(|line| !line.is_empty()).for_each(drop);
-                let _ = asked.send(first.split(' ').nth(1).unwrap_or_default().to_owned());
-                let head = format!("Content-Type: text/html\r\nContent-Length: {}\r\nConnection: close", PAGE.len());
-                let _ = write!(stream, "HTTP/1.1 200 OK\r\n{head}\r\n\r\n{PAGE}");
+                let path = first.split(' ').nth(1).unwrap_or_default();
+                let page = if path == "/frame" { FRAME } else { PAGE };
+                let _ = asked.send(path.to_owned());
+                let head = format!("Content-Type: text/html\r\nContent-Length: {}\r\nConnection: close", page.len());
+                let _ = write!(stream, "HTTP/1.1 200 OK\r\n{head}\r\n\r\n{page}");
             });
         }
     });
@@ -88,18 +95,18 @@ fn a_page_is_shown_with_other_words_and_without_trackers() {
         rule(&["/orgs"], &[("members", "成员")]),
     ];
     tell(&mut orders, &Order::Go(Go { id: "a".into(), url: address, rules })).unwrap();
-    let (mut last, mut kept) = (String::from("nothing was asked for"), false);
+    let (mut last, mut kept) = (String::from("nothing was asked for"), 0);
     loop {
         match paths.recv_timeout(Duration::from_secs(45)) {
             Ok(path) if path == "/done" => break,
             Ok(path) if path.contains("tracker") => panic!("{path} is let through"),
-            Ok(path) if path == "/kept.js" => kept = true,
+            Ok(path) if path.starts_with("/kept.js") => kept += 1,
             Ok(path) if path.len() > 400 || last.matches('\n').count() > 400 => panic!("it stays so: {last}"),
             Ok(path) => last = format!("{last}\n{path}"),
             Err(_) => panic!("no more from the page: {last}"),
         }
     }
-    assert!(kept, "{last}");
+    assert_eq!(kept, 2, "{last}");
     // Nobody is left to tell it anything.
     drop(orders);
     assert!(program.wait().unwrap().success());
