@@ -77,8 +77,7 @@ jobs:
       - name: Tests
         if: ${{ !cancelled() }}
         run: python scripts/checks.py test
-      # Windows has a screen; here the one before skipped it.
+      # Needs a screen, which Windows has, and that to itself.
       - name: Web window
-        if: ${{ !cancelled() && runner.os == 'Linux' }}
-        # As the tests before, or it would be built once more.
-        run: xvfb-run -a cargo test --locked --workspace --features sctoolbox-plugins/testing --test window
+        if: ${{ !cancelled() }}
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} python scripts/checks.py window

@@ -2,10 +2,12 @@
 
     python3 scripts/checks.py clippy [crate..]
     python3 scripts/checks.py test [crate..]
+    python3 scripts/checks.py window
 
 Clippy goes crate by crate: each has to build with only the features it asks
 for. The tests are built all at once: one by one, the features of what they
-share differ, and the same crates are built up to five times.
+share differ, and the same crates are built up to five times. Then their
+programs run side by side, which Cargo doesn't do: many only wait.
 
 Goes on after a failure. At the end it lists what ran, and of what failed the
 lines that matter; on GitHub that is also the page of the run.
@@ -16,17 +18,27 @@ import re
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
 
 ROOT = Path(__file__).resolve().parent.parent
 FEATURES = {"sctoolbox-plugins": ["--features", "sctoolbox-plugins/testing"]}
+# Needs a screen, and that to itself: `checks.py window`.
+WINDOW = "window"
+# About what happens within fractions of a second: after the others, one by one.
+QUIET = {"server", "sctoolbox_plugins"}
 LINES = 80
 
 
+def metadata():
+    asked = subprocess.run(["cargo", "metadata", "--locked", "--no-deps", "--format-version", "1"],
+                           cwd=ROOT, check=True, capture_output=True)
+    return json.loads(asked.stdout)
+
+
 def crates():
-    metadata = subprocess.run(["cargo", "metadata", "--locked", "--no-deps", "--format-version", "1"],
-                              cwd=ROOT, check=True, capture_output=True)
-    return sorted(package["name"] for package in json.loads(metadata.stdout)["packages"])
+    return sorted(package["name"] for package in metadata()["packages"])
 
 
 def what_failed(output):
@@ -80,8 +92,56 @@ def run(arguments):
     return run.returncode == 0, time.monotonic() - began, "".join(output)
 
 
+def built_tests(messages):
+    """`(name, source, program, folder of its crate)` of each, as Cargo's JSON tells."""
+    found = []
+    for line in messages.splitlines():
+        built = json.loads(line) if line.startswith("{") else {}
+        if built.get("reason") == "compiler-artifact" and built["profile"]["test"] and built["executable"]:
+            target, folder = built["target"], Path(built["manifest_path"]).parent
+            source = Path(target["src_path"]).relative_to(folder).as_posix()
+            found.append((target["name"], source if target["kind"] == ["test"] else f"unittests {source}", built["executable"], folder))
+    return found
+
+
+def run_tests(arguments, window=False):
+    """What `cargo test` does once all is built, but side by side. Its words are
+    the same, each program's in one piece."""
+    messages = subprocess.run(["cargo", "test", "--locked", "--no-run", "--message-format", "json", *arguments],
+                              cwd=ROOT, check=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    tests = [test for test in built_tests(messages.stdout.decode("utf-8", "replace")) if (test[0] == WINDOW) == window]
+    # Where libraries are that programs load, as Cargo has it.
+    places = Path(metadata()["target_directory"]) / "debug"
+    path = os.pathsep.join([str(places), str(places / "deps"), os.environ.get("PATH", "")])
+
+    words = Lock()
+
+    def one(test):
+        name, source, program, folder = test
+        ran = subprocess.run([program], cwd=folder, env={**os.environ, "PATH": path, "CARGO_MANIFEST_DIR": str(folder)},
+                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        text = f"     Running {source} ({program})\n" + ran.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
+        if ran.returncode:
+            text = f"{text.rstrip()}\n\nerror: {name} ({source}) ended with {ran.returncode}\n\n"
+        with words:
+            print(text, end="", flush=True)
+        return ran.returncode == 0, text
+
+    began = time.monotonic()
+    # Each has as many threads as there are processors, and some measure time.
+    processors = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
+    at_once = max(1, processors // 2)
+    print(f"::group::{len(tests)} programs with tests, {at_once} at once", flush=True)
+    with ThreadPoolExecutor(at_once) as pool:
+        ran = list(pool.map(one, (test for test in tests if test[0] not in QUIET)))
+    ran += [one(test) for test in tests if test[0] in QUIET]
+    print("::endgroup::", flush=True)
+    examples = (True, 0, "") if window else run(["test", "--locked", "--no-fail-fast", "--doc", *arguments])
+    return all(good for good, _ in ran) and examples[0], time.monotonic() - began, "".join(text for _, text in ran) + examples[2]
+
+
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("clippy", "test"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("clippy", "test", "window"):
         sys.exit(__doc__)
     what, chosen, results = sys.argv[1], sys.argv[2:] or crates(), []
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -95,7 +155,7 @@ def main():
         built = run(["test", "--locked", "--no-run", *arguments])
         results, rows = [("build", *built)], [("build", *built[:2])]
         if built[0]:
-            results.append(("tests", *run(["test", "--locked", "--no-fail-fast", *arguments])))
+            results.append(("tests", *run_tests(arguments, what == "window")))
             rows += programs(results[-1][-1])
     report = [f"### {what}, {sys.platform}", "", "| | | Seconds |", "|---|---|---|"]
     report += [f"| {name} | {'passed' if good else '**failed**'} | {took:.0f} |" for name, good, took in rows]

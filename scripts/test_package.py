@@ -111,6 +111,20 @@ class Checks(unittest.TestCase):
             ("a_b (src/lib.rs)", True, 1.5), ("big (tests/big.rs)", False, 1.5),
             ("crash (tests/crash.rs)", False, 0), ("a_b (documentation)", True, 1.5)])
 
+    def test_programs_with_tests_are_found_in_what_cargo_tells(self):
+        folder = Path("/a/crates/b").absolute()
+
+        def built(name, kind, source, program, test=True):
+            return json.dumps({"reason": "compiler-artifact", "manifest_path": str(folder / "Cargo.toml"), "executable": program,
+                               "profile": {"test": test}, "target": {"name": name, "kind": [kind], "src_path": str(folder / source)}})
+
+        output = "\n".join([
+            built("b", "lib", "src/lib.rs", "/t/b-1"), built("big", "test", "tests/big.rs", "/t/big-1"),
+            built("b", "bin", "src/main.rs", "/t/b", test=False), built("b", "lib", "src/lib.rs", None),
+            json.dumps({"reason": "build-finished", "success": True}), "words of something else"])
+        self.assertEqual(checks.built_tests(output), [
+            ("b", "unittests src/lib.rs", "/t/b-1", folder), ("big", "tests/big.rs", "/t/big-1", folder)])
+
 
 if __name__ == "__main__":
     unittest.main()

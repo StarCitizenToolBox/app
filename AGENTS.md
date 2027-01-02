@@ -23,7 +23,20 @@ cargo run -p sctoolbox -- --snap page.png --scene home --settle   # a page with 
 cargo fmt --check
 python3 scripts/checks.py clippy    # crate by crate, as in the CI; or name some
 python3 scripts/checks.py test
+python3 scripts/checks.py window    # the test that needs a screen
 python3 scripts/notices.py --check  # after a change of dependencies: a licence text for each
 ```
 
 `.github/workflows/checks.yml` runs the same on Linux and Windows.
+
+## Tests
+
+`checks.py test` runs the programs with tests side by side, so each has to pass on a busy machine. Those about fractions of a second can't: they are in `QUIET` there and run alone afterwards. For all others:
+
+- Wait for what should happen, with a generous end (20 seconds), instead of sleeping and looking once.
+- That something does *not* happen counts only after what would have caused it is done: wait for its answer first, such as `denied`. Checked at once, it passes because nothing has run yet.
+- An upper limit on time only tells working from stuck. Keep it far above the usual time and below what it guards against: 20 seconds where the fault would be a rest of 30.
+- What a test does first can still count later: a press by the user holds for 5 seconds. Check what needs a clean state before it.
+- A stand-in for the app does what the app does, no more: one that turned telemetry on again at each yes broke the connection the test was using.
+- Nothing fixed that two tests could share: port 0, `tempfile`, a processor from those allowed.
+- A test that fails now and then has a cause. Find it; don't run it again until it passes.
