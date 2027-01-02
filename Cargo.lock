@@ -2921,9 +2921,9 @@ dependencies = [
 
 [[package]]
 name = "if-addrs"
-version = "0.15.0"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0a05c691e1fae256cf7013d99dad472dc52d5543322761f83ec8d47eab40d2b"
+checksum = "66e27d2dfde140aa27f47efd755d684f7149e8144084b1ccca0c09870b1fca05"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
@@ -7003,7 +7003,7 @@ dependencies = [
  "librqbit",
  "mdm-engine",
  "mdm-torrent",
- "parking_lot 0.12.5",
+ "parking_lot 0.13.0",
  "serde",
  "serde_json",
  "tempfile",
@@ -7017,13 +7017,13 @@ dependencies = [
 name = "sctoolbox-elevate"
 version = "4.0.0-beta.1"
 dependencies = [
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "sctoolbox-asar",
  "sctoolbox-text",
  "serde",
  "serde_json",
  "tempfile",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -7081,7 +7081,7 @@ dependencies = [
  "hyper-util",
  "if-addrs",
  "intl_pluralrules",
- "jiff 0.2.46",
+ "jiff 1.2.0",
  "libc",
  "ml-dsa",
  "psychoscript",
@@ -7105,14 +7105,14 @@ dependencies = [
  "tokio-rustls",
  "tracing",
  "ttf-parser",
- "tungstenite",
+ "tungstenite 0.30.0",
  "unic-langid",
  "ureq",
  "url",
  "wasmtime",
  "wat",
- "windows-registry 0.6.1",
- "windows-sys 0.61.2",
+ "windows-registry 0.101.0",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -7130,7 +7130,7 @@ name = "sctoolbox-telemetry"
 version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "prost",
  "prost-reflect",
  "sc-telemetry-client",
@@ -7142,7 +7142,7 @@ dependencies = [
  "tempfile",
  "tokio",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -8445,7 +8445,7 @@ dependencies = [
  "futures-util",
  "log",
  "tokio",
- "tungstenite",
+ "tungstenite 0.29.0",
 ]
 
 [[package]]
@@ -8696,6 +8696,22 @@ dependencies = [
  "log",
  "rand 0.9.5",
  "sha1 0.10.7",
+ "thiserror 2.0.31",
+]
+
+[[package]]
+name = "tungstenite"
+version = "0.30.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e48ac77174b19c110a50ab2128b24215ac9cb40e0e12e093fb602d175c569d22"
+dependencies = [
+ "bytes",
+ "data-encoding",
+ "http",
+ "httparse",
+ "log",
+ "rand 0.10.5",
+ "sha1 0.11.0",
  "thiserror 2.0.31",
 ]
 

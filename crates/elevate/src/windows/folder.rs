@@ -343,7 +343,7 @@ fn delete(file: &File) -> io::Result<()> {
         | FILE_DISPOSITION_FLAG_IGNORE_READONLY_ATTRIBUTE;
     newer_first(
         || set(file, FileDispositionInfoEx, FILE_DISPOSITION_INFO_EX { Flags: flags }),
-        || set(file, FileDispositionInfo, FILE_DISPOSITION_INFO { DeleteFile: true }),
+        || set(file, FileDispositionInfo, FILE_DISPOSITION_INFO { DeleteFile: 1 }),
     )
 }
 

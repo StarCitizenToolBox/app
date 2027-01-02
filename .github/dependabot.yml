@@ -13,6 +13,11 @@ updates:
     ignore:
       # The model is known to run with this one.
       - dependency-name: ort
+      # Shares types with wry and tao, so it is theirs: with an update of those.
+      - dependency-name: windows
+      # Only the download engine in vendor/mdm has it, whose code stays as it is
+      # upstream: with an update of that.
+      - dependency-name: suppaftp
   - package-ecosystem: github-actions
     directories: [/, /.github/actions/setup]
     schedule:

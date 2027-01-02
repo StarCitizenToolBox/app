@@ -177,16 +177,16 @@ fn number(locale: &str, value: f64, digits: usize) -> String {
 /// else stays as it is.
 pub fn stamp(locale: &str, text: &str) -> String {
     let Ok(stamp) = text.trim().parse::<jiff::Timestamp>() else { return text.trim().to_owned() };
-    written(locale, "dateTime", &stamp.to_zoned(jiff::tz::TimeZone::system()))
+    written(locale, "dateTime", &stamp.to_zoned_datetime(jiff::tz::TimeZone::system()))
 }
 
 fn time(locale: &str, kind: &str, milliseconds: f64) -> String {
     let Ok(stamp) = jiff::Timestamp::from_millisecond(milliseconds as i64) else { return "–".into() };
-    written(locale, kind, &stamp.to_zoned(jiff::tz::TimeZone::system()))
+    written(locale, kind, &stamp.to_zoned_datetime(jiff::tz::TimeZone::system()))
 }
 
 /// A weekday, a month or a day with its name, in the app's languages.
-fn named(locale: &str, kind: &str, zoned: &jiff::Zoned) -> String {
+fn named(locale: &str, kind: &str, zoned: &jiff::ZonedDateTime) -> String {
     const MONTHS: [&str; 12] = [
         "январь",
         "февраль",
@@ -241,7 +241,7 @@ fn is_british(locale: &str) -> bool {
     ["GB", "AU", "NZ", "IE", "IN"].iter().any(|region| tag.ends_with(region))
 }
 
-fn written(locale: &str, kind: &str, zoned: &jiff::Zoned) -> String {
+fn written(locale: &str, kind: &str, zoned: &jiff::ZonedDateTime) -> String {
     if matches!(kind, "weekday" | "month" | "day") {
         return named(locale, kind, zoned);
     }
@@ -313,7 +313,7 @@ mod tests {
 
     #[test]
     fn dates() {
-        let zoned = jiff::civil::date(2027, 1, 2).at(15, 4, 0, 0).to_zoned(jiff::tz::TimeZone::UTC).unwrap();
+        let zoned = jiff::civil::date(2027, 1, 2).at(15, 4, 0, 0).to_zoned_datetime(jiff::tz::TimeZone::UTC).unwrap();
         for (locale, expected) in [
             ("en", "Jan 2, 2027 3:04 PM"),
             ("en-GB", "2 Jan 2027 15:04"),
