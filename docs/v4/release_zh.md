@@ -22,6 +22,18 @@ CI 负责检查和打包，不签名、不上传、不发布。以下步骤需�
 
    版本和哈希会写入 `preinstalled.json`，提交该文件。在此之前只能打包测试版，内含最新的测试版插件。
 
+## 版本类型
+
+| | MSE | DEV |
+|---|---|---|
+| 分发方式 | 微软商店 | 安装版、便携版、Linux 包 |
+| 标题与快捷方式 | SC汉化盒子 | SC汉化盒子 DEV |
+| 数据目录 | `%LOCALAPPDATA%\Packages\<包名>\LocalState\SCToolBox` | `%APPDATA%\SCToolBox`；Linux 为 `~/.local/share/sctoolbox` |
+| 更新 | `version.json` 的 `MSE_*`，打开商店 | `lastVersion`，运行安装程序；Linux 打开 GitHub Releases |
+| User-Agent | `SCToolBox/<版本>` | `SCToolBox/<版本> DEV` |
+
+两者使用同一个程序，运行时识别是否为商店包（`crates/core/src/edition.rs`），不再像 v3 那样使用编译参数。MSE 与 DEV 可同时安装和运行，并各自优先导入 v3 同类型版本的设置。版本类型与频道无关：测试版和正式版均有 MSE 和 DEV。
+
 ## 每次发布
 
 **必须按顺序**：修改 `version.json` 会通知所有用户，因此放在最后。
@@ -88,8 +100,7 @@ CI 负责检查和打包，不签名、不上传、不发布。以下步骤需�
 
 1. 首次提交商店时是否声明 `allowElevation`。
 2. 是否购买代码签名证书。
-3. 安装版的名称，目前仍为“SC汉化盒子 DEV”。改名时须在 `setup.iss` 中删除旧快捷方式。
-4. 是否发布便携版。CI 已构建，v3 没有。
+3. 是否发布便携版。CI 已构建，v3 没有。
 
 ## CI 文件
 

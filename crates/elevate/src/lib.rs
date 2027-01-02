@@ -126,12 +126,12 @@ pub fn is_elevated() -> bool {
     false
 }
 
-/// Whether the program was installed as a package, as from the Store.
-pub fn is_packaged() -> bool {
+/// The name of the package the program is installed as, as from the Store.
+pub fn package_family() -> Option<String> {
     #[cfg(windows)]
-    return windows::package_family().is_some();
+    return windows::package_family();
     #[cfg(not(windows))]
-    false
+    None
 }
 
 /// The first thing in `main`, before windows, logs or settings: the exit code

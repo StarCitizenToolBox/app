@@ -7,6 +7,7 @@
 pub mod demo;
 mod p4k;
 
+use crate::edition;
 use crate::state::{Main, Page};
 use rune::{El, LocalTime, ScrollSpec, TextEdit, Tx, col, el, icon, row};
 use rune_kit::{Button, ControlSize, Menu, MenuItem, MenuState, Placement, TextInput};
@@ -304,7 +305,8 @@ fn started(engine: &Engine, limits: Limits) -> download::Result<(Arc<Downloader>
     let folder = default_folder().unwrap_or_else(|| state.join("files"));
     // Both would write the archive.
     let hold = launcher::is_running().then_some(is_game_file as fn(&str) -> bool);
-    let downloader = Arc::new(Downloader::start(Options { state, folder, limits, hold, offline: false })?);
+    let user_agent = edition::user_agent();
+    let downloader = Arc::new(Downloader::start(Options { state, folder, limits, hold, user_agent, offline: false })?);
     if let Some(v3) = v3_folder() {
         // Old downloads nobody can read must not keep new ones from starting.
         match downloader.import_v3(&v3) {

@@ -527,7 +527,7 @@ pub(crate) fn agent_within(time: Duration, resolver: impl Resolver) -> Agent {
         .timeout_global(Some(time))
         // As the old app; a system proxy is in the way more often than not.
         .proxy(None)
-        .user_agent(concat!("SCToolBox/", env!("CARGO_PKG_VERSION")))
+        .user_agent(crate::edition::user_agent())
         .build();
     Agent::with_parts(config, DefaultConnector::default(), resolver)
 }

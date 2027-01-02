@@ -15,6 +15,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         folder: folder.join("files"),
         limits: Limits::default(),
         hold: None,
+        user_agent: "SCToolBox".into(),
         offline: false,
     };
     let downloader = Downloader::start(options)?;

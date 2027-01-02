@@ -70,7 +70,7 @@
 
 ## 开发中的插件
 
-- 在设置中开启开发者模式后，从固定目录加载未签名的插件，每个插件一个子目录：Windows 为 `%APPDATA%\SCToolBox\plugins\dev`，Linux 为 `~/.local/share/sctoolbox/plugins/dev`（或位于 `$XDG_DATA_HOME` 下）。
+- 在设置中开启开发者模式后，从固定目录加载未签名的插件，每个插件一个子目录：Windows 为 `%APPDATA%\SCToolBox\plugins\dev`（商店版见[版本类型](release_zh.md#版本类型)），Linux 为 `~/.local/share/sctoolbox/plugins/dev`（或位于 `$XDG_DATA_HOME` 下）。
 - `npm run dev -- <插件>`（插件仓库）构建到该目录并监视改动。在插件页刷新后生效，已打开的页面会重新启动。
 - 首次使用和每次要求更多权限时都需要同意，与已安装版本的同意分开记录。
 - 代替 `id` 相同的已安装插件，直到移走目录或关闭开发者模式。

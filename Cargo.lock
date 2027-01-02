@@ -6016,6 +6016,7 @@ dependencies = [
  "rayon",
  "regex",
  "sctoolbox-asar",
+ "sctoolbox-elevate",
  "sctoolbox-text",
  "serde",
  "serde_json",

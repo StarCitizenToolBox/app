@@ -1,6 +1,7 @@
 //! A shortcut to the program on the desktop. Only Windows has one: elsewhere
 //! what installs the program puts it into the menus.
 
+use crate::edition;
 use crate::state::Main;
 use rune::Tx;
 use sctoolbox_ui::i18n::t;
@@ -8,7 +9,7 @@ use sctoolbox_ui::i18n::t;
 impl Main {
     pub fn make_shortcut(&mut self, _: &mut Tx) {
         // A packaged program can't be started by its file.
-        if sctoolbox_elevate::is_packaged() {
+        if edition::is_store() {
             self.notice = Some(t::settings::shortcut_by_hand().into());
             self.run(show_apps, |_, shown, _| {
                 if let Err(error) = shown {
@@ -17,9 +18,9 @@ impl Main {
             });
             return;
         }
-        let name = t::common::app_name();
+        let name = edition::name();
         self.run(
-            move || create(name),
+            move || create(&name),
             |app, made, _| {
                 app.notice = Some(match made {
                     Ok(()) => t::settings::shortcut_made().into(),

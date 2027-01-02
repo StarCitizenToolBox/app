@@ -1,10 +1,10 @@
 //! Messages of the system, for what happens while the player looks elsewhere.
 
+use crate::edition;
 use crate::state::{Main, Tab};
 use rune::AppHandle;
 use rune_notify::{Identity, Notification};
 use sctoolbox_core::settings;
-use sctoolbox_ui::i18n::t;
 
 /// Ids of messages about localizations begin so; a click opens their dialog.
 const LOCALIZATION: &str = "localization-";
@@ -14,13 +14,13 @@ pub fn start(handle: AppHandle<Main>) {
     if rune::is_headless() {
         return;
     }
-    let mut identity = Identity::new(app_id().unwrap_or_else(|| crate::ID.into()), t::common::app_name());
+    let mut identity = Identity::new(app_id().unwrap_or_else(|| crate::ID.into()), edition::name());
     match icon() {
         Ok(icon) => identity = identity.icon(icon),
         Err(error) => tracing::warn!("messages have no picture: {error:#}"),
     }
     // The Store's package has its name registered already.
-    let packaged = sctoolbox_elevate::is_packaged();
+    let packaged = edition::is_store();
     let named = if packaged { rune_notify::adopt(&identity) } else { rune_notify::register(&identity) };
     if let Err(error) = named {
         tracing::warn!("no messages of the system: {error}");

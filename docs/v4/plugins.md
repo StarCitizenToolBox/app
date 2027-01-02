@@ -70,7 +70,7 @@ Both types share the interface, package format and signatures.
 
 ## Plugins in development
 
-- Developer mode, in the settings, loads unsigned plugins from a fixed folder, one subfolder each: `%APPDATA%\SCToolBox\plugins\dev` on Windows, `~/.local/share/sctoolbox/plugins/dev` (or below `$XDG_DATA_HOME`) on Linux.
+- Developer mode, in the settings, loads unsigned plugins from a fixed folder, one subfolder each: `%APPDATA%\SCToolBox\plugins\dev` on Windows (Store edition: see [Editions](release.md#editions)), `~/.local/share/sctoolbox/plugins/dev` (or below `$XDG_DATA_HOME`) on Linux.
 - `npm run dev -- <plugin>` (plugins) builds into that folder and watches for changes. Refresh the plugins page to load them; open pages restart.
 - The first use, and every request for more permissions, needs consent, kept apart from that for the installed version.
 - It replaces an installed plugin with the same `id` until the folder is gone or developer mode is off.

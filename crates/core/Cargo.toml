@@ -12,6 +12,7 @@ serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 sctoolbox-asar.workspace = true
+sctoolbox-elevate.workspace = true
 sctoolbox-text.workspace = true
 crc32fast = "1"
 flate2 = "1"

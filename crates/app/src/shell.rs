@@ -1,5 +1,6 @@
 //! The main window: title bar, navigation and the page.
 
+use crate::edition;
 use crate::state::{Main, Page, Tab};
 use crate::{
     about, downloads, guide, home, input_method, launcher, localization, plugins, settings, update, welcome, wine,
@@ -121,7 +122,7 @@ pub fn view(app: &Main, cx: &mut Cx<Main>) -> El {
 }
 
 pub fn version() -> String {
-    format!("{} V{}", t::common::app_name(), env!("CARGO_PKG_VERSION"))
+    format!("{} V{}{}", t::common::app_name(), env!("CARGO_PKG_VERSION"), edition::mark())
 }
 
 /// The program's picture.

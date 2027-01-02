@@ -2,6 +2,7 @@
 
 pub mod api;
 pub mod dcb;
+pub mod edition;
 pub mod files;
 pub mod hive;
 pub mod install;

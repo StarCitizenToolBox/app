@@ -39,9 +39,9 @@ pub fn leftovers(file: &Path) -> [std::path::PathBuf; 2] {
 
 impl Http {
     /// Goes on with what an earlier run left. Call inside a Tokio runtime.
-    pub fn start(url: Url, file: &Path, done: u64, limit: Arc<Limiter>) -> Self {
+    pub fn start(url: Url, file: &Path, done: u64, limit: Arc<Limiter>, user_agent: &str) -> Self {
         let options = Options {
-            user_agent: concat!("SCToolBox/", env!("CARGO_PKG_VERSION")).into(),
+            user_agent: user_agent.into(),
             automatic_agent: false,
             global: Some(limit),
             ..Options::default()

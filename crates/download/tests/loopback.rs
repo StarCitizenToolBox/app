@@ -133,7 +133,14 @@ impl Setup {
     }
 
     fn start_held(&self, limits: Limits, hold: Option<fn(&str) -> bool>) -> Downloader {
-        let options = Options { state: self.path("state"), folder: self.path("default"), limits, hold, offline: true };
+        let options = Options {
+            state: self.path("state"),
+            folder: self.path("default"),
+            limits,
+            hold,
+            user_agent: "test".into(),
+            offline: true,
+        };
         Downloader::start(options).unwrap()
     }
 

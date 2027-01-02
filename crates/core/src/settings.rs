@@ -1,6 +1,7 @@
 //! This app's settings: one JSON file in its own folder. What the Flutter app
 //! had is read from its Hive box once, and never written.
 
+use crate::edition;
 use crate::files;
 use crate::hive::HiveBox;
 use crate::localization::Language;
@@ -160,13 +161,25 @@ pub struct Downloads {
     other: Map<String, Value>,
 }
 
-/// This app's folder: settings, downloads, logs.
+/// This app's folder: settings, downloads, logs. The Store's edition has it in
+/// its package: in %APPDATA% Windows would write changes to files of the other
+/// edition and keep new files elsewhere, where the file manager doesn't see them.
 pub fn folder() -> Option<PathBuf> {
+    if let Some(family) = edition::family() {
+        return Some(packages()?.join(family).join("LocalState/SCToolBox"));
+    }
     Some(data_folder()?.join(if cfg!(windows) { "SCToolBox" } else { "sctoolbox" }))
 }
 
+fn absolute(name: &str) -> Option<PathBuf> {
+    std::env::var_os(name).map(PathBuf::from).filter(|path| path.is_absolute())
+}
+
+fn packages() -> Option<PathBuf> {
+    Some(absolute("LOCALAPPDATA")?.join("Packages"))
+}
+
 fn data_folder() -> Option<PathBuf> {
-    let absolute = |name: &str| std::env::var_os(name).map(PathBuf::from).filter(|path| path.is_absolute());
     if cfg!(windows) {
         return absolute("APPDATA");
     }
@@ -178,22 +191,35 @@ pub fn old_folder() -> Option<PathBuf> {
     Some(old_box()?.parent()?.parent()?.to_owned())
 }
 
-/// The Flutter app's box: of its installer, portable and store versions the
-/// one used last.
+/// The Flutter app's box: that of the same edition, else of the other.
 pub fn old_box() -> Option<PathBuf> {
     let data = data_folder()?;
     if !cfg!(windows) {
-        return newest_box(&[data.join("com.starcitizen_doctor")]);
+        return newest_box(&[data.join("com.starcitizen_doctor/db")]);
     }
-    let app = Path::new("com.xkeyc.tools.starcitizen.doctor/starcitizen_doctor");
     // Windows gives store apps a copy of %APPDATA%.
-    let store = std::env::var_os("LOCALAPPDATA")
-        .map(|local| Path::new(&local).join("Packages/56575xkeyC.MSE_bsn1nexg8e4qe/LocalCache/Roaming").join(app));
-    newest_box(&[Some(data.join(app)), store].into_iter().flatten().collect::<Vec<_>>())
+    let copy = packages().map(|packages| packages.join("56575xkeyC.MSE_bsn1nexg8e4qe/LocalCache/Roaming"));
+    let [own, other] = old_databases(&data, copy.as_deref(), edition::is_store());
+    newest_box(&own).or_else(|| newest_box(&other))
 }
 
-fn newest_box(folders: &[PathBuf]) -> Option<PathBuf> {
-    let boxes = folders.iter().flat_map(|folder| ["db", "db_store"].map(|db| folder.join(db).join(OLD_BOX)));
+/// Where the Flutter app had its databases on Windows: of the same edition, and
+/// of the other. Its last versions for the Store had `db_store`.
+fn old_databases(data: &Path, copy: Option<&Path>, store: bool) -> [Vec<PathBuf>; 2] {
+    let app = Path::new("com.xkeyc.tools.starcitizen.doctor/starcitizen_doctor");
+    let all = |name: &str| {
+        [Some(data), copy].into_iter().flatten().map(|folder| folder.join(app).join(name)).collect::<Vec<_>>()
+    };
+    if store {
+        return [all("db_store"), all("db")];
+    }
+    let own = data.join(app).join("db");
+    let other = all("db_store").into_iter().chain(all("db")).filter(|path| *path != own).collect();
+    [vec![own], other]
+}
+
+fn newest_box(databases: &[PathBuf]) -> Option<PathBuf> {
+    let boxes = databases.iter().map(|folder| folder.join(OLD_BOX));
     boxes.filter_map(|path| Some((path.metadata().ok()?.modified().ok()?, path))).max().map(|(_, path)| path)
 }
 
@@ -476,18 +502,30 @@ mod tests {
     }
 
     #[test]
-    fn of_several_boxes_the_last_used_counts() {
+    fn an_edition_takes_over_its_own_box_first() {
         let dir = tempfile::tempdir().unwrap();
-        let folders = [dir.path().join("a"), dir.path().join("b")];
-        assert_eq!(newest_box(&folders), None);
-        let now = SystemTime::now();
-        for (path, age) in [("a/db", 30), ("a/db_store", 10), ("b/db", 20)] {
-            let path = dir.path().join(path).join(OLD_BOX);
+        let (data, copy) = (dir.path().join("data"), dir.path().join("copy"));
+        let taken = |store: bool| {
+            let [own, other] = old_databases(&data, Some(&copy), store);
+            newest_box(&own).or_else(|| newest_box(&other))
+        };
+        let app = "com.xkeyc.tools.starcitizen.doctor/starcitizen_doctor";
+        let put = |folder: &Path, name: &str, age: u64| {
+            let path = folder.join(app).join(name).join(OLD_BOX);
             files::write_atomic(&path, b"").unwrap();
             let file = std::fs::File::options().write(true).open(&path).unwrap();
-            file.set_modified(now - Duration::from_secs(age)).unwrap();
-        }
-        assert_eq!(newest_box(&folders), Some(dir.path().join("a/db_store").join(OLD_BOX)));
+            file.set_modified(SystemTime::now() - Duration::from_secs(age)).unwrap();
+            Some(path)
+        };
+        assert_eq!((taken(true), taken(false)), (None, None));
+        let installer = put(&data, "db", 30);
+        assert_eq!((taken(true), taken(false)), (installer.clone(), installer.clone()));
+        let old_store = put(&copy, "db", 20);
+        assert_eq!((taken(true), taken(false)), (old_store, installer.clone()));
+        let store = put(&copy, "db_store", 40);
+        assert_eq!((taken(true), taken(false)), (store, installer.clone()));
+        let newer = put(&data, "db_store", 10);
+        assert_eq!((taken(true), taken(false)), (newer, installer));
     }
 
     #[test]

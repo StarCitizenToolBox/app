@@ -1,5 +1,6 @@
 //! The log: one file for the run and one for the run before it.
 
+use crate::edition;
 use anyhow::{Context, Result};
 use sctoolbox_core::settings;
 use std::fs::{self, File};
@@ -27,6 +28,7 @@ fn create() -> Result<()> {
     let file = Mutex::new(File::create(&path)?);
     let log = tracing_subscriber::fmt().with_ansi(false).with_max_level(LevelFilter::INFO).with_writer(file);
     log.try_init().map_err(anyhow::Error::from_boxed)?;
-    tracing::info!(version = env!("CARGO_PKG_VERSION"), system = std::env::consts::OS, "started");
+    let edition = if edition::is_store() { "MSE" } else { "DEV" };
+    tracing::info!(version = env!("CARGO_PKG_VERSION"), edition, system = std::env::consts::OS, "started");
     Ok(())
 }

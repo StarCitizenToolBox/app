@@ -22,6 +22,18 @@ Once, in this order:
 
    This writes versions and hashes into `preinstalled.json`; commit the file. Until then only betas can be packaged, with the newest beta plugins.
 
+## Editions
+
+| | MSE | DEV |
+|---|---|---|
+| Given out by | Microsoft Store | Installer, portable edition, Linux package |
+| Title and shortcuts | SC汉化盒子 | SC汉化盒子 DEV |
+| Data | `%LOCALAPPDATA%\Packages\<package>\LocalState\SCToolBox` | `%APPDATA%\SCToolBox`; Linux `~/.local/share/sctoolbox` |
+| Update | `MSE_*` in `version.json`, opens the Store | `lastVersion`, runs the installer; Linux opens GitHub Releases |
+| User-Agent | `SCToolBox/<version>` | `SCToolBox/<version> DEV` |
+
+Both contain the same program, which detects the package at run time (`crates/core/src/edition.rs`); there is no build flag as in v3. MSE and DEV can be installed and run side by side. Each takes over the v3 settings of its own edition first. Edition and channel are independent: a beta or final version exists in both.
+
 ## Every release
 
 **Keep the order**: changing `version.json` notifies all users, so it comes last.
@@ -88,8 +100,7 @@ No file is code-signed: SmartScreen may warn at the first start, and UAC shows "
 
 1. `allowElevation` in the first Store submission.
 2. A code signing certificate.
-3. The name of the installer edition, still "SC汉化盒子 DEV". A new name requires `setup.iss` to delete the old shortcuts.
-4. Publishing the portable edition. The CI builds it; v3 had none.
+3. Publishing the portable edition. The CI builds it; v3 had none.
 
 ## CI files
 

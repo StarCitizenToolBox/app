@@ -2,6 +2,7 @@
 //! and offered with what is new in them. As in v3, the installed edition loads
 //! the next installer and runs it; the others lead to where they are from.
 
+use crate::edition;
 use crate::home::open_link;
 use crate::plugins::Leave;
 use crate::state::{Main, Page, connect};
@@ -71,7 +72,7 @@ impl Main {
         }
         self.ask_version(|app, answer| match answer {
             Ok(version) => {
-                let newer = offer(&version, sctoolbox_elevate::is_packaged());
+                let newer = offer(&version, edition::is_store());
                 if install::learn_channels(version.game_channels) {
                     app.find_games();
                 }
@@ -92,7 +93,7 @@ impl Main {
         }
         self.ask_version(|app, answer| {
             app.update.checking = false;
-            match answer.map(|version| offer(&version, sctoolbox_elevate::is_packaged())) {
+            match answer.map(|version| offer(&version, edition::is_store())) {
                 Ok(Some(offer)) => app.offer_update(offer),
                 Ok(None) => app.notice = Some(t::about::up_to_date().into()),
                 Err(error) => {
@@ -208,7 +209,7 @@ fn folder() -> Option<PathBuf> {
 /// Whether our installer put this program where it is: its uninstaller is
 /// beside it. Not so the portable edition, nor the Store's.
 fn is_installed() -> bool {
-    if !cfg!(windows) || sctoolbox_elevate::is_packaged() {
+    if !cfg!(windows) || edition::is_store() {
         return false;
     }
     let folder = std::env::current_exe().ok().and_then(|program| Some(program.parent()?.to_owned()));
@@ -260,7 +261,7 @@ pub fn dialog(app: &Main, page: &mut Page) {
     };
     let target = match () {
         () if !cfg!(windows) => GITHUB,
-        () if sctoolbox_elevate::is_packaged() => STORE,
+        () if edition::is_store() => STORE,
         () => target,
     };
     let target = target.to_owned();

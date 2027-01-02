@@ -75,6 +75,8 @@ pub struct Options {
     /// Whether a torrent of this name stays paused at the start, whatever it was
     /// before: another program may be writing the same file.
     pub hold: Option<fn(&str) -> bool>,
+    /// What web servers are told of who asks.
+    pub user_agent: String,
     /// Stays on this computer: no trackers, no peers, web seeds on loopback
     /// only. For tests.
     pub offline: bool,
@@ -753,7 +755,7 @@ impl Inner {
     fn start_file(&self, record: &Record) -> Result<()> {
         let Source::Web { url } = &record.source else { return Ok(()) };
         let file = record.folder.join(&record.name);
-        let http = Http::start(http::parse(url)?, &file, record.done, self.web_limit.clone());
+        let http = Http::start(http::parse(url)?, &file, record.done, self.web_limit.clone(), &self.options.user_agent);
         self.web.lock().insert(record.id, http);
         Ok(())
     }

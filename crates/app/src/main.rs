@@ -57,7 +57,7 @@ fn main() {
     if rune::is_headless() && !live || std::env::args().any(|arg| arg == "--demo") {
         return demo::run();
     }
-    if !rune::is_headless() && !rune::single_instance(ID) {
+    if !rune::is_headless() && !rune::single_instance(&edition::instance(ID)) {
         return;
     }
     log::start();
