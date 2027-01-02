@@ -9,7 +9,7 @@ license.workspace = true
 [dependencies]
 sctoolbox-asar.workspace = true
 sctoolbox-text.workspace = true
-getrandom = { version = "0.3", features = ["std"] }
+getrandom = { version = "0.4", features = ["std"] }
 serde.workspace = true
 serde_json.workspace = true
 

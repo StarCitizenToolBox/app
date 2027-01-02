@@ -18,7 +18,7 @@ sc-telemetry-proto = { git = "https://github.com/cig-oss/starcitizen-sdk", rev =
 prost = "0.14"
 prost-reflect = "0.16"
 tokio = { version = "1", features = ["rt", "macros", "sync", "time", "net"] }
-getrandom = "0.3"
+getrandom = "0.4"
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
