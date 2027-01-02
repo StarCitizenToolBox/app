@@ -26,7 +26,8 @@
       "id": "system-info"
     },
     {
-      "id": "hosts-booster"
+      "id": "hosts-booster",
+      "platforms": ["windows"]
     }
   ]
 }
