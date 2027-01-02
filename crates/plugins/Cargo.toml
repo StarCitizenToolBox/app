@@ -71,7 +71,7 @@ windows-sys = { version = "0.61.2", features = [
 [dev-dependencies]
 wat = "1"
 socket2 = "0.6"
-tungstenite = "0.29"
+tungstenite = "0.30"
 tempfile = "3"
 
 [[example]]
