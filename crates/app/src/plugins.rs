@@ -62,7 +62,9 @@ pub struct Plugins {
     /// The store's list when it changed last.
     items: Vec<Item>,
     developer: bool,
+    /// The one shown, and the only one there is in a beta.
     channel: Channel,
+    only: Option<Channel>,
     catalogues: HashMap<Channel, Fetched>,
     search: TextEdit,
     covers: cover::Covers,
@@ -171,6 +173,11 @@ enum Ask {
 }
 
 impl Plugins {
+    /// What nobody chose a channel for follows.
+    fn usual_channel(&self) -> Channel {
+        self.only.unwrap_or_default()
+    }
+
     fn opened(&mut self, store: Store) {
         self.store = Some(store);
         self.reload();
@@ -264,7 +271,7 @@ impl Main {
                 };
                 app.plugins.catalogues.insert(channel, fetched);
                 let shown = app.tab == Tab::Catalogue && app.plugins.channel == channel;
-                if shown || (app.tab == Tab::Guide && channel == Channel::Stable) {
+                if shown || (app.tab == Tab::Guide && channel == app.plugins.usual_channel()) {
                     app.load_offered_covers(channel, tx);
                 }
             },

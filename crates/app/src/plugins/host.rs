@@ -1,5 +1,6 @@
 //! What the app tells plugins about itself, and what it does for them.
 
+use crate::edition;
 use crate::plugins::hosts::Hosts;
 use crate::plugins::localization::{Library, Localization};
 use crate::plugins::{Ask, Plugins, Store, overlay, sense};
@@ -24,7 +25,7 @@ use sctoolbox_plugins::places::{App, Chord, Elevate, Install, Pick, Pressed};
 use sctoolbox_plugins::server::PairingTexts;
 use sctoolbox_plugins::signing::Keys;
 use sctoolbox_plugins::store::Config;
-use sctoolbox_plugins::{ErrorKind, HostError, Text};
+use sctoolbox_plugins::{Channel, ErrorKind, HostError, Text};
 use sctoolbox_telemetry::{Service, Telemetry};
 use sctoolbox_ui::i18n;
 use serde::Deserialize;
@@ -72,9 +73,11 @@ impl Main {
         let telemetry = Service::open(folder.join("telemetry.json"));
         super::telemetry::follow(self, &telemetry);
         self.plugins.telemetry = Some(telemetry.clone());
+        let only = edition::only_channel();
+        (self.plugins.only, self.plugins.channel) = (only, only.unwrap_or_default());
         // Every package is read and its signatures are checked.
         self.run(
-            move || open(Some(handle), told, api, folder.join("plugins"), bundled(), telemetry),
+            move || open(Some(handle), told, api, folder.join("plugins"), bundled(), telemetry, only),
             |app, store, tx| {
                 store.run_workers();
                 overlay::follow(surface, store.clone());
@@ -145,6 +148,7 @@ pub fn open(
     folder: PathBuf,
     bundled: Option<PathBuf>,
     telemetry: Service,
+    only: Option<Channel>,
 ) -> Store {
     sctoolbox_plugins::fonts::drawn_by(|font| _ = rune::text::add_static_font(font));
     let host =
@@ -159,6 +163,7 @@ pub fn open(
         elevate: host,
         keys: Keys::built_in(),
         base: BASE.into(),
+        only,
         extend: Box::new(move |modules| {
             let hardware = Arc::new(capture::System);
             modules
@@ -601,7 +606,8 @@ mod tests {
         }
         let root = env::temp_dir().join(format!("sctoolbox-interface-{}", std::process::id()));
         let telemetry = Service::open(root.join("telemetry.json"));
-        let store = super::open(None, Default::default(), Default::default(), root.join("state"), None, telemetry);
+        let store =
+            super::open(None, Default::default(), Default::default(), root.join("state"), None, telemetry, None);
         let interface = format!("{:#}\n", store.modules().interface());
         drop(store);
         let _ = fs::remove_dir_all(root);

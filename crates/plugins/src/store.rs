@@ -42,6 +42,8 @@ pub struct Config {
     pub keys: Keys,
     /// Where the catalogue is.
     pub base: String,
+    /// The one channel every plugin follows, whatever was chosen for it.
+    pub only: Option<Channel>,
     /// The abilities of particular domains, such as the keybindings.
     pub extend: Box<dyn FnOnce(Modules) -> Modules + Send>,
     /// Something in [`Plugins::list`] changed.
@@ -240,6 +242,7 @@ struct Inner {
     pictures: Arc<Pictures>,
     keys: Keys,
     base: String,
+    only: Option<Channel>,
     modules: Modules,
     metrics: Arc<Metrics>,
     events: AppEvents,
@@ -394,6 +397,7 @@ impl Plugins {
             http: config.http,
             keys: config.keys,
             base: config.base,
+            only: config.only,
             modules,
             metrics,
             events,
@@ -528,12 +532,13 @@ impl Plugins {
                 .as_ref()
                 .filter(|package| package.manifest.server.is_some())
                 .map(|package| self.server_item(id, |capability| package.manifest.declares(capability)));
+            let follows = self.0.only.unwrap_or(record.channel);
             let newer = |release: &&Release| {
                 release.id == *id
                     && release.runs_here()
                     && package.as_ref().is_none_or(|package| release.version > package.manifest.version)
             };
-            let catalogue = catalogues.get(&record.channel).filter(|_| !dev.contains_key(id));
+            let catalogue = catalogues.get(&follows).filter(|_| !dev.contains_key(id));
             let fits = |release: &&Release| newer(release) && release.api.check().is_ok();
             let update = catalogue.and_then(|catalogue| catalogue.best(id)).filter(fits).cloned();
             let later = |release: &&Release| {
@@ -542,7 +547,7 @@ impl Plugins {
                     && update.as_ref().is_none_or(|own| release.version > own.version)
             };
             let beyond = catalogue.and_then(|catalogue| catalogue.plugins.iter().find(later)).cloned();
-            let channel = if dev.contains_key(id) { Channel::Dev } else { record.channel };
+            let channel = if dev.contains_key(id) { Channel::Dev } else { follows };
             let preinstalled = self.0.bundled.contains_key(id);
             let enabled = record.enabled;
             let behind = behind.contains(id);
@@ -677,7 +682,10 @@ impl Plugins {
             saved.removed.remove(&id);
             let record =
                 saved.plugins.entry(id.clone()).or_insert_with(|| Record { enabled: true, ..Record::default() });
-            record.channel = offer.channel;
+            // Not the user's choice: a final version goes on with what that was.
+            if self.0.only.is_none() {
+                record.channel = offer.channel;
+            }
             record.granted = offer.package.manifest.rights();
             record.installed = true;
         })?;

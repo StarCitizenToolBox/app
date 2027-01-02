@@ -21,8 +21,13 @@
 - 安装包把 `.sctplug` 放在程序旁的 `plugins/`（Linux 也可以是 `../share/sctoolbox/plugins/`）。目录可以是只读的，包不会被复制或解开。
 - 每次启动都校验签名，与下载的包一样。
 - 安装包里的和用户更新过的，取版本较新的一个；更新过的包损坏或不兼容时，退回安装包里的。
-- 名单在仓库根目录的 `preinstalled.json`，写明版本和 SHA-512。构建安装包前运行插件仓库的 `node scripts/bundle.mjs --list <盒子>/preinstalled.json --to <目录>`；加 `--update` 改用最新正式版。只支持某个系统的插件，只放进那个系统的安装包。
+- 名单在仓库根目录的 `preinstalled.json`，写明版本和 SHA-512。构建安装包前运行插件仓库的 `node scripts/bundle.mjs --list <盒子>/preinstalled.json --to <目录>`；加 `--update` 改用最新正式版。只支持某个系统的插件，只放进那个系统的安装包。打包测试版盒子时用 `--beta`：取最新的测试版插件，不看名单里的版本。
 - 开发时把 `SCTOOLBOX_BUNDLED` 指向插件仓库的 `dist/`，可以直接使用没有签名的目录。只在调试构建中有效。
+
+## 测试版盒子
+
+- 构建默认就是测试版：所有插件只跟随测试频道，界面不显示频道选择。不会改动用户以前选过的频道，正式版会继续使用它。
+- 只有用 `--features stable` 构建的正式版，或用 `--stable` 启动的测试版，才使用正式频道并允许切换。见 `crates/app/src/edition.rs`。
 
 ## 开源与闭源
 

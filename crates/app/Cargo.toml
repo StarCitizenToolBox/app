@@ -6,6 +6,11 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 
+[features]
+# A final version, with the plugins' stable channel. Without it the program is
+# a beta: `src/edition.rs`.
+stable = []
+
 [dependencies]
 anyhow.workspace = true
 serde.workspace = true

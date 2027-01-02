@@ -7,18 +7,18 @@ CI 负责检查和打包，不签名、不上传、不发布。下面按顺序�
 只做一次，按顺序：
 
 1. **看 “Checks” 的结果。** 每次推送 `main` 都会在 Linux 和 Windows 上运行，失败的包和测试名直接显示在运行结果页。
-2. **试打一次包。** “Windows Nightly Build” 和 “Linux Nightly Build” 每天自动运行，也可以手动运行，不勾选 “For users”。
+2. **试打一次包。** “Windows Nightly Build” 和 “Linux Nightly Build” 每天自动运行，也可以手动运行，不勾选 “A final version for users”。默认打出来的都是测试版。
 3. **在 Windows 上测试。** 下载产物 `windows-packages`，用 `V<版本>_SETUP.exe` 覆盖安装一份 v3，再按 [elevation.md](elevation.md) 第六节测试权限。商店包的旁加载方法见第三节。
 4. **设置插件仓库的分支规则和团队**，见 `StarCitizenToolBox/plugins` 的 `docs/maintain.md`。仓库、`beta` 和 `stable` 环境已经建好。
 5. **保管签名密钥。** 公钥 `beta-2027`、`stable-2027` 已在 `crates/plugins/keys.json`，私钥已放进插件仓库的环境。离线保存一份私钥，然后从电脑上删除。
-6. **发布第一批正式版插件**：把插件仓库的 `main` 合并到 `stable`，等发布工作流完成。
+6. **正式发布前，发布第一批正式版插件**（测试版盒子不需要）：把插件仓库的 `main` 合并到 `stable`，等发布工作流完成。
 7. **确定预装插件。** 在 `preinstalled.json` 中列出插件 ID，然后在插件仓库运行：
 
    ```sh
    node scripts/bundle.mjs --list <本仓库>/preinstalled.json --to <临时目录> --update
    ```
 
-   它会把版本和哈希写入 `preinstalled.json`，提交该文件。在此之前，CI 打的包不带预装插件，并给出警告。
+   它会把版本和哈希写入 `preinstalled.json`，提交该文件。在此之前只能打测试版的包，里面是最新的测试版插件。
 
 ## 二、每次发布
 
@@ -26,11 +26,11 @@ CI 负责检查和打包，不签名、不上传、不发布。下面按顺序�
 
 1. 如需更新预装插件，再运行一次上面的 `bundle.mjs --update`。
 2. 提高版本号：
-   - 根目录 `Cargo.toml` 的 `version`，例如 `4.0.0`；
+   - 根目录 `Cargo.toml` 的 `version`，例如 `4.0.0`；平时带 `-beta.<数字>`；
    - `crates/app/src/update.rs` 的 `CODE`，每次加 1。v3 止于 88，v4 从 89 开始。
 3. 依赖有变化时运行 `python3 scripts/notices.py`，提交 `THIRD_PARTY_NOTICES.txt`。
 4. 推送，等 “Checks” 通过。
-5. 手动运行两个 Nightly 工作流，勾选 **“For users”**。缺少预装插件、签名公钥，或版本号带 `-beta` 一类后缀时会直接失败。
+5. 手动运行两个 Nightly 工作流，勾选 **“A final version for users”**，这样构建才会使用正式频道。缺少预装插件、签名公钥，或版本号带 `-beta` 一类后缀时会直接失败。
 6. 下载产物，核对 `SHA256SUMS.txt`，在干净的 Windows 上安装并启动一次：
 
    | 产物 | 文件 | 用途 |

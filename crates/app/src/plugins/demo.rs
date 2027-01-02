@@ -71,7 +71,7 @@ fn store(app: &mut Main, wanted: &[&str]) -> Option<(Store, PathBuf)> {
     clear_old();
     let root = root();
     let telemetry = Service::open(root.join("telemetry.json"));
-    let store = host::open(None, app.plugins.told.clone(), app.api.clone(), root.join("state"), None, telemetry);
+    let store = host::open(None, app.plugins.told.clone(), app.api.clone(), root.join("state"), None, telemetry, None);
     let wanted = |manifest: &&Json| wanted.iter().any(|id| manifest["id"] == *id);
     for manifest in manifests().iter().filter(wanted) {
         folder(&store.dev_folder(), manifest).ok()?;

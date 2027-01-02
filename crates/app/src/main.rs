@@ -20,6 +20,7 @@
 mod about;
 mod demo;
 mod downloads;
+mod edition;
 mod guide;
 mod home;
 mod input_method;

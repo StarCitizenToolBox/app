@@ -20,7 +20,6 @@ use sctoolbox_ui::widgets::{self, Action, card, line, note, press_card, styled};
 use std::collections::{BTreeSet, HashMap};
 use std::sync::{Arc, Mutex, PoisonError};
 
-const CHANNEL: Channel = Channel::Stable;
 /// Packages that are fetched at the same time.
 const AT_ONCE: usize = 4;
 
@@ -103,7 +102,7 @@ fn all(app: &Main) -> Vec<Plugin<'_>> {
             unfit: None,
         }
     }));
-    if let Some(Fetched::Ready(catalogue)) = plugins.catalogues.get(&CHANNEL) {
+    if let Some(Fetched::Ready(catalogue)) = plugins.catalogues.get(&plugins.usual_channel()) {
         let known: BTreeSet<String> = (plugins.items.iter().map(|item| item.id.clone()))
             .chain(plugins.removed.iter().map(|package| package.manifest.id.clone()))
             .collect();
@@ -149,7 +148,7 @@ fn plan(app: &Main) -> Plan {
             (false, State::Installed | State::Old) => plan.remove.push(id),
             (true, State::Here) => plan.restore.push(id),
             (true, State::Old | State::There) => {
-                let channel = app.plugins.item(&id).map_or(CHANNEL, |item| item.channel);
+                let channel = app.plugins.item(&id).map_or(app.plugins.usual_channel(), |item| item.channel);
                 plan.get.push((id, channel));
                 plan.size += plugin.size;
             }
@@ -164,10 +163,11 @@ impl Main {
     pub fn begin_choice(&mut self, tx: &mut Tx) {
         self.plugins.choice = Choice::default();
         self.load_covers(tx);
-        match self.plugins.catalogues.get(&CHANNEL) {
-            Some(Fetched::Ready(_)) => self.load_offered_covers(CHANNEL, tx),
+        let channel = self.plugins.usual_channel();
+        match self.plugins.catalogues.get(&channel) {
+            Some(Fetched::Ready(_)) => self.load_offered_covers(channel, tx),
             Some(Fetched::Loading) => {}
-            _ => self.refresh_catalogue(CHANNEL, false),
+            _ => self.refresh_catalogue(channel, false),
         }
     }
 
@@ -350,13 +350,14 @@ pub fn page(app: &Main, page: &mut Page, back: fn(&mut Main)) -> El {
     let plugins = &app.plugins;
     let (columns, width) = columns(page, 16.0);
     let cards: Vec<El> = all(app).into_iter().map(|each| plugin(app, page, width, each)).collect();
-    let fetched = plugins.catalogues.get(&CHANNEL);
+    let fetched = plugins.catalogues.get(&plugins.usual_channel());
     let rest = match fetched {
         Some(Fetched::Ready(_)) => None,
         Some(Fetched::Failed(why)) => {
             let again = Action::new("again", t::common::retry(), |app: &mut Main, _: &mut Tx| {
-                app.plugins.catalogues.remove(&CHANNEL);
-                app.refresh_catalogue(CHANNEL, true);
+                let channel = app.plugins.usual_channel();
+                app.plugins.catalogues.remove(&channel);
+                app.refresh_catalogue(channel, true);
             });
             let callout = Callout::warning().title(t::guide::only_included()).description(why.clone());
             Some(el().key("failed").w_full().child(callout.action(again.build(page.k)).build(page.k)))

@@ -29,10 +29,18 @@ struct Bench {
     web: Arc<FakeWeb>,
     /// What each channel offers, as packages with their manifests.
     offered: Mutex<BTreeMap<&'static str, Json>>,
+    /// The channel of a beta of the app.
+    only: Option<Channel>,
 }
 
 fn bench() -> Bench {
-    Bench { folder: tempfile::tempdir().unwrap(), app: Arc::default(), web: Arc::default(), offered: Mutex::default() }
+    Bench {
+        folder: tempfile::tempdir().unwrap(),
+        app: Arc::default(),
+        web: Arc::default(),
+        offered: Mutex::default(),
+        only: None,
+    }
 }
 
 fn key(channel: Channel) -> &'static TestKey {
@@ -69,6 +77,7 @@ impl Bench {
             elevate: Arc::new(NoElevation),
             keys: test_keys(&STABLE, &BETA),
             base: BASE.into(),
+            only: self.only,
             extend: Box::new(|modules| modules),
             changed: Arc::new(|| {}),
         })
@@ -390,6 +399,32 @@ fn an_update_that_asks_for_more_waits_for_consent() {
     assert!(!offer.asks());
     plugins.install(offer, false).unwrap();
     shows(&plugins, "v1.2.0");
+}
+
+#[test]
+fn a_beta_of_the_app_keeps_to_the_beta_channel() {
+    let mut bench = bench();
+    bench.simple(Channel::Stable, 1, "1.0.0", &json!([]));
+    bench.simple(Channel::Beta, 1, "1.1.0-beta.3", &json!([]));
+    let plugins = bench.open();
+    install(&plugins, Channel::Stable);
+    drop(plugins);
+
+    bench.only = Some(Channel::Beta);
+    let plugins = bench.open();
+    plugins.refresh(Channel::Beta).unwrap();
+    assert_eq!(only(&plugins).channel, Channel::Beta);
+    assert_eq!(only(&plugins).update.unwrap().version.to_string(), "1.1.0-beta.3");
+    install(&plugins, Channel::Beta);
+    drop(plugins);
+
+    // The final version goes on with what was chosen before.
+    bench.only = None;
+    bench.simple(Channel::Stable, 2, "1.1.0", &json!([]));
+    let plugins = bench.open();
+    plugins.refresh(Channel::Stable).unwrap();
+    assert_eq!(only(&plugins).channel, Channel::Stable);
+    assert_eq!(only(&plugins).update.unwrap().version.to_string(), "1.1.0");
 }
 
 #[test]

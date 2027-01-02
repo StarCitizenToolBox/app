@@ -150,6 +150,7 @@ fn open(folder: &std::path::Path, app: &Arc<FakeApp>, triggered: &Arc<AtomicBool
         elevate: Arc::new(NoElevation),
         keys: test_keys(&TestKey::new(1), &TestKey::new(2)),
         base: "https://plugins.example.org".into(),
+        only: None,
         extend: Box::new(|modules| modules.with(Telemetry(triggered))),
         changed: Arc::new(|| {}),
     });

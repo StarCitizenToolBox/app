@@ -5961,7 +5961,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "sctoolbox"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
  "qrcodegen",
@@ -5993,7 +5993,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-asar"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -6002,7 +6002,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-core"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
  "crc32fast",
@@ -6036,7 +6036,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-download"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
  "librqbit",
@@ -6054,7 +6054,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-elevate"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "getrandom 0.3.4",
  "sctoolbox-asar",
@@ -6067,7 +6067,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-keybindings"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
  "evdev",
@@ -6082,7 +6082,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-model"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
  "glam",
@@ -6093,7 +6093,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-p4k"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
  "regex",
@@ -6108,7 +6108,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-plugins"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
  "axum",
@@ -6156,7 +6156,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-quick-input"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
  "rune-x11",
@@ -6166,7 +6166,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-telemetry"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
  "getrandom 0.3.4",
@@ -6186,11 +6186,11 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-text"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 
 [[package]]
 name = "sctoolbox-translate"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "anyhow",
  "ort",
@@ -6201,7 +6201,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-ui"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "intl_pluralrules",
  "memchr",
@@ -6216,7 +6216,7 @@ dependencies = [
 
 [[package]]
 name = "sctoolbox-video"
-version = "4.0.0-alpha.1"
+version = "4.0.0-beta.1"
 dependencies = [
  "libc",
  "rune",

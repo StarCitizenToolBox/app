@@ -97,6 +97,7 @@ fn the_log_analyzer_collects_earlier_sessions_in_the_background() {
         elevate: Arc::new(sctoolbox_plugins::places::NoElevation),
         keys: Keys::from_json(r#"{"stable":{},"beta":{}}"#).unwrap(),
         base: "https://plugins.invalid".into(),
+        only: None,
         extend: Box::new(|modules| modules),
         changed: Arc::new(|| {}),
     });

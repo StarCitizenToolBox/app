@@ -269,7 +269,7 @@ fn settings(app: &Main, page: &mut Page, item: &Item) -> Dialog {
     let closed = item.package.as_ref().map(|package| &package.manifest).filter(|manifest| manifest.is_closed());
     let closed = closed.map(|manifest| closed_source(page, Closed::One(manifest), None).mt(0.0).mb(16.0));
     let current = item.channel;
-    let channel = (current != Channel::Dev).then(|| {
+    let channel = (current != Channel::Dev && app.plugins.only.is_none()).then(|| {
         let id = item.id.clone();
         let channels = [Channel::Stable, Channel::Beta];
         let select = widgets::select(

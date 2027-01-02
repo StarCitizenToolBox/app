@@ -250,9 +250,11 @@ pub(super) fn included() -> El {
     tag(t::plugins::preinstalled(), theme::white(0.14))
 }
 
-fn channel_tag(channel: Channel) -> Option<El> {
+/// Not where it is the same for all.
+fn channel_tag(app: &Main, channel: Channel) -> Option<El> {
     let fill = match channel {
         Channel::Stable => return None,
+        _ if app.plugins.only == Some(channel) => return None,
         Channel::Beta => theme::accent_dark(),
         Channel::Dev => theme::white(0.14),
     };
@@ -298,7 +300,7 @@ fn installed(app: &Main, page: &mut Page, width: f32, item: &Item) -> El {
         name: &name,
         tags: closed
             .into_iter()
-            .chain(channel_tag(item.channel).or_else(|| item.preinstalled.then(included)))
+            .chain(channel_tag(app, item.channel).or_else(|| item.preinstalled.then(included)))
             .collect(),
         about: None,
         version: item.package.as_ref().map(|package| package.manifest.version.to_string()).unwrap_or_default(),
@@ -453,22 +455,24 @@ pub fn catalogue(app: &Main, page: &mut Page) -> El {
         .placeholder(placeholder)
         .large()
         .on_edit(|app: &mut Main| &mut app.plugins.search);
-    let channels = [Channel::Stable, Channel::Beta];
-    let select = widgets::select(
-        page.k,
-        &mut page.layer,
-        &plugins.menus,
-        |app: &mut Main| &mut app.plugins.menus,
-        "catalogue-channel",
-        t::plugins::channel(),
-        channel.name(),
-        channels.map(|channel| (channel.name().to_string(), channel_name(channel).to_string())),
-        Some(150.0),
-        move |app: &mut Main, chosen, tx| {
-            let chosen = channels.into_iter().find(|channel| channel.name() == chosen);
-            app.browse(chosen.unwrap_or_default(), tx);
-        },
-    );
+    let select = plugins.only.is_none().then(|| {
+        let channels = [Channel::Stable, Channel::Beta];
+        widgets::select(
+            page.k,
+            &mut page.layer,
+            &plugins.menus,
+            |app: &mut Main| &mut app.plugins.menus,
+            "catalogue-channel",
+            t::plugins::channel(),
+            channel.name(),
+            channels.map(|channel| (channel.name().to_string(), channel_name(channel).to_string())),
+            Some(150.0),
+            move |app: &mut Main, chosen, tx| {
+                let chosen = channels.into_iter().find(|channel| channel.name() == chosen);
+                app.browse(chosen.unwrap_or_default(), tx);
+            },
+        )
+    });
     let refresh = icon_button(
         page.k,
         "refresh",
@@ -484,7 +488,7 @@ pub fn catalogue(app: &Main, page: &mut Page) -> El {
         .gap(10.0)
         .child(row().key("search").grow(1.0).w(0.0).min_w(0.0).max_w(420.0).child(search.build(page.k).grow(1.0)))
         .child(el().key("space").grow(1.0))
-        .child(select)
+        .children(select)
         .child(refresh.size(40.0, 40.0));
     let locale = i18n::locale().id;
     let wanted = plugins.search.text.trim().to_lowercase();
@@ -581,7 +585,7 @@ fn offered(app: &Main, page: &Page, width: f32, release: &Release) -> El {
         cover: app.plugins.covers.offered(release),
         glyph: glyph(None, &release.icon).unwrap_or(&icons::PUZZLE),
         name: release.name.get(locale),
-        tags: closed_tag(release.source).into_iter().chain(channel_tag(app.plugins.channel)).collect(),
+        tags: closed_tag(release.source).into_iter().chain(channel_tag(app, app.plugins.channel)).collect(),
         about: Some(release.description.get(locale)),
         version: [release.version.to_string(), release.author.clone(), size].join(" · "),
         dim: false,

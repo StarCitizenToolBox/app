@@ -283,6 +283,7 @@ fn servers_of_both_languages() {
             elevate: Arc::new(NoElevation),
             keys: test_keys(&TestKey::new(1), &TestKey::new(2)),
             base: "https://plugins.example.org".into(),
+            only: None,
             extend: Box::new(|modules| modules.with(Bench::default())),
             changed: Arc::new(|| {}),
         });

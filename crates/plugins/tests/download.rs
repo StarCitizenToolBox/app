@@ -156,6 +156,7 @@ fn open(folder: &tempfile::TempDir, server: &Arc<Server>) -> Plugins {
         elevate: Arc::new(NoElevation),
         keys: test_keys(&KEY, &TestKey::new(2)),
         base: BASE.into(),
+        only: None,
         extend: Box::new(|modules| modules),
         changed: Arc::new(|| {}),
     })

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       release:
-        description: For users. Stops if anything is missing
+        description: A final version for users, with the stable channel. Stops if anything is missing
         type: boolean
         default: false
 
@@ -31,32 +31,26 @@ jobs:
 
       # No cache: what users get is made from the sources alone.
       - name: Build
-        run: cargo build --locked --profile dist -p sctoolbox
+        run: cargo build --locked --profile dist -p sctoolbox ${{ inputs.release && '--features stable' || '' }}
 
-      # Until preinstalled.json has versions, a build to try goes without.
-      - name: Is there a list of plugins to bring along?
-        id: plugins
-        shell: bash
-        run: python -c "import json; print('listed=' + str(all('sha512' in p for p in json.load(open('preinstalled.json'))['plugins'])).lower())" >> "$GITHUB_OUTPUT"
-      - if: steps.plugins.outputs.listed == 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A beta brings the newest of the beta channel, a final version those of
+      # the list.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: StarCitizenToolBox/plugins
           path: target/plugins
           persist-credentials: false
-      - if: steps.plugins.outputs.listed == 'true'
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - if: steps.plugins.outputs.listed == 'true'
-        name: Fetch the plugins
-        run: node target/plugins/scripts/bundle.mjs --list preinstalled.json --to target/preinstalled
+      - name: Fetch the plugins
+        run: node target/plugins/scripts/bundle.mjs --list preinstalled.json --to target/preinstalled ${{ !inputs.release && '--beta' || '' }}
 
       - name: Package
         shell: bash
         run: >-
           python scripts/package.py target/dist/sctoolbox --to target/packages
-          ${{ steps.plugins.outputs.listed == 'true' && '--plugins target/preinstalled' || '--no-plugins' }}
+          --plugins target/preinstalled
           ${{ inputs.release && '--release' || '' }}
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

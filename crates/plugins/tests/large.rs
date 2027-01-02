@@ -236,6 +236,7 @@ fn opening() {
         elevate: Arc::new(NoElevation),
         keys: test_keys(&KEY, &TestKey::new(2)),
         base: "https://example.org".into(),
+        only: None,
         extend: Box::new(|modules| modules),
         changed: Arc::new(|| {}),
     });
