@@ -25,6 +25,21 @@
       "maximize": "Maximize",
       "minimize": "Minimize"
     },
+    "web": {
+      "back": "Back",
+      "forward": "Forward",
+      "reload": "Reload",
+      "notice_title": "Translated web pages",
+      "notice": "The translation comes from the community and is for reference only. Check the original text before any account or payment action.",
+      "notice_account": "Sign in only in an SCToolBox downloaded from an official source.",
+      "go_on": "Continue",
+      "no_words": "Translation failed to load, showing the original text",
+      "failed": "Web window unavailable",
+      "failed_about": "The web window failed to start. The page can be opened in the browser.",
+      "no_webkit": "WebKitGTK 4.1 is not installed. Install it and retry, or open the page in the browser.",
+      "no_webview2": "The Microsoft Edge WebView2 Runtime is not installed. Install it and retry, or open the page in the browser.",
+      "in_browser": "Open in browser"
+    },
     "home": {
       "placard_details": "Details",
       "site_rsi": "RSI website",

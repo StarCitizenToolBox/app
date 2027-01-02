@@ -16,4 +16,5 @@ pub mod reach;
 pub mod settings;
 pub mod sound;
 pub mod usage;
+pub mod web;
 pub mod wine;

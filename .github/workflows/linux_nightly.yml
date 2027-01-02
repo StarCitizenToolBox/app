@@ -32,6 +32,8 @@ jobs:
       # No cache: what users get is made from the sources alone.
       - name: Build
         run: cargo build --locked --profile dist -p sctoolbox ${{ inputs.release && '--features stable' || '' }}
+      - name: Build web window
+        run: cargo build --locked --profile dist -p sctoolbox-web-window
 
       # A beta brings the newest of the beta channel, a final version those of
       # the list.

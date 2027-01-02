@@ -35,6 +35,7 @@ tracing-subscriber = { version = "0.3", default-features = false, features = ["f
 sctoolbox-keybindings.workspace = true
 sctoolbox-model.workspace = true
 sctoolbox-video.workspace = true
+sctoolbox-web.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.62.2", features = [

@@ -38,6 +38,8 @@ pub struct Settings {
     pub knows_it_is_free: bool,
     /// The newest terms the player agreed to; 0 is none.
     pub terms_version: u64,
+    /// The newest notice on translated web pages the player agreed to; 0 is none.
+    pub web_notice: u64,
     /// The newest first-run guide the player went through; 0 is none.
     pub guide_version: u64,
     /// Names the player gave to joysticks.
@@ -305,6 +307,8 @@ impl Settings {
         take("splash_free_software_notice_accepted", set(&mut self.knows_it_is_free, free));
         let terms = old.entries.get("splash_alert_info_version").and_then(Value::as_u64);
         take("splash_alert_info_version", set(&mut self.terms_version, terms));
+        let web = old.entries.get("skip_web_localization_tip_version").and_then(Value::as_u64);
+        take("skip_web_localization_tip_version", set(&mut self.web_notice, web));
         take("downloader_up_limit", set(&mut self.downloads.upload_limit, limit("downloader_up_limit")));
         take("downloader_down_limit", set(&mut self.downloads.download_limit, limit("downloader_down_limit")));
         let aliases = old.entries.get("keybinding_joystick_alias").and_then(Value::as_object).map(|aliases| {
@@ -396,11 +400,12 @@ mod tests {
             "keybinding_joystick_alias": {"{GUID}": "左手"},
             "enableAutoCopy": true,
             "guide_version": 1,
+            "skip_web_localization_tip_version": 2,
             "splash_free_software_notice_accepted": true,
             "splash_alert_info_version": 1,
             "throttling": 3,
         })));
-        assert_eq!(used.len(), 14);
+        assert_eq!(used.len(), 15);
         assert!(!used.contains(&"custom_launcher_path") && !used.contains(&"downloader_down_limit"));
         assert_eq!(settings.locale.as_deref(), Some("zh_TW"));
         assert_eq!(settings.game_folder.as_deref(), Some(Path::new("/games/StarCitizen")));
@@ -410,7 +415,7 @@ mod tests {
         assert_eq!((settings.downloads.upload_limit, settings.downloads.download_limit), (102_400, 0));
         assert_eq!(settings.joystick_aliases["{GUID}"], "左手");
         assert!(settings.input_method.auto_copy);
-        assert_eq!(settings.guide_version, 1);
+        assert_eq!((settings.guide_version, settings.web_notice), (1, 2));
         assert!(settings.knows_it_is_free && settings.terms_version == 1);
     }
 

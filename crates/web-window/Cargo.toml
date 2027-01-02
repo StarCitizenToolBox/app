@@ -1,0 +1,38 @@
+[package]
+name = "sctoolbox-web-window"
+description = "Windows with web pages, translated: WebView2 on Windows, WebKitGTK on Linux."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sctoolbox-web"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde_json.workspace = true
+sctoolbox-web.workspace = true
+tao = "0.38.1"
+wry = "0.58.3"
+
+[target.'cfg(windows)'.dependencies]
+# Those of wry.
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_System_Com"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Those of wry.
+gtk = "0.19"
+webkit2gtk = { version = "3", features = ["v2_38"] }
+webkit2gtk-sys = { version = "3", features = ["v2_38"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = { version = "0.1.34", default-features = false }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

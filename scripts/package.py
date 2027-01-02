@@ -31,6 +31,8 @@ import fetch
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "packaging"
 WINDOWS_PROGRAM = "SCToolBox.exe"
+# The one with web pages, built beside the program and looked for there by it.
+WEB = "sctoolbox-web"
 TEXTS = {
     "LICENSE.txt": "LICENSE",
     "THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt",
@@ -210,6 +212,7 @@ def windows_folder(program, folder, plugins, wanted, own, system):
     """The folder of all three Windows editions."""
     folder.mkdir(parents=True)
     shutil.copy(program, folder / WINDOWS_PROGRAM)
+    shutil.copy(program.with_name(f"{WEB}.exe"), folder)
     fetch.to("DirectML.dll", folder)
     # No file names it. v3 brought it along after reports of systems without.
     add_runtime(folder, own, system, also=["msvcp140_app.dll"])
@@ -236,8 +239,9 @@ def linux(program, to, plugins, wanted):
     name = f"SCToolBox_{version()}_linux_x64"
     folder = to / name
     (folder / "bin").mkdir(parents=True)
-    shutil.copy(program, folder / "bin/sctoolbox")
-    (folder / "bin/sctoolbox").chmod(0o755)
+    for source, name_there in ((program, "sctoolbox"), (program.with_name(WEB), WEB)):
+        shutil.copy(source, folder / "bin" / name_there)
+        (folder / "bin" / name_there).chmod(0o755)
     (folder / "share/applications").mkdir(parents=True)
     shutil.copy(SOURCES / "linux/org.scbox.toolbox.desktop", folder / "share/applications")
     for icon in (SOURCES / "linux/icons/hicolor").glob("*/apps/*.png"):

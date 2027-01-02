@@ -14,13 +14,12 @@
 
 - **汉化**：安装社区汉化；按类别选择汉化、英文或双语；为载具名称添加序号以便排序；RSI 启动器汉化。
 - **下载**：游戏下载，以及 `Data.p4k` 分流下载与修复。
+- **网站汉化**：在独立窗口中打开星际公民官网、UEX 与 Erkul，并使用社区汉化。浏览器可使用[拓展](https://github.com/StarCitizenToolBox/StarCitizenBoxBrowserEx)。
 - **服务器状态**：在首页显示 RSI 各项服务的状态。
 - **社区输入法**：在游戏聊天中发送中文。
 - **[插件](https://github.com/StarCitizenToolBox/plugins)**：
   - 预装：一键诊断、性能优化、按键绑定、log 分析器、游戏修复工具、切换图形渲染器、系统信息、Hosts 加速（Windows）、网站导航。
   - 可安装：P4K 查看器、年度报告、摄影模式、截图相册、双语词典、座舱副屏、地点大标题。
-
-v4 暂不含网站汉化，可使用[浏览器拓展](https://github.com/StarCitizenToolBox/StarCitizenBoxBrowserEx)。
 
 ### 📸 屏幕截图
 
@@ -37,8 +36,8 @@ v4 暂不含网站汉化，可使用[浏览器拓展](https://github.com/StarCit
 
 ### 📄 文档
 
-[插件](docs/v4/plugins_zh.md) · [管理员权限](docs/v4/elevation_zh.md) · [Linux](docs/v4/linux_zh.md) · [发布](docs/v4/release_zh.md) · [隐私](Privacy.md)
+[插件](docs/v4/plugins_zh.md) · [管理员权限](docs/v4/elevation_zh.md) · [Linux](docs/v4/linux_zh.md) · [网站](docs/v4/web_zh.md) · [发布](docs/v4/release_zh.md) · [隐私](Privacy.md)
 
 ### ❤️ 鸣谢
 
-感谢 [Visual Studio Code](https://code.visualstudio.com/) 提供免费的开发工具，以及星际公民中文百科为 v3 提供网站汉化。
+感谢 [Visual Studio Code](https://code.visualstudio.com/) 提供免费的开发工具，以及星际公民中文百科提供网站汉化。

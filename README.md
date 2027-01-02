@@ -14,13 +14,12 @@ A desktop app for Star Citizen players: localization, game downloads, and plugin
 
 - **Localization**: community translations of the game; translated, English or bilingual texts by category; numbered vehicle names for sorting; translation of the RSI Launcher.
 - **Downloads**: game downloads, and a mirror for `Data.p4k` that also repairs damaged files.
+- **Websites in Chinese**: the RSI website, UEX and Erkul in a window of their own, with the community's translation. For browsers there is an [extension](https://github.com/StarCitizenToolBox/StarCitizenBoxBrowserEx).
 - **Server status**: the state of RSI's services on the home page.
 - **Community input method**: Chinese text in the game's chat.
 - **[Plugins](https://github.com/StarCitizenToolBox/plugins)**:
   - Preinstalled: one-click diagnosis, performance optimization, keybindings, log analyzer, game repair, graphics renderer, system information, hosts acceleration (Windows), website navigation.
   - To install: P4K viewer, yearly report, photography mode, screenshots, bilingual dictionary, phone cockpit display, location titles.
-
-Website translation is not part of v4 yet; the [browser extension](https://github.com/StarCitizenToolBox/StarCitizenBoxBrowserEx) provides it.
 
 ### 📸 Screenshots
 
@@ -38,8 +37,8 @@ Pictures of v3.
 
 ### 📄 Documents
 
-[Plugins](docs/v4/plugins.md) · [Administrator rights](docs/v4/elevation.md) · [Linux](docs/v4/linux.md) · [Releasing](docs/v4/release.md) · [Privacy](Privacy.md)
+[Plugins](docs/v4/plugins.md) · [Administrator rights](docs/v4/elevation.md) · [Linux](docs/v4/linux.md) · [Websites](docs/v4/web.md) · [Releasing](docs/v4/release.md) · [Privacy](Privacy.md)
 
 ### ❤️ Thanks
 
-[Visual Studio Code](https://code.visualstudio.com/) for free development tools, and the Star Citizen Chinese Wiki for the website translations of v3.
+[Visual Studio Code](https://code.visualstudio.com/) for free development tools, and the Star Citizen Chinese Wiki for the website translations.

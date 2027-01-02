@@ -25,10 +25,12 @@ runs:
       shell: bash
       run: python scripts/fetch.py protoc "$RUNNER_TEMP/protoc" >> "$GITHUB_ENV"
 
-    # Loaded when a program runs, not linked.
+    # Loaded when a program runs; only the one with web pages is linked with its
+    # engine.
     - if: runner.os == 'Linux'
       name: Libraries
       shell: bash
       run: |
         sudo apt-get update
-        sudo apt-get install -y --no-install-recommends libvulkan1 mesa-vulkan-drivers libxkbcommon0 libwayland-client0 fontconfig dbus
+        sudo apt-get install -y --no-install-recommends libvulkan1 mesa-vulkan-drivers libxkbcommon0 libwayland-client0 fontconfig dbus \
+          libwebkit2gtk-4.1-dev libdbus-1-dev xvfb

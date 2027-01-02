@@ -49,6 +49,8 @@ const SCENES: &[Scene] = &[
     }),
     ("about", |app| app.tab = Tab::About),
     ("update", |app| crate::update::demo(app, false)),
+    ("web-notice", crate::web::demo_notice),
+    ("web-failed", crate::web::demo_failed),
     ("update-loading", crate::update::demo_loading),
     ("update-required", |app| crate::update::demo(app, true)),
     ("welcome-free", |app| crate::welcome::demo(app, false)),

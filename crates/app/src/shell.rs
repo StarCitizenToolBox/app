@@ -3,7 +3,7 @@
 use crate::edition;
 use crate::state::{Main, Page, Tab};
 use crate::{
-    about, downloads, guide, home, input_method, launcher, localization, plugins, settings, update, welcome, wine,
+    about, downloads, guide, home, input_method, launcher, localization, plugins, settings, update, web, welcome, wine,
 };
 use rune::{AppSpec, Cx, El, Icon, Pixels, Tx, col, el, icon, row, text};
 use rune_kit::Callout;
@@ -68,6 +68,7 @@ pub fn view(app: &Main, cx: &mut Cx<Main>) -> El {
     input_method::dialog(app, &mut page);
     home::dialog(app, &mut page);
     update::dialog(app, &mut page);
+    web::dialog(app, &mut page);
     welcome::dialog(app, &mut page);
     settings::dialog(app, &mut page);
     wine::dialog(app, &mut page);

@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TEXTS = ROOT / "scripts/notices"
 TARGET = ROOT / "THIRD_PARTY_NOTICES.txt"
-PROGRAM = "sctoolbox"
+PROGRAMS = ["sctoolbox", "sctoolbox-web-window"]
 SYSTEMS = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]
 
 # What, from where, and the files with its terms.
@@ -61,10 +61,11 @@ def cargo(*arguments):
 
 
 def linked():
-    """The packages in the program on any system, but for our own."""
+    """The packages in the programs on any system, but for our own."""
     found = {}
     for system in SYSTEMS:
-        tree = cargo("tree", "-p", PROGRAM, "-e", "normal,no-proc-macro", "--target", system, "--prefix", "none", "--format", "{p}")
+        programs = [part for program in PROGRAMS for part in ("-p", program)]
+        tree = cargo("tree", *programs, "-e", "normal,no-proc-macro", "--target", system, "--prefix", "none", "--format", "{p}")
         names = {tuple(line.split()[:2]) for line in tree.splitlines() if line.strip()}
         metadata = json.loads(cargo("metadata", "--format-version", "1", "--filter-platform", system))
         own = set(metadata["workspace_members"])

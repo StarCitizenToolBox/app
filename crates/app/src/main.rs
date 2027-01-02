@@ -34,6 +34,7 @@ mod shell;
 mod shortcut;
 mod state;
 mod update;
+mod web;
 mod welcome;
 mod wine;
 

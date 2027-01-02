@@ -6,6 +6,7 @@ mod news;
 use crate::plugins;
 use crate::shell::{drawing, picture};
 use crate::state::{Main, Page, Tab, connect};
+use crate::web::Site;
 use rune::{Color, El, Icon, Pixels, Tx, col, el, icon, row};
 use sctoolbox_core::api::{Article, Festival, Placard, ServerStatus};
 use sctoolbox_core::usage::Outcome;
@@ -208,7 +209,7 @@ fn left(app: &Main, page: &mut Page) -> El {
                 _ => "webLocalization_dps",
             };
             app.usage.count(counted, Outcome::Begun, None);
-            open_link(tx, link);
+            app.open_site(Site { id: key, title, url: link }, tx);
         })
         .w_full()
         .h(56.0)
@@ -284,8 +285,9 @@ fn status(services: &[ServerStatus]) -> El {
             .child(el().key("lamp").size(12.0, 12.0).radius(6.0).fill(color))
             .child(line(name, theme::style(13.0, 18.0), theme::ink()))
     });
-    let card = press_card(row_card("status"), t::home::server_status(), |_: &mut Main, tx| {
-        open_link(tx, "https://status.robertsspaceindustries.com/");
+    let card = press_card(row_card("status"), t::home::server_status(), |app: &mut Main, tx| {
+        let url = "https://status.robertsspaceindustries.com/";
+        app.open_site(Site { id: "status", title: t::home::server_status(), url }, tx);
     });
     let card = card.size(SIZE.0, SIZE.1).px(12.0).radius(RADIUS).justify_between();
     if services.is_empty() {

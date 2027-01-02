@@ -1,0 +1,15 @@
+[package]
+name = "sctoolbox-web"
+description = "What the program and its web windows tell each other, and which words of a page are translated."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+url = "2"
+
+[lints]
+workspace = true

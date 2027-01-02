@@ -31,6 +31,18 @@
 
 依次为：`sc-launch.sh`（LUG Helper）、`flatpak run`、`rsi-launcher` / `star-citizen`（nix-citizen）、`steam://rungameid/…`、`umu-run`。均不适用时须填写命令。用 `taskset` 排除能效核心，对已运行的 Steam 无效。
 
+## 网站
+
+网站由 `sctoolbox-web` 显示，需要 WebKitGTK 4.1。缺少时可改用浏览器打开。
+
+| 发行版 | 软件包 |
+| --- | --- |
+| Debian、Ubuntu | `libwebkit2gtk-4.1-0` |
+| Fedora | `webkit2gtk4.1` |
+| Arch | `webkit2gtk-4.1` |
+
+播放视频需要 GStreamer 插件（`good`、`bad`、`libav`）。窗口启动失败时，会使用 `WEBKIT_DISABLE_DMABUF_RENDERER=1` 重试一次，可解决部分 NVIDIA 驱动的问题。见[网站](web_zh.md)。
+
 ## 功能
 
 - 可用：汉化、启动器汉化、下载、P4K、一键诊断、游戏修复（着色器缓存、EAC 文件、启动启动器），以及性能优化等只使用游戏目录的插件。

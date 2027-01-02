@@ -1,6 +1,6 @@
 //! The main window's state.
 
-use crate::{about, downloads, guide, home, input_method, launcher, localization, plugins, update, welcome, wine};
+use crate::{about, downloads, guide, home, input_method, launcher, localization, plugins, update, web, welcome, wine};
 use anyhow::{Context, Result};
 use rune::{AppHandle, El, OverlayHandle, Tx};
 use rune_kit::Kit;
@@ -56,6 +56,7 @@ pub struct Main {
     pub home: home::Home,
     pub about: about::About,
     pub update: update::Update,
+    pub web: web::Web,
     pub welcome: welcome::Welcome,
     /// What the system's messages said in this run.
     pub told: std::collections::HashSet<String>,

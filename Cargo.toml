@@ -25,6 +25,7 @@ sctoolbox-plugins = { path = "crates/plugins" }
 sctoolbox-quick-input = { path = "crates/quick-input" }
 sctoolbox-translate = { path = "crates/translate" }
 sctoolbox-video = { path = "crates/video" }
+sctoolbox-web = { path = "crates/web" }
 # Pre-release: pinned by commit, both crates together.
 rune = { git = "https://github.com/anomalyco/rune", rev = "43e2e37e6f8414d668d487ba6b7d4f499924f653" }
 rune-image = { git = "https://github.com/anomalyco/rune", rev = "43e2e37e6f8414d668d487ba6b7d4f499924f653", default-features = false }

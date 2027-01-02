@@ -36,6 +36,11 @@
             # Videos of plugins, loaded when the first one plays.
             ffmpeg-headless.lib
           ];
+          # What crates/web-window is linked with.
+          web = with pkgs; [
+            webkitgtk_4_1
+            gtk3
+          ];
         in
         {
           default = pkgs.mkShell {
@@ -46,8 +51,10 @@
               # For the schemas of the game's telemetry.
               protobuf
             ];
-            buildInputs = libs;
-            LD_LIBRARY_PATH = "/run/opengl-driver/lib:${pkgs.lib.makeLibraryPath libs}";
+            buildInputs = libs ++ web;
+            LD_LIBRARY_PATH = "/run/opengl-driver/lib:${pkgs.lib.makeLibraryPath (libs ++ web)}";
+            # HTTPS in web pages.
+            GIO_EXTRA_MODULES = "${pkgs.glib-networking}/lib/gio/modules";
             shellHook = ''
               # One build folder for every worktree, outside an NTFS checkout.
               export CARGO_TARGET_DIR="''${CARGO_TARGET_DIR:-$HOME/.cache/sctoolbox-v4/target}"

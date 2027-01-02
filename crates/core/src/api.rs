@@ -5,7 +5,9 @@ use crate::files;
 use crate::launcher;
 use crate::localization::{Extension, InputMethod, Language, Version, read_archive};
 use crate::news::{Block, markdown};
+use crate::web;
 use anyhow::{Context, Result, ensure};
+use sctoolbox_web::Rule;
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use std::collections::HashMap;
@@ -486,6 +488,33 @@ impl Api {
         Ok(text)
     }
 
+    /// The words for the web pages the community translates: to Chinese, there
+    /// are no others. Each list is kept in `cache` until there is a newer one.
+    pub fn web_words(&self, cache: &Path) -> Result<Vec<Rule>> {
+        let folder = format!("{}/SCToolBox/ScWeb_Chinese_Translate/raw/branch/main/json/locales", self.hosts.git);
+        let versions: HashMap<String, String> = self.json(&format!("{folder}/versions.json"))?;
+        let list = |list: &web::List| -> Result<web::Words> {
+            let version = versions.get(list.version).map_or("0", String::as_str);
+            let path = cache.join("web").join(format!("{}@{}", list.file, plain_name(version)?));
+            if let Some(words) = files::read_text(&path)?.and_then(|text| web::read(&text).ok()) {
+                return Ok(words);
+            }
+            let text = self.text(&format!("{folder}/{}", list.file))?;
+            let words = web::read(&text).with_context(|| format!("reading {}", list.file))?;
+            files::write_atomic(&path, text.as_bytes())?;
+            Ok(words)
+        };
+        let loaded = std::thread::scope(|scope| {
+            let all = web::LISTS.each_ref().map(|one| scope.spawn(|| list(one)));
+            all.map(|one| one.join().unwrap_or_else(|_| Err(anyhow::anyhow!("a thread ended early"))))
+        });
+        let mut rules = vec![web::more()];
+        for (list, words) in web::LISTS.iter().zip(loaded) {
+            rules.push(list.rule(words?));
+        }
+        Ok(rules)
+    }
+
     fn repo_text(&self, path: &str) -> Result<String> {
         self.text(&format!("{}/SCToolBox/api/raw/branch/main/{}", self.hosts.git, encode(path)))
     }
@@ -833,6 +862,36 @@ mod tests {
         assert_eq!(api.translation("5.0(PU)_CN_V1", &folder, |_, _| ()).unwrap(), text);
         assert!(api.translation("bad", &folder, |_, _| ()).is_err());
         assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    }
+
+    #[test]
+    fn words_for_web_pages_are_loaded_once_a_version() {
+        let cache = tempfile::tempdir().unwrap();
+        let folder = "/SCToolBox/ScWeb_Chinese_Translate/raw/branch/main/json/locales";
+        let server = |version: &str, rsi: &str| {
+            let mut pages = vec![(format!("{folder}/versions.json"), format!(r#"{{"rsi":"{version}"}}"#).into_bytes())];
+            for list in &web::LISTS {
+                let text = if list.version == "rsi" { rsi } else { "{}" };
+                pages.push((format!("{folder}/{}", list.file), text.as_bytes().to_vec()));
+            }
+            Server::new(pages)
+        };
+        let home = |server: &Server| {
+            let rules = server.api().web_words(cache.path())?;
+            let word = sctoolbox_web::words(&rules, "https://robertsspaceindustries.com/").remove("home");
+            anyhow::Ok(word.map(|word| word.to_string()))
+        };
+        let first = server("1", r#"{"Home":"首页"}"#);
+        assert_eq!(home(&first).unwrap().as_deref(), Some("首页"));
+        assert_eq!(first.count(), 1 + web::LISTS.len());
+        assert_eq!(home(&first).unwrap().as_deref(), Some("首页"));
+        assert_eq!(first.count(), 2 + web::LISTS.len());
+        let next = server("2", r#"{"Home":"主页"}"#);
+        assert_eq!(home(&next).unwrap().as_deref(), Some("主页"));
+        assert_eq!(next.count(), 2);
+        assert!(home(&server("../3", "{}")).is_err());
+        assert!(home(&server("4", "<html>")).is_err());
+        assert!(home(&Server::new(Vec::new())).is_err());
     }
 
     #[test]

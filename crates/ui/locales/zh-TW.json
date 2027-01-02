@@ -20,6 +20,21 @@
       "settings": "設定",
       "about": "關於"
     },
+    "web": {
+      "back": "上一頁",
+      "forward": "下一頁",
+      "reload": "重新整理",
+      "notice_title": "網頁翻譯",
+      "notice": "網頁翻譯由社群提供，僅供瀏覽參考。進行帳號和付款操作前，請核對網站原文。",
+      "notice_account": "僅在從官方管道下載的 SC工具箱 中登入帳號。",
+      "go_on": "繼續",
+      "no_words": "翻譯詞典載入失敗，頁面顯示原文",
+      "failed": "無法開啟網頁視窗",
+      "failed_about": "網頁視窗啟動失敗，可在瀏覽器中開啟。",
+      "no_webkit": "系統缺少 WebKitGTK 4.1。安裝後重試，或在瀏覽器中開啟。",
+      "no_webview2": "系統缺少 Microsoft Edge WebView2 執行階段。安裝後重試，或在瀏覽器中開啟。",
+      "in_browser": "在瀏覽器中開啟"
+    },
     "home": {
       "placard_details": "查看詳情",
       "site_rsi": "星際公民官網",

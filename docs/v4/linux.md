@@ -31,6 +31,18 @@ Paths in logs are converted: `C:` to `drive_c`, `Z:` to `/`, other drives throug
 
 In this order: `sc-launch.sh` (LUG Helper), `flatpak run`, `rsi-launcher` / `star-citizen` (nix-citizen), `steam://rungameid/…`, `umu-run`. If none applies, a command must be entered. Efficiency cores are excluded with `taskset`; this has no effect on a running Steam.
 
+## Websites
+
+Websites are shown by `sctoolbox-web`, which needs WebKitGTK 4.1. Without it the program offers the browser instead.
+
+| Distribution | Package |
+| --- | --- |
+| Debian, Ubuntu | `libwebkit2gtk-4.1-0` |
+| Fedora | `webkit2gtk4.1` |
+| Arch | `webkit2gtk-4.1` |
+
+Videos need GStreamer's plugins (`good`, `bad`, `libav`). If the window fails to start, it is tried once more with `WEBKIT_DISABLE_DMABUF_RENDERER=1`, which helps with some NVIDIA drivers. See [Websites](web.md).
+
 ## Features
 
 - Available: localization, launcher localization, downloads, P4K, one-click diagnosis, game repair (shader cache, EAC files, starting the launcher), and plugins that only use the game folder, such as performance.

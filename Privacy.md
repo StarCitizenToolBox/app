@@ -9,6 +9,14 @@ StarCitizenToolBox sends anonymous usage statistics (for example: a feature was 
 
 星际公民盒子 会发送匿名使用统计（例如：某项功能被使用，以及其成功、失败或取消的结果，附带粗略的错误类别与软件版本号）。这些事件仅与首次启动时在本地随机生成的安装 ID 关联，不收集任何账号信息、基于 IP 的数据、硬件标识或其他个人信息。统计数据仅用于衡量功能成功率与用户留存。按安装 ID 记录的数据最长保留 1 年后删除。
 
+#### Websites
+
+Websites opened in StarCitizenToolBox run in the system's web engine. Cookies and sign-ins stay in the program's data folder on your computer. Pages are translated on your computer; their content is not stored or sent to us.
+
+#### 网站
+
+在 星际公民盒子 中打开的网站由系统的网页引擎运行，Cookie 与登录状态仅保存在本机的程序数据目录中。网页汉化在本机完成，网页内容不会被保存，也不会发送给我们。
+
 #### Game telemetry for plugins
 
 This is off until you turn it on. Then plugins that list this permission can read what the game tells about itself while it runs (your ship, character, location, contracts and game events), through the official Star Citizen SDK. StarCitizenToolBox connects only to the game on your own computer, and only while a plugin uses it. It does not store this data or send it to us or anyone else, and plugins are not allowed to either. The one exception is yours to make: a plugin can show this data on phones and tablets that you paired with it. That is off until you turn it on and allow it for that plugin. The data then goes directly from your computer to those devices over your local network, encrypted with a certificate made on your computer. Use it only in a network you trust. The passphrase for the game is kept on your computer. You can turn it off in the settings at any time, which also deletes the passphrase. Questions: xkeyc@qq.com. StarCitizenToolBox is an independent project, neither endorsed nor supported by Cloud Imperium Games.

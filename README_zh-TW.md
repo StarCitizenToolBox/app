@@ -14,13 +14,12 @@
 
 - **翻譯**：安裝社群翻譯；依類別選擇翻譯、英文或雙語；為載具名稱加上編號以便排序；RSI 啟動器翻譯。
 - **下載**：遊戲下載，以及 `Data.p4k` 分流下載與修復。
+- **網站翻譯**：在獨立視窗中開啟星際公民官網、UEX 與 Erkul，並使用社群翻譯。瀏覽器可使用[擴充套件](https://github.com/StarCitizenToolBox/StarCitizenBoxBrowserEx)。
 - **伺服器狀態**：在首頁顯示 RSI 各項服務的狀態。
 - **社群輸入法**：在遊戲聊天中傳送中文。
 - **[擴充功能](https://github.com/StarCitizenToolBox/plugins)**：
   - 預先安裝：疑難排解、效能最佳化、按鍵綁定、log 分析器、遊戲修復工具、切換圖形渲染器、系統資訊、Hosts 加速（Windows）、網站導航。
   - 可安裝：P4K 檢視器、年度報告、攝影模式、截圖相簿、雙語詞典、座艙副螢幕、地點大標題。
-
-v4 暫不含網站翻譯，可使用[瀏覽器擴充套件](https://github.com/StarCitizenToolBox/StarCitizenBoxBrowserEx)。
 
 ### 📸 螢幕截圖
 
@@ -36,8 +35,8 @@ v4 暫不含網站翻譯，可使用[瀏覽器擴充套件](https://github.com/S
 
 ### 📄 文件
 
-[擴充功能](docs/v4/plugins_zh.md) · [系統管理員權限](docs/v4/elevation_zh.md) · [Linux](docs/v4/linux_zh.md) · [發布](docs/v4/release_zh.md) · [隱私](Privacy.md)（簡體中文）
+[擴充功能](docs/v4/plugins_zh.md) · [系統管理員權限](docs/v4/elevation_zh.md) · [Linux](docs/v4/linux_zh.md) · [網站](docs/v4/web_zh.md) · [發布](docs/v4/release_zh.md) · [隱私](Privacy.md)（簡體中文）
 
 ### ❤️ 鳴謝
 
-感謝 [Visual Studio Code](https://code.visualstudio.com/) 提供免費的開發工具，以及星際公民中文百科為 v3 提供網站翻譯。
+感謝 [Visual Studio Code](https://code.visualstudio.com/) 提供免費的開發工具，以及星際公民中文百科提供網站翻譯。

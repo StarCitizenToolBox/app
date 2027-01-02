@@ -25,6 +25,21 @@
       "maximize": "最大化",
       "minimize": "最小化"
     },
+    "web": {
+      "back": "后退",
+      "forward": "前进",
+      "reload": "刷新",
+      "notice_title": "网页汉化",
+      "notice": "网页汉化由社区提供，仅供浏览参考。进行账号和支付操作前，请核对网站原文。",
+      "notice_account": "仅在从官方渠道下载的 SC汉化盒子 中登录账号。",
+      "go_on": "继续",
+      "no_words": "汉化词典加载失败，页面显示原文",
+      "failed": "无法打开网页窗口",
+      "failed_about": "网页窗口启动失败，可在浏览器中打开。",
+      "no_webkit": "系统缺少 WebKitGTK 4.1。安装后重试，或在浏览器中打开。",
+      "no_webview2": "系统缺少 Microsoft Edge WebView2 运行时。安装后重试，或在浏览器中打开。",
+      "in_browser": "在浏览器中打开"
+    },
     "home": {
       "placard_details": "查看详情",
       "site_rsi": "星际公民官网",
