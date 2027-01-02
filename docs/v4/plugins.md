@@ -26,7 +26,7 @@
 
 ## 开源与闭源
 
-清单的 `source` 是 `open`（默认）或 `closed`，随包签名。规则和交付方式见插件仓库的 `skills/sctoolbox-plugin/references/closed.md`。
+清单的 `source` 是 `open`（默认）或 `closed`，随包签名。规则和交付方式见插件仓库的 `.agents/skills/sctoolbox-plugin/references/closed.md`。
 
 - 开源插件由 CI 从源码构建。JS 插件必须开源；清单里只要有一个脚本不是 `.wasm`，盒子就会拒绝 `closed`。
 - 闭源插件由作者交付 `.wasm`，CI 只检查模块的导入、大小和 SHA-256，再用同样的流程签名。
