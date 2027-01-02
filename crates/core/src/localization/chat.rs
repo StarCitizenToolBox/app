@@ -60,7 +60,7 @@ mod tests {
     }
 
     /// The same as the Flutter app makes of them: see
-    /// `test/input_method_encoder_test.dart`.
+    /// `test/input_method_encoder_test.dart` in the branch `legacy`.
     #[test]
     fn characters_become_codes() {
         for (text, chat) in [

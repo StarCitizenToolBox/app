@@ -213,7 +213,7 @@ mod tests {
     }
 
     /// `tests/fixtures/app_conf.hive` was written by hive_ce 2.22 itself
-    /// (`test/baseline/make_hive_fixture.dart`).
+    /// (`test/baseline/make_hive_fixture.dart`, in the history of this branch).
     #[test]
     fn reads_a_box_the_old_app_wrote() {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/app_conf.hive");

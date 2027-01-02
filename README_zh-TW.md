@@ -9,6 +9,8 @@
 [![](https://get.microsoft.com/images/zh-tw%20dark.svg)](https://apps.microsoft.com/detail/9NF3SWFWNKL1?launch=true)
 
 
+> 主分支是用 Rust 重寫的 v4，仍在開發，尚未發布。目前發布的 v3（Flutter）在 [legacy](https://github.com/StarCitizenToolBox/app/tree/legacy) 分支。
+
 ### ✨ 功能
 - 社群在地化翻譯管理：一鍵即可快速完成社群翻譯安裝與切換遊戲語言
 - 疑難排解：來自上百名小白鼠使用者的日誌文件，可處理常見的星際公民遊戲問題

@@ -8,6 +8,8 @@
 
 [![](https://get.microsoft.com/images/zh-cn%20dark.svg)](https://apps.microsoft.com/detail/9NF3SWFWNKL1?launch=true)
 
+> 主分支是用 Rust 重写的 v4，仍在开发，尚未发布。目前发布的 v3（Flutter）在 [legacy](https://github.com/StarCitizenToolBox/app/tree/legacy) 分支。
+
 ### ✨ 功能
 - 本地化管理：一键安装社区汉化，切换语言
 - 一键诊断：来自上百名小白鼠用户的日志文件，可处理星际公民常见问题

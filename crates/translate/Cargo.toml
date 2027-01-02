@@ -9,7 +9,7 @@ license.workspace = true
 [dependencies]
 anyhow.workspace = true
 serde_json.workspace = true
-# The same as the Flutter app's (rust/Cargo.toml): its model is known to run
+# The same as the Flutter app's (rust/Cargo.toml in the branch `legacy`): its model is known to run
 # with it. ONNX Runtime comes from cdn.pyke.io at the first build.
 ort = { version = "=2.0.0-rc.15", default-features = false, features = [
     "api-31",

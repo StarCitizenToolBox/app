@@ -6,13 +6,11 @@ CI 负责检查和打包，不签名、不上传、不发布。下面按顺序�
 
 只做一次，按顺序：
 
-1. **推送 `v4.0` 分支。** 推送后“Checks”自动在 Linux 和 Windows 上运行。这是 v4 第一次在真正的 Windows 上编译和测试，失败的包和测试名直接显示在运行结果页。
-2. **试打一次包。** Actions → “Windows Nightly Build” 和 “Linux Nightly Build” → Run workflow → 分支选 `v4.0`，不勾选 “For users”。定时任务只在默认分支上运行，合并到 `main` 之前都要手动触发。
+1. **看 “Checks” 的结果。** 每次推送 `main` 都会在 Linux 和 Windows 上运行，失败的包和测试名直接显示在运行结果页。
+2. **试打一次包。** “Windows Nightly Build” 和 “Linux Nightly Build” 每天自动运行，也可以手动运行，不勾选 “For users”。
 3. **在 Windows 上测试。** 下载产物 `windows-packages`，用 `V<版本>_SETUP.exe` 覆盖安装一份 v3，再按 [elevation.md](elevation.md) 第六节测试权限。商店包的旁加载方法见第三节。
-4. **建立插件仓库** `StarCitizenToolBox/plugins`，按其 `docs/maintain.md` 设置分支、团队和环境。
-5. **生成签名密钥。** 在自己的电脑上为 `beta` 和 `stable` 各运行一次 `node scripts/keys.mjs`（插件仓库，需要 OpenSSL 3.5）：
-   - 公钥填进本仓库的 `crates/plugins/keys.json`；
-   - 私钥放进插件仓库对应的环境，再离线保存一份，然后从电脑上删除。
+4. **设置插件仓库的分支规则和团队**，见 `StarCitizenToolBox/plugins` 的 `docs/maintain.md`。仓库、`beta` 和 `stable` 环境已经建好。
+5. **保管签名密钥。** 公钥 `beta-2027`、`stable-2027` 已在 `crates/plugins/keys.json`，私钥已放进插件仓库的环境。离线保存一份私钥，然后从电脑上删除。
 6. **发布第一批正式版插件**：把插件仓库的 `main` 合并到 `stable`，等发布工作流完成。
 7. **确定预装插件。** 在 `preinstalled.json` 中列出插件 ID，然后在插件仓库运行：
 
@@ -104,6 +102,5 @@ v3 的安装程序由 Inno Setup 制作，脚本 `SCToolBox.iss` 在维护者的
 | `scripts/fetch.py` | 构建所需的外部文件，按 SHA-256 固定 |
 | `packaging/` | 商店清单、图片、安装脚本、Linux 桌面文件 |
 
-- `flutter_test.yml` 和 `rust_test.yml` 检查的是 Flutter 版，在 v4 分支上无法工作，由 `checks.yml` 取代。
 - 只有检查工作流使用缓存，并且只在推送时写入。GitHub 会删除一周未用的缓存，总量上限 10 GB。给用户的包不使用缓存。
 - 第三方 Action 都固定到提交，由 Dependabot 每月提出更新。rune 也固定到提交，需要手动更新。

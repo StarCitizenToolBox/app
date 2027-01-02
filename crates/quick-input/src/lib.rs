@@ -6,7 +6,7 @@
 //! While running, a low-level keyboard hook looks for the hotkey. Nothing is
 //! put into the game's process, and the clipboard gets back what it had.
 //!
-//! Only on Windows. Ported from the Flutter app (`rust/src/ime_hotkey`), whose
+//! Only on Windows. Ported from the Flutter app (`rust/src/ime_hotkey` in the branch `legacy`), whose
 //! timing and clipboard handling were proven in the game: change them with
 //! care. `examples/try.rs` has all of it without the app and the game.
 

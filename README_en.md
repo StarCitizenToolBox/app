@@ -7,6 +7,8 @@ This tool provides Star Citizen players with one-click diagnosis, official websi
 
 [![](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/detail/9NF3SWFWNKL1?launch=true)
 
+> The main branch is v4, rewritten in Rust, in development and not released yet. The released v3 (Flutter) is in the branch [legacy](https://github.com/StarCitizenToolBox/app/tree/legacy).
+
 ### ✨ Feature
 - Localization management: install the localization of the community and switch languages with one click
 - Advanced localization: You can choose to translate only parts of the game content, or display it in both languages.

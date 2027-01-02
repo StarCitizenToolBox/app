@@ -2,12 +2,7 @@
 
 旧版 Flutter 界面填充 `demo/` 演示数据后的截图（1280×810），作为 v4 的视觉对照。
 
-```bash
-nix develop                                            # Flutter 开发环境
-flutter test test/baseline/baseline_shots.dart         # 全部 27 张，约 20 秒
-flutter test test/baseline/baseline_shots.dart --plain-name p4k_browse
-git checkout pubspec.lock                              # flutter 会改写它
-```
+制作它们的代码随 v3 一起移出了主分支。
 
 v4 用同一份演示数据截图：
 

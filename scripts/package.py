@@ -234,7 +234,7 @@ def linux(program, to, plugins, wanted):
     (folder / "bin/sctoolbox").chmod(0o755)
     (folder / "share/applications").mkdir(parents=True)
     shutil.copy(SOURCES / "linux/org.scbox.toolbox.desktop", folder / "share/applications")
-    for icon in (ROOT / "linux/icons/hicolor").glob("*/apps/*.png"):
+    for icon in (SOURCES / "linux/icons/hicolor").glob("*/apps/*.png"):
         place = folder / "share/icons/hicolor" / icon.parent.parent.name / "apps"
         place.mkdir(parents=True)
         shutil.copy(icon, place / "org.scbox.toolbox.png")

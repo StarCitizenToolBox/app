@@ -1,9 +1,7 @@
-# The v4 desktop app. `rust/` is the Flutter app's crate, kept as a reference
-# with its own lock file.
 [workspace]
 resolver = "3"
 members = ["crates/*"]
-exclude = ["rust", "rust_builder", "vendor"]
+exclude = ["vendor"]
 
 [workspace.package]
 version = "4.0.0-alpha.1"
