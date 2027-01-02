@@ -235,7 +235,8 @@ pub fn test_keys(stable: &TestKey, beta: &TestKey) -> Keys {
 /// What a package holds, as [`crate::package`] describes it.
 pub fn archive(files: &[(&str, &[u8])]) -> Vec<u8> {
     let packed = |data: &[u8]| {
-        let mut gzip = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+        // With less, zlib-rs makes what can't be packed a twentieth larger.
+        let mut gzip = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::new(3));
         gzip.write_all(data).and_then(|()| gzip.finish()).expect("memory")
     };
     let members = files.iter().flat_map(|(name, data)| {

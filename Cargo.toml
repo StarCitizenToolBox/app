@@ -64,6 +64,10 @@ debug = false
 [profile.dev.package.sctoolbox-core]
 opt-level = 2
 
+# Its tests sign packages, which takes a hundred thousand hashes each time.
+[profile.dev.package.sctoolbox-plugins]
+opt-level = 1
+
 # Draws models, pixel by pixel.
 [profile.dev.package.sctoolbox-model]
 opt-level = 3

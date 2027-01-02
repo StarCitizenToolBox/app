@@ -1,10 +1,14 @@
-"""The checks a change has to pass, crate by crate, and what failed in short.
+"""The checks a change has to pass, and what failed in short.
 
     python3 scripts/checks.py clippy [crate..]
     python3 scripts/checks.py test [crate..]
 
-Goes on after a failure. At the end it lists the crates, and of those that
-failed the lines that matter; on GitHub that is also the page of the run.
+Clippy goes crate by crate: each has to build with only the features it asks
+for. The tests are built all at once: one by one, the features of what they
+share differ, and the same crates are built up to five times.
+
+Goes on after a failure. At the end it lists what ran, and of what failed the
+lines that matter; on GitHub that is also the page of the run.
 """
 import json
 import os
@@ -15,11 +19,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FEATURES = {"sctoolbox-plugins": ["--features", "testing"]}
-COMMANDS = {
-    "clippy": lambda crate: ["clippy", "--locked", "-p", crate, "--all-targets", *FEATURES.get(crate, []), "--", "-D", "warnings"],
-    "test": lambda crate: ["test", "--locked", "-p", crate, "--no-fail-fast", *FEATURES.get(crate, [])],
-}
+FEATURES = {"sctoolbox-plugins": ["--features", "sctoolbox-plugins/testing"]}
 LINES = 80
 
 
@@ -45,8 +45,30 @@ def what_failed(output):
     return names, ["\n".join(part).rstrip() for part in parts] or [output[-4000:]]
 
 
-def check(what, crate):
-    command = ["cargo", *COMMANDS[what](crate)]
+def features(crates):
+    return [part for crate in crates for part in FEATURES.get(crate, [])]
+
+
+def programs(output):
+    """`(name, whether it passed, seconds)` of each program with tests."""
+    found, name = [], None
+    for line in output.splitlines():
+        running = re.match(r"\s+Running (?:unittests )?(\S+) \(.*?([^/\\]+)-[0-9a-f]+(?:\.exe)?\)$", line)
+        doc = re.match(r"\s+Doc-tests (\S+)$", line)
+        if running or doc:
+            if name:
+                found.append((name, False, 0))
+            name = f"{running[2]} ({running[1]})".replace("\\", "/") if running else f"{doc[1]} (documentation)"
+        elif name and (result := re.match(r"test result: (\w+)\. (\d+) passed; (\d+) failed; .* finished in ([\d.]+)s$", line)):
+            if result[2] != "0" or result[3] != "0":
+                found.append((name, result[1] == "ok", float(result[4])))
+            name = None
+    # One that ended without a result has crashed.
+    return found + [(name, False, 0)] * bool(name)
+
+
+def run(arguments):
+    command = ["cargo", *arguments]
     print(f"::group::{' '.join(command)}", flush=True)
     began, output = time.monotonic(), []
     with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as run:
@@ -59,14 +81,24 @@ def check(what, crate):
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+    if len(sys.argv) < 2 or sys.argv[1] not in ("clippy", "test"):
         sys.exit(__doc__)
-    what, results = sys.argv[1], []
+    what, chosen, results = sys.argv[1], sys.argv[2:] or crates(), []
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    for crate in sys.argv[2:] or crates():
-        results.append((crate, *check(what, crate)))
-    report = [f"### {what}, {sys.platform}", "", "| Crate | | Seconds |", "|---|---|---|"]
-    report += [f"| {crate} | {'passed' if good else '**failed**'} | {took:.0f} |" for crate, good, took, _ in results]
+    if what == "clippy":
+        for crate in chosen:
+            arguments = ["clippy", "--locked", "-p", crate, "--all-targets", *features([crate]), "--", "-D", "warnings"]
+            results.append((crate, *run(arguments)))
+        rows = [result[:3] for result in results]
+    else:
+        arguments = [*(part for crate in chosen for part in ("-p", crate)), *features(chosen)]
+        built = run(["test", "--locked", "--no-run", *arguments])
+        results, rows = [("build", *built)], [("build", *built[:2])]
+        if built[0]:
+            results.append(("tests", *run(["test", "--locked", "--no-fail-fast", *arguments])))
+            rows += programs(results[-1][-1])
+    report = [f"### {what}, {sys.platform}", "", "| | | Seconds |", "|---|---|---|"]
+    report += [f"| {name} | {'passed' if good else '**failed**'} | {took:.0f} |" for name, good, took in rows]
     for crate, good, _, output in results:
         if good:
             continue

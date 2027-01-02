@@ -98,6 +98,19 @@ class Checks(unittest.TestCase):
         output = "   Compiling a\nerror[E0425]: no `x`\n --> a.rs:1:1\n\nerror: could not compile `a`\n"
         self.assertEqual(checks.what_failed(output), ([], ["error[E0425]: no `x`\n --> a.rs:1:1", "error: could not compile `a`"]))
 
+    def test_each_program_with_tests_is_listed(self):
+        result = "test result: {}. {} passed; {} failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s"
+        output = "\n".join([
+            "     Running unittests src/lib.rs (target/debug/deps/a_b-0123abcd)", result.format("ok", 3, 0),
+            "     Running tests\\big.rs (target\\debug\\deps\\big-0123abcd.exe)", result.format("FAILED", 0, 1),
+            "     Running tests/none.rs (target/debug/deps/none-0123abcd)", result.format("ok", 0, 0),
+            "     Running tests/crash.rs (target/debug/deps/crash-0123abcd)", "running 1 test",
+            "   Doc-tests a_b", result.format("ok", 1, 0),
+        ])
+        self.assertEqual(checks.programs(output), [
+            ("a_b (src/lib.rs)", True, 1.5), ("big (tests/big.rs)", False, 1.5),
+            ("crash (tests/crash.rs)", False, 0), ("a_b (documentation)", True, 1.5)])
+
 
 if __name__ == "__main__":
     unittest.main()

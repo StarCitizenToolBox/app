@@ -16,6 +16,10 @@ env:
   CARGO_TERM_COLOR: never
   CARGO_NET_RETRY: 10
   CARGO_INCREMENTAL: 0
+  # Panics name their line without it; programs are linked faster.
+  CARGO_PROFILE_DEV_DEBUG: 0
+  # Linux has it by itself. Faster than link.exe.
+  CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER: rust-lld
   PYTHONUTF8: 1
 
 jobs:
@@ -71,4 +75,5 @@ jobs:
       # Windows has a screen; here the one before skipped it.
       - name: Web window
         if: ${{ !cancelled() && runner.os == 'Linux' }}
-        run: xvfb-run -a cargo test --locked -p sctoolbox-web-window
+        # As the tests before, or it would be built once more.
+        run: xvfb-run -a cargo test --locked --workspace --features sctoolbox-plugins/testing --test window
