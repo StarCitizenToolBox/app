@@ -27,7 +27,7 @@ impl Progress {
     /// From 0 to 1; `None` before it has begun.
     pub fn share(&self) -> Option<f32> {
         let (done, total) = self.bytes();
-        (total > 0).then(|| (done as f64 / total as f64) as f32)
+        (total > 0).then_some((done as f64 / total as f64) as f32)
     }
 
     /// What is here, and the whole.
