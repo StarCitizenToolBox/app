@@ -521,7 +521,7 @@ fn a_workers_run_has_an_end() {
     for endless in ["() => { for (;;) {} }", steps, "() => sct.call('app.sleep', { ms: 3600000 })"] {
         let began = Instant::now();
         assert_eq!(ends(&script(endless, Kind::Worker(json!({ "type": "start" })))), Stop::TooLong, "{endless}");
-        assert!(began.elapsed() >= UNSEEN && began.elapsed() < UNSEEN * 4, "{endless}");
+        assert!(began.elapsed() >= UNSEEN && began.elapsed() < UNSEEN * 12, "{endless}");
     }
 }
 

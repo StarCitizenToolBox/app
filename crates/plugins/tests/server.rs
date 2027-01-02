@@ -42,7 +42,7 @@ const PAGE: &str = "var __plugin = (() => { let state = {}; let got = ''; let he
             button('forbid', () => sct.call('server.allowActions', { allowed: false })),
             button('trigger', () => sct.call('telemetry.trigger', { action: 'v_lights' })),
             button('send', () => sct.call('server.send', { to: 'all', data: 'from the page' })),
-            button('forget', async () => { heard = 0 }),
+            button('forget', async () => { heard = 0; error = '' }),
             button('post', () => sct.call('plugin.post', { to: 'server', message: 'hello' })),
         ] }) }) } })();";
 
@@ -1351,6 +1351,14 @@ fn a_manifest_says_both_or_neither() {
 fn a_phone_triggers_one_action_for_each_message_if_the_user_lets_it() {
     let bench = bench();
     let page = bench.plugins.page("test", Arc::new(|| {})).unwrap();
+    // First of all: a press counts for some seconds, also for what comes after it.
+    shows(&page, "acts ");
+    press(&page, "allow", false);
+    shows(&page, "| denied |");
+    assert!(bench.app.asked().iter().all(|ask| !ask.contains("phone actions")));
+    press(&page, "forget", false);
+    shows(&page, "|  | acts");
+
     let at = bench.start();
     let (one, other) = (bench.paired("test", at), bench.paired("test", at));
     let (mut phone, mut second) = (socket(at, &one).unwrap(), socket(at, &other).unwrap());
@@ -1363,8 +1371,6 @@ fn a_phone_triggers_one_action_for_each_message_if_the_user_lets_it() {
     assert_eq!(kind(next(&mut phone)), "denied");
     press(&page, "trigger", true);
     shows(&page, "| denied |");
-    press(&page, "allow", false);
-    assert!(bench.app.asked().iter().all(|ask| !ask.contains("phone actions")));
     press(&page, "allow", true);
     until("the app asks", || bench.app.asked().iter().any(|ask| ask == "phone actions of test"));
     assert!(!bench.triggered.load(Ordering::Relaxed));

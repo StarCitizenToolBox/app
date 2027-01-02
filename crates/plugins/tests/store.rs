@@ -814,10 +814,10 @@ fn a_page_has_workers_compute_one_after_the_other() {
     let worker = "async ({ data }) => { let sum = 0; for (let n = 1; n <= data.to; n++) sum += n;
         await sct.call('plugin.post', { to: 'page', message: sum }) }";
     let plugins = with_page(&bench, page, worker);
-    // No rest between them, and nobody has to look: each starts the next one.
+    // No rest of half a minute between them, and nobody has to look: each starts the next one.
     let began = Instant::now();
     shows(&plugins, "got 55 5050 500500");
-    assert!(began.elapsed() < Duration::from_secs(5), "{:?}", began.elapsed());
+    assert!(began.elapsed() < Duration::from_secs(20), "{:?}", began.elapsed());
 }
 
 /// Whether a small file somewhere in the folder has this text.

@@ -25,7 +25,10 @@ impl Desk for User {
     fn ask(&self, _: &str, actions: bool) -> bool {
         *self.asked.lock().unwrap() += 1;
         if self.allows {
-            self.service.turn_on(SECRET).unwrap();
+            // As the app's dialog: turned on once more, it would connect anew.
+            if !self.service.status().enabled {
+                self.service.turn_on(SECRET).unwrap();
+            }
             self.service.allow_actions(actions).unwrap();
         }
         self.allows
