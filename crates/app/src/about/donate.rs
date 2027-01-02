@@ -184,7 +184,6 @@ fn star() -> El {
         .items_center()
         .pt(28.0)
         .child(icon(&icons::FA_GITHUB, 64.0).color(theme::ink()).key("mark"))
-        .child(line(t::donate::star(), BODY, theme::ink()).key("about").mt(32.0))
         .child(button.mt(32.0))
 }
 

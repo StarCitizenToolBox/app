@@ -598,7 +598,6 @@ fn speed_dialog(page: &Page, typed: &LimitTexts) -> Dialog {
         .child(field("download", t::downloads::download_limit(), &typed.download, |app| {
             &mut app.downloads.limits.download
         }))
-        .child(note(t::downloads::upload_note()).mt(12.0))
         .action(save.build(page.k))
 }
 

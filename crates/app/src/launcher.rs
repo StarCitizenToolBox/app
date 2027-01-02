@@ -322,8 +322,8 @@ fn content(app: &Main, page: &mut Page) -> Vec<El> {
     parts.push(buttons.mt(12.0));
     // v3 left nothing to restore.
     let reinstall = launcher.patched && !launcher.restorable;
-    let hint = if reinstall { t::launcher::uninstall_hint() } else { t::launcher::uninstall_here() };
-    parts.push(styled(hint, SMALL_TEXT, theme::muted()).key("hint").mt(16.0));
+    let hint = || styled(t::launcher::uninstall_hint(), SMALL_TEXT, theme::muted()).key("hint").mt(16.0);
+    parts.extend(reinstall.then(hint));
     parts
 }
 
@@ -343,7 +343,7 @@ fn retry(k: &Kit) -> El {
     Action::new("retry", t::common::retry(), again).build(k)
 }
 
-/// What a choice is about, and its control.
+/// What a choice is about, unless its title says it, and its control.
 fn choice(key: &'static str, title: &'static str, about: &'static str, control: El) -> El {
     let text = col()
         .key("text")
@@ -351,7 +351,7 @@ fn choice(key: &'static str, title: &'static str, about: &'static str, control: 
         .min_w(0.0)
         .gap(3.0)
         .child(styled(title, BODY, theme::ink()).key("title"))
-        .child(styled(about, SMALL_TEXT, theme::muted()).key("about"));
+        .children((!about.is_empty()).then(|| styled(about, SMALL_TEXT, theme::muted()).key("about")));
     row_card(key).w_full().padding(12.0).mb(12.0).gap(12.0).radius(12.0).child(text).child(control)
 }
 
@@ -368,7 +368,7 @@ fn language(app: &Main, page: &mut Page, current: Language) -> El {
         Some(130.0),
         |app: &mut Main, id, _| app.launcher.options.language = Language::from_id(id),
     );
-    choice("language", t::launcher::language_title(), t::launcher::language_about(), select)
+    choice("language", t::launcher::language_title(), "", select)
 }
 
 fn extras_button(open: bool) -> El {

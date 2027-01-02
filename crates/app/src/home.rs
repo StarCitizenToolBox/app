@@ -200,7 +200,7 @@ fn left(app: &Main, page: &mut Page) -> El {
             .min_w(0.0)
             .gap(4.0)
             .child(row().key("head").center_y().child(mark.key("mark")).child(line(title, BODY, theme::ink())))
-            .child(line(about, SMALL, theme::muted()).key("about"));
+            .children((!about.is_empty()).then(|| line(about, SMALL, theme::muted()).key("about")));
         let card = press_card(row_card(key), title, move |app: &mut Main, tx| {
             let counted = match key {
                 "rsi" => "webLocalization_rsi",
@@ -252,7 +252,7 @@ fn left(app: &Main, page: &mut Page) -> El {
         .gap(12.0)
         .radius(RADIUS)
         .fill(theme::white(0.03))
-        .child(site("rsi", rsi, t::home::site_rsi(), t::home::site_rsi_about(), "https://robertsspaceindustries.com"))
+        .child(site("rsi", rsi, t::home::site_rsi(), "", "https://robertsspaceindustries.com"))
         .child(site("uex", uex, "UEX", t::home::site_uex_about(), "https://uexcorp.space/?set_lang=zh_CN"))
         .child(site("dps", dps, t::home::site_dps(), t::home::site_dps_about(), "https://www.erkul.games"))
         .child(line(t::home::browser_extensions(), BODY, theme::ink()).key("browsers-label"))

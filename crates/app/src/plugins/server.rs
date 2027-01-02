@@ -183,7 +183,7 @@ fn pair(page: &mut Page, id: &str, server: &ServerItem, code: &Code) -> Dialog {
             .py(20.0)
             .child(icon(picture, 44.0).color(color))
             .child(styled(title, theme::SUBTITLE, theme::ink()).key("title"))
-            .child(note(about).key("about").max_w(420.0))
+            .children((!about.is_empty()).then(|| note(about).key("about").max_w(420.0)))
     };
     let dialog = Dialog::new("server-pair", t::server::add(), WIDTH);
     match state {
@@ -198,7 +198,7 @@ fn pair(page: &mut Page, id: &str, server: &ServerItem, code: &Code) -> Dialog {
             dialog.child(said).action(end(t::server::done()).primary().build(page.k))
         }
         PairState::Expired => {
-            let said = said(&icons::CLOCK, theme::muted(), t::server::expired().into(), t::server::expired_about());
+            let said = said(&icons::CLOCK, theme::muted(), t::server::expired().into(), "");
             dialog.child(said).action(again).action(end(t::common::close()).build(page.k))
         }
         PairState::Guessed => {

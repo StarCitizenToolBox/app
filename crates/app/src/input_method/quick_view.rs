@@ -95,11 +95,10 @@ fn settings(app: &Main, page: &mut Page) -> Dialog {
     });
     let about = |text| Some(note(text));
     Dialog::new("quick-settings-dialog", t::quick_input::title(), 640.0)
-        .child(note(t::quick_input::about()).key("about"))
         .children(problem)
         .child(row().key("usage").w_full().mt(12.0).mb(10.0).child(usage.w_full()))
         .child(item("hotkey-item", t::quick_input::hotkey(), Some(rules), keys.build(k)))
-        .child(item("game-item", t::quick_input::game_only(), about(t::quick_input::game_only_about()), game_only))
+        .child(item("game-item", t::quick_input::game_only(), None, game_only))
         .child(item("send-item", t::quick_input::send(), about(t::quick_input::send_about()), send))
         .child(item("chat-item", t::quick_input::chat(), about(t::quick_input::chat_about()), chat))
         .child(item("position-item", t::quick_input::position(), None, reset.build(k)))

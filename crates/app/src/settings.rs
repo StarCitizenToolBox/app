@@ -44,7 +44,7 @@ pub fn page(app: &Main, page: &mut Page) -> El {
         "background-row",
         &icons::PHOTO2,
         t::settings::moving_background(),
-        t::settings::moving_background_about(),
+        "",
         !config.still_background,
         |config| config.still_background = !config.still_background,
     );
@@ -66,8 +66,8 @@ pub fn page(app: &Main, page: &mut Page) -> El {
     );
     // The demo shows all rows.
     let shortcut = (cfg!(windows) || app.handle.is_none()).then(|| {
-        let (title, about) = (t::settings::shortcut(), t::settings::shortcut_about());
-        pressed(setting("shortcut-row", &icons::LINK, title, about, el()), title, |app, tx| app.make_shortcut(tx))
+        let title = t::settings::shortcut();
+        pressed(setting("shortcut-row", &icons::LINK, title, "", el()), title, |app, tx| app.make_shortcut(tx))
     });
     let status = app.telemetry();
     let (title, flip) = (t::telemetry::setting(), |app: &mut Main| app.switch_telemetry());
@@ -99,7 +99,7 @@ pub fn page(app: &Main, page: &mut Page) -> El {
         app.asks_to_clear = true;
     });
     let log = t::settings::log();
-    let log = pressed(setting("log-row", &icons::DOCUMENT_SET, log, t::settings::log_about(), el()), log, |_, tx| {
+    let log = pressed(setting("log-row", &icons::DOCUMENT_SET, log, "", el()), log, |_, tx| {
         let Some(path) = log::path() else { return };
         if let Err(error) = tx.reveal_path(&path) {
             tracing::warn!(?error, "log not shown");
@@ -141,7 +141,7 @@ pub fn page(app: &Main, page: &mut Page) -> El {
     });
     let wine = cfg!(not(windows)).then(|| wine::rows(app, page.k, &config.wine));
     let title = |key: &str, title| line(title, theme::style(24.0, 34.0), theme::ink()).key(key.to_owned());
-    let (about, name) = (t::settings::language_about(), t::common::language());
+    let name = t::common::language();
     col()
         .scroll(ScrollSpec::default())
         .px(16.0)
@@ -150,7 +150,7 @@ pub fn page(app: &Main, page: &mut Page) -> El {
         .gap(12.0)
         .child(title("general", t::settings::general()))
         .children(failed)
-        .child(setting("language-row", &icons::FA_LANGUAGE, name, about, language.mr(12.0)))
+        .child(setting("language-row", &icons::FA_LANGUAGE, name, "", language.mr(12.0)))
         .child(moving)
         .children(shortcut)
         .child(dns)
@@ -234,7 +234,7 @@ pub fn choose_game_folder(_: &mut Main, tx: &mut Tx) {
     });
 }
 
-/// One card: what it is, what it does, and the control.
+/// One card: what it is, what it does unless that is said already, and the control.
 pub fn setting(
     key: &'static str,
     glyph: &'static Icon,
@@ -242,13 +242,14 @@ pub fn setting(
     about: impl Into<String>,
     control: El,
 ) -> El {
+    let about = about.into();
     let text = col()
         .key("text")
         .grow(1.0)
         .min_w(0.0)
         .gap(3.0)
         .child(styled(title, BODY, theme::ink()).key("title"))
-        .child(styled(about, SMALL, theme::muted()).key("about"));
+        .children((!about.is_empty()).then(|| styled(about, SMALL, theme::muted()).key("about")));
     row_card(key)
         .w_full()
         .min_h(79.0)

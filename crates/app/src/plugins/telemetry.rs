@@ -100,12 +100,12 @@ pub fn ask(app: &Main, page: &mut Page, here: Option<&str>) {
         return;
     }
     let status = app.telemetry();
+    // The title says it all where no plugin asks.
     let who = match id.and_then(|id| app.plugins.item(id)) {
-        Some(item) if question.phones => t::telemetry::phones_ask(pins::name(item), declared(item)),
-        Some(item) if question.actions => t::telemetry::actions_ask(pins::name(item), declared(item)),
-        Some(item) => t::telemetry::asks(pins::name(item)),
-        None if question.actions => t::telemetry::actions_about().into(),
-        None => t::telemetry::about().into(),
+        Some(item) if question.phones => Some(t::telemetry::phones_ask(pins::name(item), declared(item))),
+        Some(item) if question.actions => Some(t::telemetry::actions_ask(pins::name(item), declared(item))),
+        Some(item) => Some(t::telemetry::asks(pins::name(item))),
+        None => question.actions.then(|| t::telemetry::actions_about().into()),
     };
     let point = |key: &'static str, glyph, text: &'static str| {
         let glyph = rune::icon(glyph, 18.0).color(sctoolbox_ui::theme::accent());
@@ -158,7 +158,7 @@ pub fn ask(app: &Main, page: &mut Page, here: Option<&str>) {
         .key("telemetry")
         .w_full()
         .gap(14.0)
-        .child(body(who).key("who"))
+        .children(who.map(|who| body(who).key("who")))
         .children(acts)
         .children(reads)
         .children(secret)

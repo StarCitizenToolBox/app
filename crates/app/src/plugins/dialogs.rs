@@ -344,12 +344,12 @@ fn remove(page: &Page, item: &Item) -> Dialog {
 fn missing(app: &Main, page: &Page, id: &str, way: super::Way) -> Option<Dialog> {
     let spot = pins::spot(&app.plugins, id)?;
     let off = app.plugins.item(id).is_some();
-    let (title, text, label) = if off {
-        (t::plugins::ask_turn_on(&spot.name), t::plugins::turn_on_about(), t::plugins::enable())
+    let (title, label) = if off {
+        (t::plugins::ask_turn_on(&spot.name), t::plugins::enable())
     } else {
-        (t::plugins::ask_install(&spot.name), t::plugins::missing_about(), t::plugins::get())
+        (t::plugins::ask_install(&spot.name), t::plugins::get())
     };
-    let content = pins::about(pins::large_picture(&app.plugins, id), spot.about, text);
+    let content = pins::about(pins::large_picture(&app.plugins, id), spot.about);
     let id = id.to_string();
     let yes = Action::new("confirm", label, move |app: &mut Main, _: &mut Tx| {
         close(app);

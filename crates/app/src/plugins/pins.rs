@@ -14,7 +14,7 @@ use sctoolbox_plugins::store::Item;
 use sctoolbox_ui::i18n::{self, t};
 use sctoolbox_ui::icons;
 use sctoolbox_ui::theme;
-use sctoolbox_ui::widgets::{Action, Dialog, body, note, rule};
+use sctoolbox_ui::widgets::{Action, Dialog, body, rule};
 
 pub fn name(item: &Item) -> String {
     let manifest = item.package.as_ref().map(|package| &package.manifest);
@@ -145,16 +145,10 @@ pub fn large_picture(plugins: &Plugins, id: &str) -> El {
     package.map(|package| plugins.covers.of(package)).unwrap_or_default().icon(glyph, 48.0)
 }
 
-/// The picture of a plugin beside what it does and what is asked.
-pub fn about(picture: El, first: impl Into<String>, second: impl Into<String>) -> El {
-    let texts = col()
-        .key("texts")
-        .grow(1.0)
-        .min_w(0.0)
-        .gap(4.0)
-        .child(body(first).key("about"))
-        .child(note(second).key("later"));
-    row().key("plugin").w_full().center_y().gap(16.0).child(picture).child(texts)
+/// The picture of a plugin beside what it does or what is asked.
+pub fn about(picture: El, text: impl Into<String>) -> El {
+    let text = body(text).key("about").grow(1.0).min_w(0.0);
+    row().key("plugin").w_full().center_y().gap(16.0).child(picture).child(text)
 }
 
 /// A plugin asked for a place in the navigation. The question is in the
@@ -164,7 +158,7 @@ pub fn ask(app: &Main, page: &mut Page, here: Option<&str>) {
     let windowed = app.plugins.open.get(id).is_some_and(|open| open.form() == Form::Window);
     let Some(item) = app.plugins.item(id).filter(|_| here == windowed.then_some(&**id)) else { return };
     let name = name(item);
-    let content = about(large_picture(&app.plugins, id), t::plugins::ask_pin_about(), t::plugins::ask_pin_later());
+    let content = about(large_picture(&app.plugins, id), t::plugins::ask_pin_about());
     let yes = Action::new("pin-yes", t::plugins::pin_it(), |app: &mut Main, _: &mut Tx| app.answer_pin()).primary();
     let no = Action::new("pin-no", t::plugins::not_now(), |app: &mut Main, _: &mut Tx| app.plugins.dialog = None);
     let dialog = Dialog::new("plugin-pin", t::plugins::ask_pin(&name), 460.0).child(content);
