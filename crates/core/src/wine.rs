@@ -466,12 +466,17 @@ mod tests {
         let steam = text(Path::new("/s/steamapps/compatdata/3000000000/pfx"));
         assert_eq!(steam.as_deref(), Some("steam steam://rungameid/12884901888033554432"));
 
-        // The player's own command, on the processors that are left to it.
+        // The player's own command, on the processors that are left to it: one
+        // that the test may use itself, which in a container isn't always 0.
+        let status = std::fs::read_to_string("/proc/self/status").unwrap();
+        let allowed = status.lines().find_map(|line| line.strip_prefix("Cpus_allowed_list:")).unwrap();
+        let processor: u32 = allowed.trim().split([',', '-']).next().unwrap().parse().unwrap();
+        let mask = 1_u64 << processor;
         let done = dir.path().join("done");
         let command = format!(" taskset -p $$ > '{}' ", done.display());
         let start = Start::find(&Wine { launch: Some(command.clone()), ..Wine::default() }, None, None).unwrap();
         assert_eq!(start.text(), command.trim());
-        start.run(Some(1)).unwrap();
+        start.run(Some(mask)).unwrap();
         let wrote = || std::fs::read_to_string(&done).unwrap_or_default();
         for _ in 0..100 {
             if wrote().ends_with('\n') {
@@ -479,7 +484,7 @@ mod tests {
             }
             std::thread::sleep(std::time::Duration::from_millis(20));
         }
-        assert!(wrote().trim_end().ends_with('1'), "{}", wrote());
+        assert_eq!(wrote().split_whitespace().last(), Some(format!("{mask:x}").as_str()), "{}", wrote());
     }
 
     /// Only looks: `cargo test -p sctoolbox-core --lib -- --ignored --nocapture this_computer`.
