@@ -13,6 +13,7 @@ The Flutter app (v3) is in the branch `legacy`. Read it there to see how somethi
 - `vendor/` holds other projects' code. What we changed in it is in each README.
 - Commit messages are `action(module): message`, such as `fix(downloads): keep a paused one paused`; names of workflows, jobs and steps are in English.
 - `docs/v4/`: pictures of v3 to compare with (`baseline/`), `plugins.md`, `elevation.md`, `linux.md`, and `release.md` for how a version is published.
+- Documents are in English, each with a Chinese `<name>_zh.md` beside it; change both together. Copy is short and professional, without "you" / "你": see `crates/ui/locales`.
 
 On NixOS run these inside `nix develop`:
 
@@ -22,7 +23,7 @@ cargo run -p sctoolbox -- --snap page.png --scene home --settle   # a page with 
 cargo fmt --check
 python3 scripts/checks.py clippy    # crate by crate, as in the CI; or name some
 python3 scripts/checks.py test
-python3 scripts/notices.py          # after a change of dependencies
+python3 scripts/notices.py --check  # after a change of dependencies: a licence text for each
 ```
 
 `.github/workflows/checks.yml` runs the same on Linux and Windows.

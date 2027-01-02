@@ -1,17 +1,17 @@
-# v3 界面基准图
+# Baseline pictures of v3
 
-旧版 Flutter 界面填充 `demo/` 演示数据后的截图（1280×810），作为 v4 的视觉对照。
+English | [中文](README_zh.md)
 
-制作它们的代码随 v3 一起移出了主分支。
+Pages of the Flutter app with the demo data of `demo/` (1280×810), for comparison with v4. The code that made them is not in the main branch.
 
-v4 用同一份演示数据截图：
+The same page in v4:
 
 ```bash
 cargo run -p sctoolbox -- --snap home.png --scene home --settle --scale 1 --size 1280x810
 ```
 
-看图时注意，以下是 v3 或测试环境本身的问题，v4 不需要照搬：
+Not to be reproduced in v4:
 
-- `home.png` 服务器状态一行在中文下溢出 14 像素（黄黑条纹），v3 正式版也如此。
-- `p4k_browse_text.png`、`dcb_*.png` 里代码编辑区的文字是方块：编辑器没有指定字体，测试环境只有占位字体。
-- `tools.png` 里除 P4K / DCB 查看器以外的功能，以及导航、诊断、性能优化、按键绑定，在 v4 中由插件提供。
+- `home.png`: the server status overflows by 14 pixels in Chinese (yellow and black stripes), a fault of v3.
+- `p4k_browse_text.png`, `dcb_*.png`: text in the code editor appears as boxes because the test environment has only a placeholder font.
+- `tools.png`: in v4, plugins provide these features, as well as navigation, diagnosis, performance and keybindings.

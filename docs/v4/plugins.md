@@ -1,253 +1,258 @@
-# v4 的插件
+# Plugins
 
-作者文档在插件仓库的 `docs/`；这里只写盒子这一侧的规则。签名文件的格式见 `crates/plugins/src/signing.rs`。
+English | [中文](plugins_zh.md)
 
-## 两类插件
+Rules for the plugin host. Author documentation: [`StarCitizenToolBox/plugins`](https://github.com/StarCitizenToolBox/plugins). Files marked "(plugins)" are in that repository.
 
-两类插件用同样的接口、同样的包格式和签名，只是来源和入口不同。
+## Plugin types
 
-| | 预装插件 | 可下载插件 |
+Both types share the interface, package format and signatures.
+
+| | Preinstalled | Downloadable |
 |---|---|---|
-| 来源 | 随安装包分发，之后也可从仓库更新 | 插件中心安装 |
-| 默认入口 | 已安装列表；清单声明 `places: ["home"]` 时首页也有卡片 | 已安装列表 |
-| 左侧导航 | 清单声明 `places: ["tabs"]` 时默认就在，用户可以移除；其余由用户添加 | 用户可以添加 |
-| 权限 | 视为随盒子一起同意；之后的更新若要更多权限，仍会询问 | 安装时列出并同意 |
-| 停用、卸载 | 可以；首页卡片和左侧入口保留并置灰，点击后询问是否启用或安装。重新安装不需要网络，盒子更新时不会自己装回来 | 可以；卸载后左侧入口一并移除 |
+| Source | Comes with the app; later updates from the repository | Installed from the Plugins page |
+| Default entry | Installed list; with `places: ["home"]` also a card on the home page | Installed list |
+| Navigation | With `places: ["tabs"]` from the start, removable; others are added by the user | Added by the user |
+| Permissions | Agreed to with the app; an update that needs more asks | Listed and agreed to on installation |
+| Turning off, removing | Possible. Home card and navigation entry stay greyed out and offer to turn on or install again, without a network. An update of the app does not bring a removed one back | Possible. Removing also removes the navigation entry |
 
-`places` 只对预装插件有效，可下载插件写了也没有作用。
+`places` has no effect in downloadable plugins.
 
-## 预装插件怎样加载
+## Loading preinstalled plugins
 
-- 安装包把 `.sctplug` 放在程序旁的 `plugins/`（Linux 也可以是 `../share/sctoolbox/plugins/`）。目录可以是只读的，包不会被复制或解开。
-- 每次启动都校验签名，与下载的包一样。
-- 安装包里的和用户更新过的，取版本较新的一个；更新过的包损坏或不兼容时，退回安装包里的。
-- 名单在仓库根目录的 `preinstalled.json`，写明版本和 SHA-512。构建安装包前运行插件仓库的 `node scripts/bundle.mjs --list <盒子>/preinstalled.json --to <目录>`；加 `--update` 改用最新正式版。只支持某个系统的插件，只放进那个系统的安装包。打包测试版盒子时用 `--beta`：取最新的测试版插件，不看名单里的版本。
-- 开发时把 `SCTOOLBOX_BUNDLED` 指向插件仓库的 `dist/`，可以直接使用没有签名的目录。只在调试构建中有效。
+- The `.sctplug` files are in `plugins/` beside the program, on Linux also in `../share/sctoolbox/plugins/`. The folder may be read-only; packages are neither copied nor unpacked.
+- Signatures are checked at every start, as for downloaded packages.
+- The newer of the bundled and the updated version is used. If the updated package is damaged or incompatible, the bundled one is used.
+- `preinstalled.json` in the root lists them with version and SHA-512. Before packaging, run `node scripts/bundle.mjs --list <app>/preinstalled.json --to <folder>` (plugins):
+  - `--update` takes the newest stable versions and writes them into the list;
+  - `--beta`, for a beta of the app, takes the newest beta versions and ignores the versions in the list.
+- A plugin for one system only goes into that system's package.
+- For development, `SCTOOLBOX_BUNDLED` may point to `dist/` (plugins), also with unsigned folders. Debug builds only.
 
-## 测试版盒子
+## Beta builds
 
-- 构建默认就是测试版：所有插件只跟随测试频道，界面不显示频道选择。不会改动用户以前选过的频道，正式版会继续使用它。
-- 只有用 `--features stable` 构建的正式版，或用 `--stable` 启动的测试版，才使用正式频道并允许切换。见 `crates/app/src/edition.rs`。
+- Builds are betas by default: all plugins follow the beta channel, and the choice of channel is hidden. A channel chosen earlier is kept for final versions.
+- Only a final version (`--features stable`) or a beta started with `--stable` uses the stable channel and allows switching. See `crates/app/src/edition.rs`.
 
-## 开源与闭源
+## Open and closed source
 
-清单的 `source` 是 `open`（默认）或 `closed`，随包签名。规则和交付方式见插件仓库的 `.agents/skills/sctoolbox-plugin/references/closed.md`。
+`source` in the manifest is `open` (default) or `closed`, and is signed with the package. Delivery: `.agents/skills/sctoolbox-plugin/references/closed.md` (plugins).
 
-- 开源插件由 CI 从源码构建。JS 插件必须开源；清单里只要有一个脚本不是 `.wasm`，盒子就会拒绝 `closed`。
-- 闭源插件由作者交付 `.wasm`，CI 只检查模块的导入、大小和 SHA-256，再用同样的流程签名。
-- 闭源必须在清单的 `closedReason` 里用五种语言写明理由，盒子和插件仓库的检查都会拒绝缺少理由的清单。弹窗和插件设置把它显示为“作者的理由”。作者还要先通过 IM 联系维护者获得豁免，PR 检查只提醒，不强制。
-- 安装闭源插件时，弹窗顶部显示警告，勾选“我知道闭源代码没有经过审核”后才能安装。一次安装多个时，闭源插件排在最前，警告写明是哪几个，只需勾选一次。从开源改为闭源的更新也会询问；已经是闭源的更新不再单独询问。
-- 插件列表、安装页的卡片带“闭源”标记，插件设置里也有说明。开源插件在安装弹窗和设置里有“查看源代码”，指向构建它的那次提交。
-- 开发者模式中的本地插件只显示标记，不要求勾选。
-- 闭源插件不能预装：预装插件不经过安装弹窗，`bundle.mjs` 会拒绝。
+- Open source plugins are built from source by the CI. JavaScript plugins must be open: `closed` is refused if any script is not `.wasm`.
+- For closed ones the author delivers `.wasm`. The CI checks only imports, size and SHA-256, then signs as usual.
+- `closedReason` must give the reason in all five languages, otherwise the manifest is refused. It is shown as the author's reason. Authors also need an exemption from a maintainer; the PR check issues a reminder only.
+- Installation shows a warning that must be confirmed with a checkbox. In a batch, closed plugins are listed first and by name, with one checkbox for all. An update from open to closed requires the same; updates of closed plugins do not.
+- Cards, and the plugin's settings, mark closed source. Open plugins link to the source at the commit they were built from.
+- Local plugins in developer mode show the mark only.
+- Closed plugins cannot be preinstalled: preinstalled ones skip the dialog. `bundle.mjs` refuses them.
 
-## 首次选择插件
+## Plugin selection on first use
 
-- 首次使用（包括从 v3 升级）时，引导页选完启动器和游戏目录后，下一步是“选择插件”。之后从首页再打开引导页，只有目录那一步。
-- 自带的和仓库里的正式版插件都列出来。已安装的默认勾选，其余不勾选。离线时只能选自带的，可以重试。卡片与安装页一样有截图和彩色图标：自带的来自包内，其余按索引从该版本的 Release 下载，不需要先下载插件包。
-- 点“下一步”后统一处理：取消勾选的卸载，勾选的安装或更新。下载完成后，一个窗口列出每个插件需要的权限，同意后才安装；其中有闭源插件时要先勾选确认。自带插件不再询问。
-- 有插件没处理成功时留在这一页，可以重试，或取消勾选后继续。
+- On first use, including an upgrade from v3, the guide has two steps: launcher and game folders, then plugins. Opened from the home page, it has the folder step only.
+- Bundled plugins and those of the repository are listed; installed ones are selected. Offline, only bundled ones are available, with a retry.
+- "Next" removes deselected plugins and installs or updates selected ones. After the download, one dialog lists the permissions of each plugin. Bundled plugins need no consent.
+- After a failure the step stays open for a retry or a changed selection.
 
-## 插件列表
+## Plugin list
 
-- 卡片大小一致：页面截图、彩色图标和名称、版本和按钮；安装页多一段简介。1280 宽时一排三个，窗口更宽时自动加列。
-- 图标和截图来自包里的 `store/icon.svg`（或 `.png`）和 `store/screenshot.jpg`（或 `.png`，16:9，至少 1280×720）。插件仓库的检查要求每个插件都有。包内的用于已安装和自带的插件，离线也能显示。同样的图片也放在该版本的 Release 里，安装页和引导页按索引下载并缓存在 `plugins/pictures/`，显示列表不需要下载插件包。左侧导航和首页仍用清单里的单色 `icon`。
-- 点击整张卡片即启动，不另设启动按钮。停用的显示“启用”按钮，卡片不可点击；不能运行的也不可点击，截图下缘说明原因。
-- 其余操作（添加到左侧、设置、更新、停用、卸载）在“⋯”菜单里。需要用户处理的情况（新权限、手机访问或叠加层已开启、后台任务停止、有更新）显示在截图下缘，每次只显示最紧急的一项，附带对应按钮。
-- “安装插件”打开独立页面，列出仓库里的插件；已卸载的预装插件排在最前，离线也能装回。
-- 页面标题旁的“⋯”菜单可以刷新：重新读取开发中的插件，并检查更新。
+- Cards have one size: screenshot, coloured icon, name, version, button; the install page adds a description. Three in a row at a width of 1280, more in wider windows.
+- Pictures are `store/icon.svg` (or `.png`) and `store/screenshot.jpg` (or `.png`, 16:9, at least 1280×720) in the package. Both are required. Copies are in the version's release, so the install page and the guide need no package; they are cached in `plugins/pictures/`. Navigation and home page use the single-colour `icon` of the manifest.
+- A click on the card opens the plugin. One that is turned off or cannot run is not clickable; the lower edge of the screenshot gives the reason.
+- Other actions are in the "⋯" menu. New permissions, active phone access or overlay, a stopped background task and updates are shown on the screenshot's lower edge with a button, the most urgent only.
+- The install page puts removed preinstalled plugins first; they can be restored offline.
+- "Refresh" in the page's "⋯" menu reads plugins in development again and checks for updates.
 
-## 页面标题与关闭
+## Page titles and closing
 
-- 弹窗和全屏页的标题左侧是返回箭头，由盒子绘制。× 只用于窗口右上角的三个按钮之一，插件页面里不使用。
-- 插件自己的 `<dialog>` 没有 `actions` 时，盒子会在标题左侧补上返回箭头。提示条用文字“关闭”。
-- 全屏页没有默认边距，由插件自己留（性能优化用的是上下 16、左右 24）。
+- Dialogs and full pages have a back arrow left of the title, drawn by the app. × belongs to the window's title bar only, never to a plugin's page.
+- A plugin's `<dialog>` without `actions` gets a back arrow as well. Toasts use the word "Close".
+- Full pages have no margin of their own; the plugin sets it (Performance uses 16 vertically, 24 horizontally).
 
-## 开发中的插件
+## Plugins in development
 
-- 在设置中打开开发者模式后，盒子从固定目录读取没有签名的插件，每个插件一个子目录：Windows 为 `%APPDATA%\SCToolBox\plugins\dev`，Linux 为 `~/.local/share/sctoolbox/plugins/dev`（或 `$XDG_DATA_HOME`）。没有其他加载方式。
-- 插件仓库的 `npm run dev -- <插件>` 会构建到这个目录并持续监视；改动后在插件页点刷新。正在打开的页面会随之重新启动。
-- 首次使用，以及清单要求更多权限时，需要先同意。对开发版的同意单独记录，不影响正式安装的同一个插件。
-- 与已安装的插件 `id` 相同时，由开发版代替；移走目录或关闭开发者模式后恢复。
-- 读不懂的目录也会列出，并写明原因。
+- Developer mode, in the settings, loads unsigned plugins from a fixed folder, one subfolder each: `%APPDATA%\SCToolBox\plugins\dev` on Windows, `~/.local/share/sctoolbox/plugins/dev` (or below `$XDG_DATA_HOME`) on Linux.
+- `npm run dev -- <plugin>` (plugins) builds into that folder and watches for changes. Refresh the plugins page to load them; open pages restart.
+- The first use, and every request for more permissions, needs consent, kept apart from that for the installed version.
+- It replaces an installed plugin with the same `id` until the folder is gone or developer mode is off.
+- Unreadable folders are listed with the reason.
 
-## 左侧导航
+## Navigation
 
-- 插件入口在分割线下方，可以拖动排序，右键移除。
-- 插件可以调用 `shell.askToPin()` 申请，只能在用户刚点击之后，由盒子弹窗询问。用户拒绝后，本次运行内不再询问。
-- 从左侧打开的全屏插件显示在导航旁边；弹窗和独立窗口不变。
+- Plugin entries are below the divider. Drag to reorder, right-click to remove.
+- `shell.askToPin()` opens a dialog of the app and is accepted only right after a press. After a refusal it is ignored until the next start.
+- Full pages opened from the navigation are shown beside it.
 
-## 运行时间
+## Running time
 
-每个脚本（页面、后台任务、叠加层、手机页面的服务）都有自己的线程和沙箱，盒子的界面不会被它们卡住。
+Each script (page, background task, overlay, phone server) has its own thread and sandbox, and cannot block the app's window.
 
-| 脚本 | 可以运行多久 | 一次可以计算多久 |
+| Script | May run | May compute at once |
 |---|---|---|
-| 页面，在前台 | 不限 | 不限。超过 1 秒时页面下方提示“插件正在计算…”，可以停止 |
-| 页面，离开后 | 最多再运行 30 分钟，之后暂停，回到页面时继续；30 分钟时仍在计算的直接停止 | 不限 |
-| 后台任务 | 每次最多 30 分钟 | 不限，线程优先级低于游戏 |
-| 叠加层、手机页面的服务 | 与开启时间相同 | 每轮 2 秒，平均不超过一半时间 |
+| Page in front | No limit | No limit. After 1 second a notice with a stop button appears |
+| Page that was left | 30 more minutes, then paused until the user returns; ended if still computing | No limit |
+| Background task | 30 minutes per run | No limit, at a lower priority than the game |
+| Overlay, phone server | While turned on | 2 seconds per turn, half the time on average |
 
-- “离开”指切换到别的页面或关闭。独立窗口开着就算在前台，被遮住或最小化时也一样。
-- 关闭页面时，如果插件没有未完成的事，立即结束并释放内存；否则继续做完，插件列表显示“页面已关闭，仍在后台运行”，可以停止。这期间再打开，回到的是同一个页面。停用、卸载和退出盒子时立即结束。
-- 页面自己计算时不响应操作，所以密集计算应交给后台任务：`runWorker(id, data)`。多次请求依次执行，最多排队 32 个；插件主动请求的不受两次运行之间 30 秒间隔的限制。
-- 每个脚本的内存上限是 64 MB。后台任务连续失败 3 次后不再自动运行。
-- `game-log-changed` 由盒子每 2 秒查看一次各安装目录的 `Game.log` 得出。
-- 为了能随时停止 JavaScript，引擎用的是 `vendor/psychoscript` 里改过的版本，改动见其中的 README。
+- "Left" means another page or closed. An open window counts as in front, also when covered or minimized.
+- A closed page ends at once if nothing is pending. Otherwise it finishes its work; the list shows it as running, with a stop button. Reopening returns to the same page. Turning off, removing, and quitting the app end it immediately.
+- A page does not respond while it computes: heavy work belongs in `runWorker(id, data)`. Requests run in order, with at most 32 queued, and are exempt from the minimum of 30 seconds between runs.
+- Memory limit: 64 MB per script. A background task that fails 3 times in a row no longer starts by itself.
+- `game-log-changed` comes from a check of each installation's `Game.log` every 2 seconds.
+- To stop JavaScript at any time, the engine in `vendor/psychoscript` is modified; see its README.
 
-## 像素画布
+## Pixel canvas
 
-插件可以自己计算画面的每个像素（`createBitmap` / `create_bitmap`），用来做小游戏和模拟。像素从脚本线程直接交给显卡，不经过页面重绘；放大由显卡完成，画布上的其他图形照常叠在上面。代码在 `crates/plugins/src/canvas.rs` 的 `Live` 和 `crates/app/src/plugins/picture.rs`。没有 WebGL 和 WebGPU。
+With `createBitmap` / `create_bitmap` a plugin computes every pixel itself, for small games and simulations. Pixels go from the script's thread to the graphics card without redrawing the page; the card scales them, and other shapes are drawn on top. Code: `Live` in `crates/plugins/src/canvas.rs`, and `crates/app/src/plugins/picture.rs`. WebGL and WebGPU are not supported.
 
-## 插件包的大小
+## Packages
 
-签名后的包最大 100 MB，模块没有单独的上限。大包在启动、内存和下载上都不应有额外代价：
+A signed package is limited to 100 MB; modules have no separate limit.
 
-- 包内是普通的 tar，每个文件单独压缩，超过 1 MB 的按 1 MB 分块，所以可以只读需要的部分。格式见 `crates/plugins/src/package.rs`，打包端是插件仓库的 `scripts/archive.mjs`，两边必须一致。
-- 加载时从头到尾读一遍，校验签名和哈希，同时记下每 256 KB 的 SHA-256。之后内存里只有清单、翻译和各文件的位置。用到某个文件时再从磁盘读，并与记下的哈希核对；文件被改过就读取失败。代码在 `checked.rs`。
-- 包不会解开到磁盘。开发目录没有签名，仍整个读入内存。
-- 限制：最多 5,000 个文件，解压后合计 400 MB，清单和翻译合计 8 MB。索引和商店图片各 10 MB。
-- `Package::asset` 会读磁盘和解压，不能在界面线程调用。大文件用 `asset_reader`，一次只占 1 MB。图标用 `drawing`。
-- 下载直接写入 `plugins/packages/<id>-<n>.part`（`download.rs`）：没有总时长限制，30 秒没有数据才算断开，断开后用 Range 从断点继续。连续 5 次没有进展才放弃，用户可以随时取消。下载完先核对哈希和签名，再改名；没装上的会删除，上次退出时留下的在启动时删除。
-- 大模块的读取和编译在脚本自己的线程上，不计入任何计算限制，页面显示加载中。编译结果保留最近 4 个，合计不超过 64 MB。
-- 脚本用 `assets.bytes`、`assets.text`、`assets.json`、`assets.size` 读自己的 `assets/`，不需要能力。盒子每次最多给 1 MB，由 SDK 拼接。
+- Signature: ML-DSA-87 and SLH-DSA-SHA2-256s, both required. Format: `crates/plugins/src/signing.rs`.
+- Content: a plain tar with each file compressed by itself, above 1 MB in blocks of 1 MB, so parts can be read alone. Format: `crates/plugins/src/package.rs`; the writer `scripts/archive.mjs` (plugins) must match it.
+- Loading reads the package once, checks signature and hash, and notes the SHA-256 of every 256 KB. Memory then holds only manifest, texts and file positions. Files are read from disk when needed and checked against those hashes; a changed file fails. Code: `checked.rs`.
+- Nothing is unpacked to disk. Folders in development are unsigned and read into memory whole.
+- Limits: 5,000 files, 400 MB unpacked, 8 MB for manifest and texts together; 10 MB each for the index and a store picture.
+- `Package::asset` reads and unpacks: never call it on the window's thread. Use `asset_reader` for large files (1 MB at a time) and `drawing` for icons.
+- Downloads go to `plugins/packages/<id>-<n>.part` (`download.rs`). There is no overall time limit; 30 seconds without data count as a broken connection, and the next try continues by Range. After 5 tries in a row without progress it fails. The file is renamed only after hash and signature hold. Leftovers are deleted at the next start at the latest.
+- Modules are read and compiled on the script's thread, outside the computing limits. The last 4 compiled ones are kept, 64 MB at most.
+- Scripts read their own `assets/` with `assets.bytes`, `assets.text`, `assets.json` and `assets.size`, without a permission. The app returns 1 MB at a time; the SDK joins the parts.
 
-测量：`cargo test --release -p sctoolbox-plugins --features testing --test large -- --ignored --nocapture`。
+Measure: `cargo test --release -p sctoolbox-plugins --features testing --test large -- --ignored --nocapture`.
 
-## 模型、动图和视频
+## Models, animated images and videos
 
-插件可以显示自己 `assets/` 里的 3D 模型、动态 WebP 和视频。写法、格式和上限见插件仓库的 `packages/api/src/ui.ts`（`ModelProps`、`ImageProps`、`VideoProps`）和技能的 `references/ui.md`；示例是 `examples/showcase` 的“模型、视频与动图”页。插件仓库的 `npm run check` 会先检查文件（`scripts/media.mjs`），盒子打开时再检查一次，两边的限制必须一致。
+Plugins can show 3D models, animated WebP and videos from their own `assets/`. Usage: `packages/api/src/ui.ts` and the skill's `references/ui.md` (plugins); example: `examples/showcase` (plugins). Files are checked by `npm run check` (`scripts/media.mjs`, plugins) and again when opened; the limits of both must match.
 
-- **模型** `<model asset>`：与 P4K 查看器用同一个软件渲染器（`crates/model`），`Model::of_own` 读取作者的 GLB，`of_glb` 只用于游戏模型。一次只读一个，在单独的线程上。限制：200 万个三角形，贴图每边 4096、合计 3200 万像素，一个页面的模型合计 256 MB 内存。不支持 Draco、meshopt、KTX2、动画、金属度和粗糙度、顶点颜色。
-- **动图** `<image asset>`：rune 自带的动态 WebP 播放，没有新增依赖。解码后超过 8 MB 的按需逐帧解码，最多保留两帧。离开视野或窗口不可见时停止，系统要求减少动效时停在第一帧。不支持 GIF，检查和日志都会给出转换命令。
-- **视频** `<video asset>`：MP4，H.264，可带 AAC 声音。代码在 `crates/video` 和 `crates/app/src/plugins/film.rs`。
+- **Model**, `<model asset>`: GLB, drawn by the software renderer of the P4K viewer (`crates/model`). `Model::of_own` reads files of authors, `of_glb` only the game's. One is read at a time, on its own thread. Limits: 2 million triangles; textures of 4096 a side and 32 megapixels together; 256 MB of memory for a page's models. Not supported: Draco, meshopt, KTX2, animation, metalness and roughness, vertex colours.
+- **Animated image**, `<image asset>`: WebP. Above 8 MB decoded, frames are decoded as needed, two at most kept. It stops out of sight, and stays on the first frame when the system asks for less motion. GIF is not supported; the check and the log give the command to convert it.
+- **Video**, `<video asset>`: MP4 with H.264, optionally AAC. Code: `crates/video` and `crates/app/src/plugins/film.rs`.
 
-视频的画面由系统的解码器解码，盒子不附带、也不下载任何 H.264 代码：
+Videos are decoded by the system. The app neither contains nor downloads H.264 code:
 
-| 系统 | 解码器 | 没有时 |
+| System | Decoder | If missing |
 |---|---|---|
-| Windows | Media Foundation（经 rune 的 `Player`，显卡可用时由显卡解码） | Windows N 需要“媒体功能包” |
-| Linux | FFmpeg 的 libavcodec，第一次播放时按名称加载，支持 FFmpeg 4 到 9 | 需要安装含 H.264 的 FFmpeg 库。Fedora 自带的版本不含 H.264 |
+| Windows | Media Foundation, through rune's `Player`; on the graphics card if possible | Windows N needs the Media Feature Pack |
+| Linux | libavcodec of FFmpeg 4 to 9, loaded by name at the first video | Install FFmpeg libraries with H.264. Fedora's own lack it |
 
-- 没有解码器时，视频的位置显示说明（在 `poster` 之上），插件从 `onError` 得到 `problem: "decoder"`；文件有问题则是 `"file"`。
-- 库只从系统的库目录加载，不看当前目录。文件先由 `Movie::read` 检查，不符合限制的不会交给解码器。
-- 限制：1920×1080（或竖向），每秒 60 帧，一小时，H.264 级别 4.2，8 位 4:2:0，逐行；声音为 AAC-LC，双声道，48 kHz。
-- 所有页面同时最多播放两个，后开始的优先。离开视野、切换页面或窗口不可见时暂停；Linux 上静止 5 秒后释放解码器。来不及时丢帧，不会越落越远。
-- 默认静音；有声播放需要能力 `sound.play`。
+- Without a decoder a notice covers the video and its `poster`, and `onError` gets `problem: "decoder"`; a bad file gives `"file"`.
+- The library is loaded from the system's folders only, never the current one. `Movie::read` checks a file before the decoder gets it.
+- Limits: 1920×1080 in either orientation, 60 frames a second, one hour, H.264 level 4.2, 8-bit 4:2:0, progressive; sound AAC-LC, stereo, 48 kHz.
+- At most two play at a time across all pages; the latest take precedence. Videos out of sight pause; on Linux the decoder is released after 5 idle seconds. Late frames are dropped.
+- Muted by default; sound needs `sound.play`.
 
-测量：`cargo run --release -p sctoolbox-video --example measure <文件> <秒>`。
+Measure: `cargo run --release -p sctoolbox-video --example measure <file> <seconds>`.
 
-## 接口版本
+## Interface versions
 
-盒子支持的接口写在 `crates/plugins/src/manifest.rs` 的 `APIS`，每个主版本一项。规则见插件仓库的 `docs/versions.md`。要点：
+`APIS` in `crates/plugins/src/manifest.rs` lists the supported interfaces, one per major version. Rules: `docs/versions.md` (plugins).
 
-- 先只读清单的 `api`，不支持就到此为止，所以新清单的未知字段不会被当成损坏。
-- 索引里读不懂的条目会跳过，不影响其他插件。
-- 每个频道的索引在固定的 Release 里：`index-stable/index.sctindex`、`index-beta/index.sctindex`，只替换文件，地址不变。替换时文件会短暂消失，所以索引返回 404 时盒子过 3 秒再试一次。
-- 每个插件版本有自己的 Release：`<id>-<版本>/`，里面是 `<id>.sctplug`、图标和截图。索引写出带目录的文件名和 SHA-512；目录不是该插件该版本的，整份索引都会被拒绝。
-- 新增主版本时，旧版本的 `runtime.js` 保留下来做转换，至少一年。
+- `api` is read first. If it is not supported, nothing else is read, so unknown fields of newer manifests do not count as damage.
+- Unreadable entries of the index are skipped.
+- The index of each channel has a fixed address: release `index-stable` or `index-beta`, file `index.sctindex`. It is missing briefly while it is replaced, so a 404 is retried after 3 seconds.
+- Each plugin version has a release `<id>-<version>` (signed again with another key: `<id>-<version>_<key>`) with `<id>.sctplug`, icon and screenshot. The index names each file with its release and SHA-512; an entry that points to another release invalidates the whole index.
+- After a new major version the old one is supported for at least a year, translated by its `runtime.js`.
 
-## 叠加层
+## Overlays
 
-插件可以有第二个页面，显示在游戏画面上层（清单的 `overlay`，能力 `overlay.show`）。代码在 `crates/plugins/src/store/overlay.rs`（开关、通信）和 `crates/app/src/plugins/overlay.rs`（窗口）；示例是插件仓库的 `examples/overlay`。
+A plugin may have a second page over the game (`overlay` in the manifest, permission `overlay.show`). Code: `crates/plugins/src/store/overlay.rs` (state, messages), `crates/app/src/plugins/overlay.rs` (window); example: `examples/overlay` (plugins).
 
-- 所有插件的叠加层画在同一个窗口里。窗口透明、不拦截点击、不获取焦点，位置始终与游戏窗口的客户区一致。它有自己的 `Main`，主窗口不会因此重绘。
-- 只在游戏处于前台时显示。页面为空时窗口隐藏，没有变化时不重绘。插件打开“录制”（`recordable`）后窗口一直保留，供录制软件按标题 `SCToolBox - Overlay` 选择。
-- 第一次开启必须由用户点击触发，之后随盒子启动。插件列表里能看到哪些插件开着叠加层，并可直接关闭。停用或移除插件时一并结束。脚本出错后不会自动重启。
-- 游戏窗口只通过窗口标题和类名识别，不打开游戏进程。
+- All overlays share one window: transparent, never takes clicks or focus, and follows the client area of the game's window. It has its own `Main`, so the main window is not redrawn.
+- It is shown only while the game is in front, and hidden when empty. With `recordable` it stays, for recording programs to choose by its title `SCToolBox - Overlay`.
+- It must first be turned on by a press; afterwards it starts with the app. The plugin list shows active overlays and can turn them off. After an error it does not restart by itself.
+- The game's window is recognized by title and class only; its process is not opened.
 
-| 环境 | 情况 |
+| Environment | |
 |---|---|
-| Windows，窗口化或无边框 | 可用。独占全屏无法覆盖 |
-| Wayland，支持 layer-shell（KDE、Sway、Hyprland 等） | 可用。游戏在 Xwayland 中运行，位置按所在显示器的比例换算 |
-| Wayland，GNOME | 没有 layer-shell，改用 Xwayland 窗口 |
-| X11 | 需要桌面开启窗口合成，否则插件会得到原因，窗口不显示 |
+| Windows, windowed or borderless | Works. Exclusive fullscreen cannot be covered |
+| Wayland with layer-shell (KDE, Sway, Hyprland and others) | Works. The game runs in Xwayland; positions are converted by the screen's scale |
+| Wayland, GNOME | No layer-shell; an Xwayland window is used |
+| X11 | Needs compositing. Without it nothing is shown, and the plugin gets the reason |
 
-## 手机页面
+## Phone pages
 
-插件可以向局域网内的手机和平板提供网页（清单的 `server`，能力 `server.listen`）。网页在包的 `web/` 里，由手机浏览器显示；`server.js` 是一个随之常驻的脚本，通过消息与网页通信。代码在 `crates/plugins/src/server*`（HTTP、配对、连接）、`crates/plugins/src/store/server.rs`（开关、保存）和 `crates/app/src/plugins/server.rs`（对话框）；示例是插件仓库的 `examples/server`。
+A plugin may offer a web page to phones and tablets in the local network (`server` in the manifest, permission `server.listen`). The page is in `web/` of the package; the script `server.js` runs alongside and exchanges messages with it. Code: `crates/plugins/src/server*` (HTTP, pairing, connections), `crates/plugins/src/store/server.rs` (state), `crates/app/src/plugins/server.rs` (dialogs); example: `examples/server` (plugins).
 
-- 网络、端口、配对和设备都由盒子自己的对话框处理，插件拿不到配对码和令牌，也收不到 HTTP 请求，只有消息。
-- 每次由用户点击开启，可以设为随盒子自动开启。插件声明了 `telemetry.read` 时另外询问是否允许使用遥测；不允许时，整个插件在访问关闭前收不到任何遥测。
-- 开启期间标题栏有标志，插件卡片上有“设备”和“关闭”。这些设置和设备保存在 `plugins.json`，移除插件时一并删除。更新插件会关闭访问，需要重新开启。
-- 手机触发游戏操作默认关闭。插件声明了 `telemetry.act` 时，由用户在插件页面或“手机访问”设置中单独开启，可随时关闭。规则见下一节。
+- The app handles network, port, pairing and devices. The plugin receives messages only: no codes, tokens or HTTP requests.
+- Access is turned on by the user each time, or set to start with the app. With `telemetry.read`, telemetry needs separate consent; without it the whole plugin receives none while access is on.
+- While it is on, the title bar shows a sign, and the plugin's card has "Devices" and "Turn off". Settings and devices are in `plugins.json` and go with the plugin. Updating the plugin turns access off.
+- Game actions from phones are off by default. With `telemetry.act` they are turned on separately, see [Game actions](#game-actions).
 
-加密：
+Encryption:
 
-- 网页只通过 HTTPS 提供，这样手机上才有屏幕常亮（Wake Lock）等接口。证书由盒子在第一次开启任何插件的手机访问时自己签发，所有插件共用，保存在插件目录的 `certificate.json`，私钥也在其中，Linux 上权限为 0600，不会离开本机。代码在 `server/certificate.rs`。
-- 它是一张自签名的服务器证书，不是 CA，不需要也不提供安装到手机。所以浏览器会警告，由用户选择继续。Chrome 记住这个选择一周（`stateful_ssl_host_state_delegate.cc`），之后再次询问；Safari 记多久没有公开说明。
-- 证书写明本机的局域网地址，有效期 820 天（苹果的上限是 825 天），剩余不足 60 天时在下次开启访问时更换。地址变化时换一张，同时保留以前的地址；浏览器按地址记住选择，新地址本来就会再次警告。设备窗口里可以手动更换。
-- 同一端口也接受 HTTP，但只有盒子自己的一个说明页：为什么会有警告、在当前浏览器里点哪里、一个前往 HTTPS 的按钮。没有插件内容，不接受配对，也不用 Cookie。二维码和对话框里的地址都指向它。代码在 `server/landing.*`。
-- 不发送 HSTS：它会让浏览器不再提供“继续”。
+- Pages are served over HTTPS only, which also gives phones interfaces such as Wake Lock. The app makes the certificate when access is first turned on, one for all plugins. It is stored with its key in `certificate.json` in the plugins folder (0600 on Linux); the key never leaves the computer. Code: `server/certificate.rs`.
+- It is a self-signed server certificate, not a CA, and is not installed on phones. Browsers therefore warn. Chrome keeps the exception for a week; Safari's period is undocumented.
+- It names the computer's local addresses and is valid for 820 days (Apple's maximum is 825). It is replaced when less than 60 days are left at turning on, when addresses change (earlier ones are kept), or by hand in the devices dialog.
+- HTTP on the same port serves only the app's landing page, which explains the warning and links to HTTPS: no plugin content, pairing or cookies. The QR code and the displayed address point to it. Code: `server/landing.*`.
+- HSTS is not sent: it would remove the browser's option to continue.
 
-连接：
+Connection:
 
-- 网页与脚本之间先尝试 WebSocket。浏览器不肯为自签名证书打开 WebSocket 时（Safari 有这个问题，见 WebKit 缺陷 145819），`connect` 自动改用另一条路：`POST /~/stream` 的回答一直不结束，用来接收；`POST /~/say/<编号>` 用来发送。两者的消息、限制和断开原因相同，网页和脚本不需要区分。代码在 `server/stream.rs` 和插件仓库的 `packages/api/src/phone.ts`。
+- `connect` tries a WebSocket first. Where the browser refuses it for a self-signed certificate (Safari, WebKit bug 145819), it receives through an endless answer to `POST /~/stream` and sends with `POST /~/say/<number>`. Messages, limits and close reasons are the same. Code: `server/stream.rs`, and `packages/api/src/phone.ts` (plugins).
 
-配对：
+Pairing:
 
-- 二维码含一次性密钥（在地址的 `#` 之后，不会发给服务器；说明页把它带到 HTTPS 地址），或手动输入六位数字。五分钟内有效，仅限一台设备；每个地址每秒一次，累计输错五次即作废并提示用户。
-- 之后用每个插件各自的 Cookie（Secure、HttpOnly、SameSite=Lax）识别设备，本机只保存哈希。用 Lax 而不是 Strict，是因为浏览器把从 HTTP 说明页到 HTTPS 算作跨站；会改变状态的请求另外检查 Origin。90 天未使用的设备会被删除。
-- 地址变化后 Cookie 不再有效，需要重新配对。
+- By a QR code with a one-time secret after the `#`, which is never sent to the landing page's server, or by six digits. Valid for five minutes and one device; one try per second and address; five wrong tries void the code and tell the user.
+- Afterwards a cookie per plugin (Secure, HttpOnly, SameSite=Lax) identifies the device; only its hash is stored. Lax, because browsers treat the step from the HTTP page to HTTPS as cross-site; requests that change something also have their Origin checked. Devices unused for 90 days are deleted.
+- A change of address requires pairing again.
 
-限制：
+Limits:
 
 | | |
 |---|---|
-| 服务器 | 同时 4 个，每个只监听所选网络的一个地址 |
-| 连接 | 每个服务器 32，每个地址 12，合计 64；网页与脚本之间的连接每个服务器 16，每台设备 4 |
-| 设备 | 每个插件 16 |
-| 手机发来的消息 | 每条 16 KB，每秒 30 条 |
-| 发给手机的消息 | 每条 256 KB；每个连接最多积压 64 条或 1 MB，合计 8 MB，超出则断开，由网页自动重连 |
+| Servers | 4 at once, each on one address of the chosen network |
+| Connections | 32 per server, 12 per address, 64 in all; page to script: 16 per server, 4 per device |
+| Devices | 16 per plugin |
+| Messages from phones | 16 KB each, 30 a second |
+| Messages to phones | 256 KB each; 64 or 1 MB waiting per connection, 8 MB in all. Beyond that the connection is closed, and the page connects again |
 
-已知问题：
+Known issues:
 
-- 自签名证书不能证明对方是谁。同一网络中有人冒充这台电脑时，浏览器显示的警告是一样的；用户可以把证书的 SHA-256 指纹与设备窗口里的对照。所以仍然提示只在信任的网络中使用。
-- 用户跳过警告后，浏览器仍不提供 Service Worker，网页不能离线使用。
-- 应用内置的浏览器（例如微信扫码）可能没有“继续”的选项，说明页会请用户改用系统浏览器。
-- 在 Chromium 158 和 WebKitGTK 2.54 中试过两条路和屏幕常亮接口。没有在真实的手机上试过：Safari 在继续之后是否打开 WebSocket，流式接收是否及时，各系统版本的按钮文字。
-- Windows 第一次监听时，防火墙可能询问。拒绝或关闭后 Windows 会留下阻止规则，不再询问；不是管理员的用户无论怎么选都会被阻止。盒子和安装程序都不改动防火墙，只在对话框里说明，并在一分钟没有设备时提示去哪里检查。
-- 没有检查 Windows 是否把当前网络标为“公用”。
-- 网页面向 Safari 15 和 Chrome 90 及更新版本。使用 IPv6 地址时，WebSocket 依赖内容安全策略里的 `'self'`，旧版 Safari 可能不支持，那时会改用另一条路；优先选择 IPv4。
+- A self-signed certificate does not prove identity. An impostor in the same network causes the same warning and can be told apart only by the SHA-256 fingerprint in the devices dialog. Use trusted networks only.
+- Service workers are not available after the warning, so pages do not work offline.
+- Browsers inside other apps, such as WeChat's scanner, may lack the option to continue; the landing page refers to the system's browser.
+- Tested in Chromium 158 and WebKitGTK 2.54, not on real phones. Open: whether Safari opens the WebSocket after the warning, whether streamed data arrives in time, and the button names of each system version.
+- Windows' firewall may ask at the first start. Refusing or closing that prompt leaves a blocking rule, and the prompt does not return; without administrator rights access is always blocked. The app and the installer do not change the firewall. The dialog explains this, and repeats it after a minute without a device.
+- Whether Windows treats the network as public is not checked.
+- Pages are made for Safari 15, Chrome 90 and later. With IPv6 the WebSocket depends on `'self'` in the content security policy, which older Safari may not support; the stream is used instead. IPv4 is preferred.
 
-测量（release，1.5 KB 的消息，从脚本发送到手机端收到）：一个连接时 TypeScript 约 77 µs、Rust 约 66 µs，四个连接时约 108 µs 和 83 µs（含加密）；`cargo test --release -p sctoolbox-plugins --features testing --test measured servers -- --ignored --nocapture`。
+Measured (release, encrypted, 1.5 KB from script to phone): with one connection about 77 µs in TypeScript and 66 µs in Rust, with four 108 µs and 83 µs. `cargo test --release -p sctoolbox-plugins --features testing --test measured servers -- --ignored --nocapture`.
 
+## Game actions
 
-## 触发游戏操作
+Only `TriggerGameAction` of the official telemetry SDK is used. Keys are never simulated, not even as a fallback: the SDK's terms (LICENSE, section 4) allow only documented commands that the player deliberately initiates. The game carries them out itself, independently of focus, Wayland and administrator rights.
 
-只使用官方遥测 SDK 的 `TriggerGameAction`，不模拟按键。SDK 的条款（LICENSE 第 4 节）只允许发送有文档的、由玩家主动发起的命令，所以也没有按键作为后备。窗口是否在前台、Wayland、管理员权限等都与此无关：命令由游戏自己执行。
+- `telemetry.act` must list every action in `actions`; the user sees them by purpose. Others are refused (`denied`).
+- Consent is separate from reading telemetry. The app then writes `server.game.telemetry.trigger.actions.enabled = 1` to `user.cfg`, effective after a restart of the game. Turning actions or telemetry off removes the line. Code: `crates/telemetry/src/setup.rs`.
+- One press, one action. In the app a press counts; from a phone one received message, valid for 2 seconds and only while that phone is connected (`tap` in `server/socket.rs`). Without a phone the server script cannot trigger anything.
+- Three conditions apply: the app's setting for game actions, the plugin's setting for phones, and the game's own list. To exclude a single device, remove it.
+- The game decides its list: 191 in 5.0.205, without firing, steering and throttle. `available` in `telemetry.actions()` shows whether the running game offers an action.
+- Holding (`holdMs`) lasts at most 10 seconds. The game releases it, also when the connection breaks.
 
-- 清单的 `telemetry.act` 必须用 `actions` 列出全部操作名，授权时按用途显示给用户。没有列出的一律拒绝（`denied`）。
-- 需要用户另行同意，与读取遥测分开。同意后盒子在 `user.cfg` 中写入 `server.game.telemetry.trigger.actions.enabled = 1`，重启游戏后生效；关闭操作或关闭遥测时删除这一行。代码在 `crates/telemetry/src/setup.rs`。
-- 一次点击一个操作。盒子的页面里以点击为准；手机上以收到的一条消息为准，2 秒内有效，并且那台手机必须仍在连接（`server/socket.rs` 的 `tap`）。没有手机连接时，常驻脚本不能触发任何操作。
-- 操作要经过三处开关：盒子的“插件触发游戏操作”、该插件的“允许手机触发游戏操作”、游戏自己的列表。没有按设备的开关；不想让某台设备操作时，移除该设备。
-- 游戏的列表由游戏决定，5.0.205 有 191 个，不含开火、转向和油门。`telemetry.actions()` 用 `available` 标出当前游戏是否提供。
-- 按住（`holdMs`）最长 10 秒，由游戏松开，连接断开时也一样，盒子不需要补发松开。
+Tested with the SDK's stand-in server. To be confirmed in the game: that the list appears after the setting and a restart; the result of each action by ship and seat (doors of some ships are reported to return `FAILED`); `FILTERED` in menus and cutscenes; release on leaving the seat or losing the connection.
 
-测试用 SDK 自带的替身服务器完成。以下只能在运行中的游戏里确认：设置写入并重启后列表确实出现；每个操作在具体飞船和座位上的结果（有记录称部分飞船的舱门操作返回 `FAILED`）；菜单和过场中的 `FILTERED`；按住时离开座位或断开连接后的松开。
+## Hotkeys in the game
 
-## 游戏内快捷键
+`listen("hotkey", …)` hears only the combinations named in the manifest, and only while the game is in front.
 
-`listen("hotkey", …)` 只响应清单里写明的组合键，且只在游戏处于前台时有效。
+- Windows: the game blocks system hotkeys, so the state of these keys is read instead. The game still receives them. It does not work if the game runs as administrator and the app does not.
+- Linux: the desktop's global shortcuts; the game does not receive the keys. Wayland desktops may ask once. Avoid `Ctrl+Alt+F1`–`F12`, which usually switch terminals.
 
-- Windows：游戏会屏蔽系统热键，所以改为在游戏处于前台时读取这几个键的状态。按键仍会传给游戏。游戏以管理员身份运行而盒子没有时，读不到。
-- Linux：使用桌面的全局快捷键，按键不会再传给游戏。Wayland 下桌面可能询问用户一次。`Ctrl+Alt+F1`–`F12` 通常被系统用于切换终端，请避开。
-
-## v3 功能的去向
+## v3 features in v4
 
 | v3 | v4 |
 |---|---|
-| 首页：新闻、服务器状态、节日倒计时、网站入口 | 盒子首页；另有 `navigation` 插件收录更多网站 |
-| 汉化管理（含载具排序）、社区输入法 | 盒子 |
-| RSI 启动器汉化与下载增强 | 盒子 |
-| 下载器、P4K 分流下载 / 修复 | 盒子的下载页 |
-| 一键诊断 | `game-doctor` |
-| 性能优化 | `performance`（预装） |
-| P4K 查看器、DCB 查看器 | `p4k-viewer`（可下载），两者合一 |
-| 按键绑定 | `keybindings` |
-| log 分析器、年度报告 | `log-analyzer`、`yearly-report` |
-| 系统信息、Hosts 加速、图形渲染器、摄影模式 | `system-info`、`hosts-booster`、`graphics-renderer`、`photography` |
-| 清理着色器、重装 EasyAntiCheat、管理员模式启动、NVMe 补丁 | `game-repair` |
-| 内置浏览器中的网页汉化 | **没有**。网站用系统浏览器打开，首页提供浏览器扩展的链接 |
+| Home page: news, server status, holidays, websites | App; more websites in `navigation` (preinstalled) |
+| Localization with vehicle sorting, community input method | App |
+| RSI Launcher localization and download enhancement | App |
+| Downloads, P4K mirror download and repair | App |
+| One-click diagnosis | `game-doctor` (preinstalled) |
+| Performance optimization | `performance` (preinstalled) |
+| P4K viewer, DCB viewer | `p4k-viewer` |
+| Keybindings | `keybindings` (preinstalled) |
+| Log analyzer, yearly report | `log-analyzer` (preinstalled), `yearly-report` |
+| System information, hosts acceleration, graphics renderer, photography mode | `system-info`, `hosts-booster` (Windows), `graphics-renderer` (all preinstalled), `photography` |
+| Shader cache, EasyAntiCheat, launcher as administrator, NVMe patch | `game-repair` (preinstalled) |
+| Website translation in the built-in browser | **None.** Websites open in the system's browser; the home page links to the browser extension |
 
-除网页汉化外，没有功能因为缺少插件能力而无法实现。网页汉化需要嵌入浏览器，方案另定；确定之前不为它增加能力。
+Website translation needs an embedded browser and a design of its own. Until that is decided, no plugin permission is added for it.
