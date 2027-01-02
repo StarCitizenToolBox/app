@@ -68,7 +68,7 @@ webpki-root-certs = "1.0.11"
 webpki-roots = "1.0.12"
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "stream", "system-proxy", "socks", "cookies"] }
 cookie_store = { version = "0.22.1", default-features = false }
-suppaftp = { version = "12.2.1", default-features = false, features = ["tokio-rustls-aws-lc-rs", "deprecated"] }
+suppaftp = { version = "13.1.0", default-features = false, features = ["tokio-rustls-aws-lc-rs", "deprecated"] }
 tokio-socks = "0.5.3"
 rustls = { version = "0.23.46", default-features = false, features = ["aws-lc-rs", "std", "tls12", "logging"] }
 rustls-platform-verifier = "0.7.1"

@@ -22,7 +22,7 @@ wry = "0.58.3"
 [target.'cfg(windows)'.dependencies]
 # Those of wry.
 webview2-com = "0.39"
-windows = { version = "0.62", features = ["Win32_System_Com"] }
+windows = { version = "0.101", features = ["Win32_System_Com"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 adblock = { version = "0.14", default-features = false, features = ["content-blocking"] }

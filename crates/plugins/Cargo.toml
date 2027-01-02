@@ -35,7 +35,7 @@ getrandom = "0.4"
 # CLDR's plural rules.
 intl_pluralrules = "7"
 unic-langid = "0.9"
-jiff = "0.2"
+jiff = "1.1"
 ttf-parser = "0.25"
 # How large a picture is, as the app will draw it: none of the decoders.
 rune-image = { workspace = true, features = ["runtime"] }
@@ -44,7 +44,7 @@ sysinfo = { version = "0.40.5", default-features = false, features = ["system", 
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "ws"] }
 hyper = { version = "1", features = ["http1", "server"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
-if-addrs = "0.15"
+if-addrs = "0.16"
 # Their certificate. The provider is the one the app's downloads have as well.
 rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }
 rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
@@ -58,8 +58,8 @@ slh-dsa = { version = "0.2.0", default-features = false }
 libc = "0.2"
 
 [target.'cfg(windows)'.dependencies]
-windows-registry = "0.6"
-windows-sys = { version = "0.61.2", features = [
+windows-registry = "0.101"
+windows-sys = { version = "0.101.0", features = [
     "Win32_Foundation",
     "Win32_System_IO",
     "Win32_System_Ioctl",
@@ -71,7 +71,7 @@ windows-sys = { version = "0.61.2", features = [
 [dev-dependencies]
 wat = "1"
 socket2 = "0.6"
-tungstenite = "0.29"
+tungstenite = "0.30"
 tempfile = "3"
 
 [[example]]
