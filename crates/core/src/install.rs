@@ -234,7 +234,10 @@ mod tests {
         let library = dir.path().join("StarCitizen");
         let (live, ptu) = (install(&library, "LIVE"), install(&library, "ptu"));
         for chosen in [&library, &live] {
-            assert_eq!(find_games(Some(chosen), "", None, &CHANNELS).unwrap(), [live.clone(), ptu.clone()]);
+            let found = find_games(Some(chosen), "", None, &CHANNELS).unwrap();
+            // On Windows `PTU` is the same folder.
+            let same = found.len() == 2 && same_path(&found[0], &live) && same_path(&found[1], &ptu);
+            assert!(same, "{found:?}");
         }
         assert!(find_games(None, "", None, &CHANNELS).unwrap().is_empty());
         assert!(find_games(Some(&dir.path().join("gone")), "", None, &CHANNELS).unwrap().is_empty());
