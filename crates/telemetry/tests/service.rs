@@ -162,6 +162,24 @@ async fn from_the_question_to_the_frames_and_back() {
     assert!(!kept.contains("passphrase") && kept.contains("port"), "{kept}");
 }
 
+#[test]
+fn what_is_told_last_is_what_is() {
+    let folder = tempfile::tempdir().unwrap();
+    let service = Service::open(folder.path().join("telemetry.json"));
+    let heard = Arc::new(Mutex::new(Vec::new()));
+    let (changes, hears) = (service.clone(), heard.clone());
+    let _guard = service.watch(move |status| {
+        // As if another thread changed and told it just before this one is heard.
+        if status.enabled && !status.actions {
+            changes.allow_actions(true).unwrap();
+        }
+        hears.lock().unwrap().push(status.actions);
+    });
+    service.turn_on(SECRET).unwrap();
+    assert!(service.status().actions);
+    assert_eq!(heard.lock().unwrap().last(), Some(&true), "{heard:?}");
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn nobody_listens_nobody_connects() {
     let game = game(SECRET).await;

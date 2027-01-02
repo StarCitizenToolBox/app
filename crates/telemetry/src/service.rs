@@ -203,7 +203,7 @@ impl Service {
         state.watchers.insert(number, told.clone());
         drop(state);
         // After that, or a change in between would be missed.
-        told(self.status());
+        self.until_told(|status| told(status));
         Guard { service: self.clone(), number }
     }
 
@@ -314,8 +314,24 @@ impl Service {
     }
 
     fn tell(&self) {
-        let (status, watchers): (_, Vec<_>) = (self.status(), self.state().watchers.values().cloned().collect());
-        watchers.iter().for_each(|told| told(status));
+        self.until_told(|status| {
+            let watchers: Vec<_> = self.state().watchers.values().cloned().collect();
+            watchers.iter().for_each(|told| told(status));
+        });
+    }
+
+    /// Another thread may tell of a change while this one still tells of what was
+    /// before. Who comes last looks again, so the last that is told is what is.
+    fn until_told(&self, tell: impl Fn(Status)) {
+        let mut told = None;
+        loop {
+            let status = self.status();
+            if told == Some(status) {
+                return;
+            }
+            tell(status);
+            told = Some(status);
+        }
     }
 
     fn link(&self) -> Option<(Handle, Link)> {
