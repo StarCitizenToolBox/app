@@ -17,6 +17,16 @@ runs:
         rustup default stable
         rustc -vV
 
+    # Our runners keep theirs on disk and clean it after each job. On Windows
+    # ort-sys links DirectML.dll into "deps" and has Cargo watch it there, but
+    # Cargo since 1.100 doesn't make that folder: the file is missing, and all
+    # from ort up to the program is built again each time.
+    - name: Build folder
+      shell: bash
+      run: |
+        if [ -n "$CI_TARGET_DIR" ]; then echo "CARGO_TARGET_DIR=$CI_TARGET_DIR" >> "$GITHUB_ENV"; fi
+        if [ "$RUNNER_OS" = Windows ]; then mkdir -p "${CI_TARGET_DIR:-target}"/{debug,dist}/{deps,examples}; fi
+
     - if: runner.os == 'Linux'
       name: python, as it is called on Windows
       shell: bash

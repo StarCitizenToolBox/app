@@ -29,10 +29,6 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
 
-      # As in checks.yml: what hasn't changed is not built again.
-      - name: Local cache
-        shell: bash
-        run: echo "CARGO_TARGET_DIR=$CI_TARGET_DIR" >> "$GITHUB_ENV"
       - name: Build
         run: cargo build --locked --profile dist -p sctoolbox ${{ inputs.release && '--features stable' || '' }}
       - name: Build web window

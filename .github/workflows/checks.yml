@@ -63,11 +63,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      # Ours keep their own cache, cleaned after each job.
-      - name: Local cache
-        if: runner.environment == 'self-hosted'
-        shell: bash
-        run: echo "CARGO_TARGET_DIR=$CI_TARGET_DIR" >> "$GITHUB_ENV"
       # Keeps dependencies only, one entry for each system and Cargo.lock, and
       # only pushes write one. GitHub drops what wasn't used for a week, and
       # the oldest beyond 10 GB.
