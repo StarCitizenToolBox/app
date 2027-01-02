@@ -7,7 +7,7 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod blocked;
+mod filters;
 #[cfg_attr(windows, path = "windows.rs")]
 #[cfg_attr(target_os = "linux", path = "linux.rs")]
 mod system;
@@ -42,6 +42,8 @@ enum Page {
     Loaded,
     /// It has an address it didn't have before, and can be translated.
     Ready,
+    /// Advertisers are blocked from now on, or can't be.
+    Guarded,
     /// A link that wants a window of its own.
     Wants(String),
 }
@@ -52,6 +54,9 @@ struct Shown {
     texts: Texts,
     rules: Vec<Rule>,
     gone: bool,
+    guarded: bool,
+    /// Where it is to go once it is.
+    waits: Option<String>,
     loading: bool,
     // Before the window it is in.
     view: WebView,
@@ -151,7 +156,7 @@ fn show(
         let proxy = proxy.clone();
         move |page| drop(proxy.send_event(Told::Page(id, page)))
     };
-    let (ready, loads, wants) = (hears(proxy), hears(proxy), hears(proxy));
+    let (ready, loads, wants, guarded) = (hears(proxy), hears(proxy), hears(proxy), hears(proxy));
     let builder = WebViewBuilder::new_with_web_context(context)
         .with_html(LOADING)
         .with_background_color((10, 29, 41, 255))
@@ -172,11 +177,13 @@ fn show(
             NewWindowResponse::Deny
         });
     let view = system::build(builder, &window)?;
-    if let Err(error) = system::block(&view, &open.data) {
+    if let Err(error) = system::block(&view, &open.data, Box::new(move || guarded(Page::Guarded))) {
         eprintln!("advertisers are not blocked: {error:#}");
+        hears(proxy)(Page::Guarded);
     }
     let Open { id, title, texts, .. } = open;
-    Ok(Shown { id, title, texts, rules: Vec::new(), gone: false, loading: true, view, window })
+    let (rules, waits) = (Vec::new(), None);
+    Ok(Shown { id, title, texts, rules, gone: false, guarded: false, waits, loading: true, view, window })
 }
 
 /// What a window may lead to. Other programs' addresses are not started.
@@ -199,8 +206,17 @@ impl Shown {
             return;
         }
         self.rules = go.rules;
-        // In place of the loading page, so nothing leads back to that.
-        self.run(format!("location.replace({})", json!(go.url)));
+        self.waits = Some(go.url);
+        self.leave();
+    }
+
+    fn leave(&mut self) {
+        if self.guarded
+            && let Some(url) = self.waits.take()
+        {
+            // In place of the loading page, so nothing leads back to that.
+            self.run(format!("location.replace({})", json!(url)));
+        }
     }
 
     fn hears(&mut self, page: Page) {
@@ -214,6 +230,10 @@ impl Shown {
                 Ok(url) => self.run(format!("window.__sctoolbox?.learn({})", json!(words(&self.rules, &url)))),
                 Err(error) => eprintln!("a page without an address: {error}"),
             },
+            Page::Guarded => {
+                self.guarded = true;
+                return self.leave();
+            }
             Page::Wants(url) => {
                 if url.starts_with("http")
                     && let Err(error) = self.view.load_url(&url)

@@ -32,6 +32,8 @@ TAKEN = [
      "https://github.com/anefzaoui/misterdownloadmanager", ["vendor/mdm/LICENSE"]),
     ("PsychoScript (runs the plugins' JavaScript, changed: see vendor/psychoscript)",
      "https://github.com/anomalyco/psychoscript", ["vendor/psychoscript/LICENSE"]),
+    ("EasyList and EasyPrivacy by the EasyList authors (the advertisers and trackers that web pages don't get to)",
+     "https://easylist.to", ["scripts/notices/easylist.txt"]),
     ("Star Citizen SDK (the schemas of the game's telemetry)",
      "https://github.com/cig-oss/starcitizen-sdk", ["crates/telemetry/sdk/NOTICE", "crates/telemetry/sdk/LICENSE"]),
     ("Source Han Sans CN Regular, the font of the interface",

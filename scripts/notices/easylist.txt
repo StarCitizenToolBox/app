@@ -1,0 +1,8 @@
+EasyList and EasyPrivacy, by The EasyList authors (https://easylist.to/)
+
+Dual licensed under the GNU General Public License version 3 of the License, or
+(at your option) any later version, and Creative Commons Attribution-ShareAlike
+3.0 Unported, or (at your option) any later version.
+
+Used here under the GNU General Public License version 3, whose text is in
+LICENSE.txt. https://easylist.to/pages/licence.html

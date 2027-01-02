@@ -1,18 +1,15 @@
 //! WebView2, which Windows 11 has and most of Windows 10.
 
 use crate::Told;
-use crate::blocked::BLOCKED;
+use crate::filters::Filters;
 use anyhow::Result;
 use std::path::Path;
 use tao::event_loop::EventLoopBuilder;
 use tao::platform::windows::IconExtWindows;
 use tao::window::{Icon, Window, WindowBuilder};
-use webview2_com::Microsoft::Web::WebView2::Win32::{
-    COREWEBVIEW2_WEB_RESOURCE_CONTEXT, COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL,
-    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT,
-};
-use webview2_com::WebResourceRequestedEventHandler;
-use windows::core::{BOOL, HSTRING, w};
+use webview2_com::Microsoft::Web::WebView2::Win32::*;
+use webview2_com::{WebResourceRequestedEventHandler, take_pwstr};
+use windows::core::{BOOL, PWSTR, w};
 use wry::{WebView, WebViewBuilder, WebViewExtWindows};
 
 pub fn prepare(_: &mut EventLoopBuilder<Told>) {}
@@ -40,32 +37,72 @@ pub fn ways(view: &WebView) -> (bool, bool) {
     (back.as_bool(), forward.as_bool())
 }
 
-pub fn block(view: &WebView, _: &Path) -> Result<()> {
-    let (environment, view) = (view.environment(), view.webview());
-    let answer = WebResourceRequestedEventHandler::create(Box::new(move |_, request| {
-        let Some(request) = request else { return Ok(()) };
+/// As the lists name it; `None` for what a link leads to, which the user wanted.
+fn kind_of(kind: COREWEBVIEW2_WEB_RESOURCE_CONTEXT, goal: &str) -> Option<&'static str> {
+    Some(match kind {
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT if matches!(goal, "iframe" | "frame") => "subdocument",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT => return None,
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_STYLESHEET => "stylesheet",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_IMAGE => "image",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_MEDIA => "media",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_FONT => "font",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_SCRIPT => "script",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_XML_HTTP_REQUEST | COREWEBVIEW2_WEB_RESOURCE_CONTEXT_FETCH => "xhr",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_WEBSOCKET => "websocket",
+        COREWEBVIEW2_WEB_RESOURCE_CONTEXT_PING => "ping",
+        _ => "other",
+    })
+}
+
+/// SAFETY: in the thread of `view`.
+unsafe fn blocked(
+    filters: &Filters,
+    view: &ICoreWebView2,
+    asked: &ICoreWebView2WebResourceRequestedEventArgs,
+) -> windows::core::Result<bool> {
+    let text = |read: &dyn Fn(*mut PWSTR) -> windows::core::Result<()>| {
+        let mut text = PWSTR::null();
+        read(&mut text).map(|()| take_pwstr(text))
+    };
+    // SAFETY: all of them write to what they get before they return, and the
+    // texts are ours to free.
+    unsafe {
         let mut kind = COREWEBVIEW2_WEB_RESOURCE_CONTEXT::default();
-        // SAFETY: `kind` is written to before the call returns, and everything
-        // is used in the thread it belongs to, which calls this.
+        asked.ResourceContext(&mut kind)?;
+        let request = asked.Request()?;
+        let goal = match kind {
+            COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT => {
+                let headers = request.Headers()?;
+                text(&|goal| headers.GetHeader(w!("Sec-Fetch-Dest"), goal)).unwrap_or_default()
+            }
+            _ => String::new(),
+        };
+        let Some(kind) = kind_of(kind, &goal) else { return Ok(false) };
+        let (url, method) = (text(&|url| request.Uri(url))?, text(&|method| request.Method(method))?);
+        Ok(filters.block(&url, &text(&|page| view.Source(page))?, kind, &method))
+    }
+}
+
+/// `done` is called once it works.
+pub fn block(view: &WebView, _: &Path, done: Box<dyn FnOnce()>) -> Result<()> {
+    let filters = Filters::new()?;
+    let (environment, view) = (view.environment(), view.webview());
+    let answer = WebResourceRequestedEventHandler::create(Box::new(move |view, asked| {
+        let (Some(view), Some(asked)) = (view, asked) else { return Ok(()) };
+        // SAFETY: this is called in the thread of the view.
         unsafe {
-            request.ResourceContext(&mut kind)?;
-            // What a link leads to, the user wanted.
-            if kind != COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT {
+            if blocked(&filters, &view, &asked)? {
                 let none = environment.CreateWebResourceResponse(None, 403, w!("Blocked"), w!(""))?;
-                request.SetResponse(&none)?;
+                asked.SetResponse(&none)?;
             }
         }
         Ok(())
     }));
     // SAFETY: the view keeps what it is given.
     unsafe {
-        for (host, path) in BLOCKED {
-            let below = if path.is_empty() { "/" } else { path };
-            for what in [format!("*://{host}{below}*"), format!("*://*.{host}{below}*")] {
-                view.AddWebResourceRequestedFilter(&HSTRING::from(what), COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL)?;
-            }
-        }
+        view.AddWebResourceRequestedFilter(w!("*"), COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL)?;
         view.add_WebResourceRequested(&answer, &mut 0)?;
     }
+    done();
     Ok(())
 }

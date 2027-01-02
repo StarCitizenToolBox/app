@@ -14,7 +14,12 @@ use std::time::Duration;
 /// a page, as the game's site does, and waits for the words of that.
 const PAGE: &str = r#"<!DOCTYPE html><meta charset="UTF-8"><title>Page</title>
 <h1> Home </h1><script>const kept = 'Home'</script><input placeholder="Search"><p id="later"></p><b>Members</b>
+<script src="/kept.js"></script><script src="/ajax-link-tracker.js"></script>
 <script>
+  // From another site, as those of advertisers are.
+  const frame = document.createElement('iframe')
+  frame.src = `http://localhost:${location.port}/ajax-link-tracker.js?frame`
+  document.body.append(frame)
   setTimeout(() => { later.textContent = 'Empty' }, 800)
   setTimeout(() => { later.firstChild.data = 'Ships' }, 2000)
   let step = 0
@@ -62,7 +67,7 @@ fn rule(paths: &[&str], words: &[(&str, &str)]) -> Rule {
 }
 
 #[test]
-fn a_page_is_shown_with_other_words() {
+fn a_page_is_shown_with_other_words_and_without_trackers() {
     let screen =
         ["WAYLAND_DISPLAY", "DISPLAY"].iter().any(|name| std::env::var_os(name).is_some_and(|it| !it.is_empty()));
     if cfg!(not(windows)) && !screen {
@@ -83,15 +88,18 @@ fn a_page_is_shown_with_other_words() {
         rule(&["/orgs"], &[("members", "成员")]),
     ];
     tell(&mut orders, &Order::Go(Go { id: "a".into(), url: address, rules })).unwrap();
-    let mut last = String::from("nothing was asked for");
+    let (mut last, mut kept) = (String::from("nothing was asked for"), false);
     loop {
         match paths.recv_timeout(Duration::from_secs(45)) {
             Ok(path) if path == "/done" => break,
+            Ok(path) if path.contains("tracker") => panic!("{path} is let through"),
+            Ok(path) if path == "/kept.js" => kept = true,
             Ok(path) if path.len() > 400 || last.matches('\n').count() > 400 => panic!("it stays so: {last}"),
             Ok(path) => last = format!("{last}\n{path}"),
             Err(_) => panic!("no more from the page: {last}"),
         }
     }
+    assert!(kept, "{last}");
     // Nobody is left to tell it anything.
     drop(orders);
     assert!(program.wait().unwrap().success());

@@ -11,7 +11,9 @@ name = "sctoolbox-web"
 path = "src/main.rs"
 
 [dependencies]
+adblock = { version = "0.14", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling", "single-thread"] }
 anyhow.workspace = true
+flate2 = "1"
 serde_json.workspace = true
 sctoolbox-web.workspace = true
 tao = "0.38.1"
@@ -23,10 +25,14 @@ webview2-com = "0.39"
 windows = { version = "0.62", features = ["Win32_System_Com"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
+adblock = { version = "0.14", default-features = false, features = ["content-blocking"] }
 # Those of wry.
 gtk = "0.19"
 webkit2gtk = { version = "3", features = ["v2_38"] }
 webkit2gtk-sys = { version = "3", features = ["v2_38"] }
+
+[build-dependencies]
+flate2 = "1"
 
 [target.'cfg(windows)'.build-dependencies]
 winresource = { version = "0.1.34", default-features = false }
