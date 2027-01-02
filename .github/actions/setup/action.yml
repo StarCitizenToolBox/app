@@ -1,5 +1,5 @@
 name: Set up the build
-description: Rust, protoc and, on Linux, what the programs load. One place for their versions.
+description: The newest stable Rust, protoc and, on Linux, what the programs load. One place for all workflows.
 
 runs:
   using: composite
@@ -9,11 +9,12 @@ runs:
       shell: pwsh
       run: .github/scripts/setup-dev-drive.ps1
 
+    # Always the newest stable: an installed one is updated.
     - name: Rust
       shell: bash
       run: |
-        rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt
-        rustup default 1.99.1
+        rustup toolchain install stable --profile minimal --component clippy,rustfmt
+        rustup default stable
         rustc -vV
 
     - if: runner.os == 'Linux'
