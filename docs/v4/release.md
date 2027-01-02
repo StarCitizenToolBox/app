@@ -114,5 +114,5 @@ No file is code-signed: SmartScreen may warn at the first start, and UAC shows "
 | `scripts/fetch.py` | External files for the build, pinned by SHA-256 |
 | `packaging/` | Store manifest, pictures, installer script, Linux desktop file |
 
-- Only the checks use a cache, written on pushes only. GitHub deletes entries unused for a week and keeps 10 GB at most. Packages are built without a cache.
+- Checks and packages are built on runners of our own, which keep their build cache on disk and clean it after each job. Pull requests from forks run on GitHub's runners, where nothing writes a cache.
 - Third-party actions are pinned to commits; Dependabot proposes updates monthly. rune is pinned to a commit and updated by hand.
