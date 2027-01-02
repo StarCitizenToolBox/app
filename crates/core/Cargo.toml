@@ -1,0 +1,42 @@
+[package]
+name = "sctoolbox-core"
+description = "What SCToolBox does, without a user interface: localization, P4K, keybindings, settings."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+sctoolbox-asar.workspace = true
+sctoolbox-text.workspace = true
+crc32fast = "1"
+flate2 = "1"
+getrandom = "0.4"
+regex = "1"
+tar = "0.4"
+tempfile = "3"
+unicode-segmentation = "1"
+ureq = { version = "3", features = ["json"] }
+ww2ogg = "0.1"
+xmltree = { version = "0.12", features = ["attribute-order"] }
+starbreaker-p4k = { git = "https://github.com/StarCitizenToolBox/StarBreaker.git", rev = "a5da8c6cbdf2528179e52bed8c9f582298eb034a" }
+starbreaker-cryxml = { git = "https://github.com/StarCitizenToolBox/StarBreaker.git", rev = "a5da8c6cbdf2528179e52bed8c9f582298eb034a" }
+starbreaker-datacore = { git = "https://github.com/StarCitizenToolBox/StarBreaker.git", rev = "a5da8c6cbdf2528179e52bed8c9f582298eb034a" }
+starbreaker-3d = { git = "https://github.com/StarCitizenToolBox/StarBreaker.git", rev = "a5da8c6cbdf2528179e52bed8c9f582298eb034a", default-features = false }
+starbreaker-wwise = { git = "https://github.com/StarCitizenToolBox/StarBreaker.git", rev = "a5da8c6cbdf2528179e52bed8c9f582298eb034a" }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "tga", "tiff", "dds"] }
+lewton = "0.10.2"
+image_dds = { version = "0.7", default-features = false, features = ["ddsfile", "image"] }
+memchr = "2"
+rayon = "1"
+sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
+
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+libc = "0.2"
+
+[lints]
+workspace = true

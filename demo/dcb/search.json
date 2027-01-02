@@ -1,0 +1,36 @@
+[
+  {
+    "path": "libs/foundry/records/entities/spaceships/aegs_gladius.xml",
+    "index": 0,
+    "matches": [
+      {
+        "lineNumber": 16,
+        "lineContent": "<SItemPortDef Name=\"hardpoint_weapon_left\" MinSize=\"3\" MaxSize=\"3\" />"
+      },
+      {
+        "lineNumber": 17,
+        "lineContent": "<SItemPortDef Name=\"hardpoint_weapon_right\" MinSize=\"3\" MaxSize=\"3\" />"
+      }
+    ]
+  },
+  {
+    "path": "libs/foundry/records/entities/spaceships/anvl_arrow.xml",
+    "index": 1,
+    "matches": [
+      {
+        "lineNumber": 21,
+        "lineContent": "<SItemPortDef Name=\"hardpoint_weapon_left\" MinSize=\"3\" MaxSize=\"3\" />"
+      }
+    ]
+  },
+  {
+    "path": "libs/foundry/records/entities/spaceships/drak_cutlass_black.xml",
+    "index": 2,
+    "matches": [
+      {
+        "lineNumber": 34,
+        "lineContent": "<SItemPortDef Name=\"hardpoint_weapon_top\" MinSize=\"4\" MaxSize=\"4\" />"
+      }
+    ]
+  }
+]

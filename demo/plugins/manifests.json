@@ -1,0 +1,61 @@
+[
+  {
+    "id": "keybindings",
+    "name": { "en": "Keybindings", "zh-CN": "按键绑定" },
+    "description": {
+      "en": "View, edit and back up Star Citizen's bindings for keyboard, mouse, HOTAS, sticks and gamepads. Finds conflicts and knows dual sticks.",
+      "zh-CN": "查看、编辑与备份星际公民的键盘、鼠标、HOTAS / 摇杆与手柄按键，支持冲突检测与双摇杆。"
+    },
+    "version": "1.0.0", "api": "1.0", "author": "StarCitizenToolBox", "icon": "keyboard_classic", "main": "main.js",
+    "capabilities": [
+      { "name": "keybindings.write", "reason": { "en": "Saves what you change", "zh-CN": "保存你的修改" } },
+      { "name": "keybindings.read", "reason": { "en": "Shows your bindings", "zh-CN": "显示你的按键" } },
+      { "name": "input.capture", "reason": { "en": "Records the key or button you want to bind", "zh-CN": "录入要绑定的按键" } }
+    ]
+  },
+  {
+    "id": "log-analyzer",
+    "name": { "en": "Log analyzer", "zh-CN": "log 分析器" },
+    "description": { "en": "What the game's log says about your sessions: logins, deaths, kills and more", "zh-CN": "分析您的游玩记录（登录、死亡、击杀等信息）" },
+    "version": "1.2.0-beta.41", "api": "1.0", "author": "StarCitizenToolBox", "icon": "analytics_logo", "main": "main.js",
+    "workers": [{ "id": "summary", "main": "main.js", "name": { "en": "Summary", "zh-CN": "汇总" }, "triggers": [{ "type": "event", "name": "game-log-changed" }] }],
+    "capabilities": [
+      { "name": "files.read", "scope": "game", "paths": ["Game.log", "logbackups/*.log"], "reason": { "en": "Reads the game's logs", "zh-CN": "读取游戏日志" } }
+    ]
+  },
+  {
+    "id": "game-repair",
+    "name": { "en": "Game repair", "zh-CN": "游戏修复工具" },
+    "description": { "en": "Clears the shader cache, repairs EasyAntiCheat, starts the RSI Launcher as administrator and patches NVMe drives.", "zh-CN": "清理着色器缓存、修复 EasyAntiCheat、以管理员身份运行 RSI 启动器，以及写入 NVMe 补丁。" },
+    "version": "1.0.0", "api": "1.0", "author": "StarCitizenToolBox", "icon": "repair", "main": "main.js",
+    "capabilities": [
+      { "name": "files.delete", "scope": "shaders", "paths": ["**"], "reason": { "en": "Deletes the shaders", "zh-CN": "删除着色器" } },
+      { "name": "files.read", "scope": "shaders", "paths": ["**"], "reason": { "en": "Shows how big the cache is", "zh-CN": "计算缓存大小" } }
+    ]
+  },
+  {
+    "id": "gallery",
+    "name": { "en": "Component gallery", "zh-CN": "组件一览" },
+    "description": { "en": "Everything a plugin's page can be made of", "zh-CN": "插件页面可用的全部组件" },
+    "version": "0.1.0", "api": "1.0", "author": "StarCitizenToolBox", "icon": "puzzle", "main": "main.js",
+    "capabilities": []
+  },
+  {
+    "id": "performance",
+    "name": { "en": "Performance Optimization", "zh-CN": "性能优化" },
+    "description": { "en": "Adjust engine configuration files to optimize game performance", "zh-CN": "调整引擎配置文件，优化游戏性能" },
+    "version": "1.0.0", "api": "1.0", "author": "StarCitizenToolBox", "icon": "process_meta_task", "main": "main.js", "places": ["home"]
+  },
+  {
+    "id": "game-doctor",
+    "name": { "en": "One-Click Diagnosis", "zh-CN": "一键诊断" },
+    "description": { "en": "Diagnose common issues with Star Citizen", "zh-CN": "一键诊断星际公民常见问题" },
+    "version": "1.0.0", "api": "1.0", "author": "StarCitizenToolBox", "icon": "auto_deploy_settings", "main": "main.js", "places": ["home"]
+  },
+  {
+    "id": "p4k-viewer",
+    "name": { "en": "P4K viewer", "zh-CN": "P4K 查看器" },
+    "description": { "en": "Browses, searches, previews and unpacks Data.p4k", "zh-CN": "浏览、搜索、预览和解包 Data.p4k" },
+    "version": "1.0.0", "api": "1.0", "author": "StarCitizenToolBox", "icon": "fa_file_zipper", "main": "main.js", "places": ["home"]
+  }
+]

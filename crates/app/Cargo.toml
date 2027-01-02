@@ -1,0 +1,51 @@
+[package]
+name = "sctoolbox"
+description = "SCToolBox: localization and downloads for Star Citizen."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+sctoolbox-core.workspace = true
+sctoolbox-ui.workspace = true
+sctoolbox-elevate.workspace = true
+sctoolbox-quick-input.workspace = true
+sctoolbox-translate.workspace = true
+rune.workspace = true
+rune-audio.workspace = true
+rune-notify.workspace = true
+rune-kit = { workspace = true, features = ["menu", "sortable"] }
+sctoolbox-download.workspace = true
+sctoolbox-p4k.workspace = true
+sctoolbox-telemetry.workspace = true
+sctoolbox-plugins.workspace = true
+semver = "1"
+qrcodegen = "1.8"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std"] }
+sctoolbox-keybindings.workspace = true
+sctoolbox-model.workspace = true
+sctoolbox-video.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Storage_Packaging_Appx",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+] }
+
+# Where the program is built, not where it runs: only Windows makes Windows' file.
+[target.'cfg(windows)'.build-dependencies]
+winresource = { version = "0.1.34", default-features = false }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

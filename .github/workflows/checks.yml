@@ -1,0 +1,70 @@
+name: Checks
+
+on:
+  push:
+    branches: [main, v4.0]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_NET_RETRY: 10
+  CARGO_INCREMENTAL: 0
+  PYTHONUTF8: 1
+
+jobs:
+  text:
+    name: Format, notices, scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Format (cargo fmt)
+        run: cargo fmt --check
+      - name: Scripts
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s scripts
+      - name: Third-party notices (python3 scripts/notices.py)
+        if: ${{ !cancelled() }}
+        run: |
+          cargo fetch --locked
+          python scripts/notices.py --check
+
+  crates:
+    name: ${{ matrix.system }}
+    strategy:
+      # One system's failure says nothing about the other.
+      fail-fast: false
+      matrix:
+        include:
+          - { system: Linux, runner: ubuntu-24.04 }
+          - { system: Windows, runner: windows-2025 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # Keeps dependencies only, one entry for each system and Cargo.lock, and
+      # only pushes write one. GitHub drops what wasn't used for a week, and
+      # the oldest beyond 10 GB.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.event_name == 'push' }}
+          cache-on-failure: true
+      # What failed is on the run's page, without opening the log.
+      - name: Clippy
+        run: python scripts/checks.py clippy
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: python scripts/checks.py test

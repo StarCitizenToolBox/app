@@ -8,6 +8,31 @@ StarCitizenToolBox ("SC汉化盒子") — Flutter + Rust desktop app for Star Ci
 
 Package name: `starcitizen_doctor` (v3.1.1+81). Published on Microsoft Store via MSIX packaging.
 
+## v4 (branch `v4.0`)
+
+This branch replaces the Flutter app with a native one in Rust, drawn with [rune](https://github.com/anomalyco/rune). `lib/` and `rust/` are v3: read them to see how something worked, don't change or build them. Every section below "v3" describes v3 only.
+
+- `crates/app` is the program; `crates/ui` its look, widgets and texts; `crates/core` what it does without a window; `crates/plugins` the host for plugins. The others hold one matter each. Every crate's `lib.rs` says what it is for.
+- Plugins live in their own repository, `StarCitizenToolBox/plugins`.
+- Texts are in `crates/ui/locales/*.json`, under keys that say what they are for, never the text itself. A new one goes into all five files; code reads it as `t::group::name()`. Unused texts fail a test.
+- No administrator rights by default: when a write is denied, `crates/elevate` asks for them once.
+- `docs/v4/`: pictures of v3 to compare with (`baseline/`), `plugins.md`, `elevation.md`, `linux.md`, and `release.md` for how a version is published.
+
+On NixOS run these inside `nix develop`:
+
+```bash
+cargo run -p sctoolbox
+cargo run -p sctoolbox -- --snap page.png --scene home --settle   # a page with made-up data, without a window
+cargo fmt --check
+python3 scripts/checks.py clippy    # crate by crate, as in the CI; or name some
+python3 scripts/checks.py test
+python3 scripts/notices.py          # after a change of dependencies
+```
+
+`.github/workflows/checks.yml` runs the same on Linux and Windows.
+
+# v3
+
 ## Nix (Linux)
 
 `flake.nix` provides the dev shell: Flutter, rustup (Cargokit needs it), `flutter_rust_bridge_codegen` 2.13.0, cargo-expand, and the GTK/WebKitGTK/ALSA/Vulkan libraries.

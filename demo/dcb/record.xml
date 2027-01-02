@@ -1,0 +1,22 @@
+<EntityClassDefinition.AEGS_Gladius __type="EntityClassDefinition" __ref="a1b2c3d4-0000-4000-8000-demodemodemo" __path="libs/foundry/records/entities/spaceships/aegs_gladius.xml">
+  <Components>
+    <VehicleComponentParams vehicleName="@vehicle_NameAEGS_Gladius" vehicleCareer="@vehicle_focus_combat" vehicleRole="@vehicle_class_lightfighter" crewSize="1">
+      <maxBoundingBoxSize x="17" y="20" z="5.5" />
+    </VehicleComponentParams>
+    <SEntityPhysicsControllerParams>
+      <PhysType>
+        <SEntityRigidPhysicsControllerParams Mass="48957" />
+      </PhysType>
+    </SEntityPhysicsControllerParams>
+    <SHealthComponentParams Health="2500" />
+    <SItemPortContainerComponentParams>
+      <Ports>
+        <SItemPortDef Name="hardpoint_weapon_left" MinSize="3" MaxSize="3" />
+        <SItemPortDef Name="hardpoint_weapon_right" MinSize="3" MaxSize="3" />
+        <SItemPortDef Name="hardpoint_weapon_nose" MinSize="3" MaxSize="3" />
+        <SItemPortDef Name="hardpoint_shield_generator_left" MinSize="1" MaxSize="1" />
+        <SItemPortDef Name="hardpoint_quantum_drive" MinSize="1" MaxSize="1" />
+      </Ports>
+    </SItemPortContainerComponentParams>
+  </Components>
+</EntityClassDefinition.AEGS_Gladius>

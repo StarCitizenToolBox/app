@@ -1,0 +1,722 @@
+[
+  {
+    "name": "\\data\\game2.dcb",
+    "size": 318554112,
+    "compressedSize": 66896363,
+    "dateModified": 1766000000000
+  },
+  {
+    "name": "\\data\\system.cfg",
+    "size": 1834,
+    "compressedSize": 733,
+    "dateModified": 1765740800000
+  },
+  {
+    "name": "\\data\\user.cfg.example",
+    "size": 612,
+    "compressedSize": 306,
+    "dateModified": 1764272000000
+  },
+  {
+    "name": "\\data\\localization\\english\\global.ini",
+    "size": 11402114,
+    "compressedSize": 2736507,
+    "dateModified": 1765827200000
+  },
+  {
+    "name": "\\data\\localization\\chinese_(simplified)\\global.ini",
+    "size": 10884300,
+    "compressedSize": 2612232,
+    "dateModified": 1765827200000
+  },
+  {
+    "name": "\\data\\localization\\french_(france)\\global.ini",
+    "size": 12020881,
+    "compressedSize": 2885011,
+    "dateModified": 1765827200000
+  },
+  {
+    "name": "\\data\\localization\\german_(germany)\\global.ini",
+    "size": 12311020,
+    "compressedSize": 2954644,
+    "dateModified": 1765827200000
+  },
+  {
+    "name": "\\data\\localization\\japanese_(japan)\\global.ini",
+    "size": 13900412,
+    "compressedSize": 3336098,
+    "dateModified": 1765827200000
+  },
+  {
+    "name": "\\data\\libs\\config\\defaultprofile.xml",
+    "size": 512880,
+    "compressedSize": 153864,
+    "dateModified": 1765136000000
+  },
+  {
+    "name": "\\data\\libs\\config\\actiondescriptions.xml",
+    "size": 64201,
+    "compressedSize": 19260,
+    "dateModified": 1765913600000
+  },
+  {
+    "name": "\\data\\libs\\config\\uiassignments.xml",
+    "size": 22118,
+    "compressedSize": 6635,
+    "dateModified": 1766000000000
+  },
+  {
+    "name": "\\data\\libs\\config\\keybinding_localization.xml",
+    "size": 48310,
+    "compressedSize": 14493,
+    "dateModified": 1765049600000
+  },
+  {
+    "name": "\\data\\libs\\config\\flashassets.cfg",
+    "size": 2044,
+    "compressedSize": 613,
+    "dateModified": 1765654400000
+  },
+  {
+    "name": "\\data\\libs\\config\\readme_demo.txt",
+    "size": 1208,
+    "compressedSize": 362,
+    "dateModified": 1765740800000
+  },
+  {
+    "name": "\\data\\libs\\config\\performance_profile.json",
+    "size": 7732,
+    "compressedSize": 2319,
+    "dateModified": 1765740800000
+  },
+  {
+    "name": "\\data\\libs\\config\\loading_backdrop.dds",
+    "size": 5592576,
+    "compressedSize": 1677772,
+    "dateModified": 1765827200000
+  },
+  {
+    "name": "\\data\\libs\\config\\loading_backdrop.dds.1",
+    "size": 1398144,
+    "compressedSize": 419443,
+    "dateModified": 1765049600000
+  },
+  {
+    "name": "\\data\\libs\\config\\loading_backdrop.dds.2",
+    "size": 349568,
+    "compressedSize": 104870,
+    "dateModified": 1765913600000
+  },
+  {
+    "name": "\\data\\libs\\config\\mappings\\layout_exportcontrol.xml",
+    "size": 14697,
+    "compressedSize": 3674,
+    "dateModified": 1759520000000
+  },
+  {
+    "name": "\\data\\libs\\config\\mappings\\mappings_warthog_dual.xml",
+    "size": 36651,
+    "compressedSize": 9162,
+    "dateModified": 1765654400000
+  },
+  {
+    "name": "\\data\\libs\\config\\mappings\\mappings_gladiator_dual.xml",
+    "size": 10952,
+    "compressedSize": 2738,
+    "dateModified": 1765049600000
+  },
+  {
+    "name": "\\data\\libs\\config\\mappings\\mappings_xboxone.xml",
+    "size": 23328,
+    "compressedSize": 5832,
+    "dateModified": 1763494400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\aegs\\gladius\\aegs_gladius_exterior.cga",
+    "size": 36010971,
+    "compressedSize": 21606582,
+    "dateModified": 1759347200000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\aegs\\gladius\\aegs_gladius_exterior.cgam",
+    "size": 3877950,
+    "compressedSize": 2326770,
+    "dateModified": 1759865600000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\aegs\\gladius\\aegs_gladius_interior.cgf",
+    "size": 15440920,
+    "compressedSize": 9264552,
+    "dateModified": 1758828800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\aegs\\gladius\\aegs_gladius_landing_gear.cga",
+    "size": 49162274,
+    "compressedSize": 29497364,
+    "dateModified": 1760038400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\aegs\\gladius\\aegs_gladius_cockpit.cgf",
+    "size": 30250650,
+    "compressedSize": 18150390,
+    "dateModified": 1763580800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\aegs\\gladius\\textures\\aegs_gladius_body_diff.dds",
+    "size": 5592560,
+    "compressedSize": 3914791,
+    "dateModified": 1759520000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\aegs\\gladius\\textures\\aegs_gladius_body_ddna.dds",
+    "size": 5592560,
+    "compressedSize": 3914791,
+    "dateModified": 1766000000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\aegs\\gladius\\textures\\aegs_gladius_body_spec.dds",
+    "size": 1398256,
+    "compressedSize": 978779,
+    "dateModified": 1758310400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\aegs\\gladius\\aegs_gladius.mtl",
+    "size": 63392,
+    "compressedSize": 12678,
+    "dateModified": 1762284800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\anvl\\arrow\\anvl_arrow_exterior.cga",
+    "size": 20744782,
+    "compressedSize": 12446869,
+    "dateModified": 1764358400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\anvl\\arrow\\anvl_arrow_exterior.cgam",
+    "size": 16546613,
+    "compressedSize": 9927967,
+    "dateModified": 1762284800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\anvl\\arrow\\anvl_arrow_interior.cgf",
+    "size": 8956367,
+    "compressedSize": 5373820,
+    "dateModified": 1765049600000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\anvl\\arrow\\anvl_arrow_landing_gear.cga",
+    "size": 27593641,
+    "compressedSize": 16556184,
+    "dateModified": 1764963200000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\anvl\\arrow\\anvl_arrow_cockpit.cgf",
+    "size": 26187850,
+    "compressedSize": 15712710,
+    "dateModified": 1762198400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\anvl\\arrow\\textures\\anvl_arrow_body_diff.dds",
+    "size": 22369776,
+    "compressedSize": 15658843,
+    "dateModified": 1763148800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\anvl\\arrow\\textures\\anvl_arrow_body_ddna.dds",
+    "size": 1398256,
+    "compressedSize": 978779,
+    "dateModified": 1760988800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\anvl\\arrow\\textures\\anvl_arrow_body_spec.dds",
+    "size": 22369776,
+    "compressedSize": 15658843,
+    "dateModified": 1764704000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\anvl\\arrow\\anvl_arrow.mtl",
+    "size": 57615,
+    "compressedSize": 11523,
+    "dateModified": 1765136000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\drak\\cutlass_black\\drak_cutlass_black_exterior.cga",
+    "size": 39143971,
+    "compressedSize": 23486382,
+    "dateModified": 1762803200000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\drak\\cutlass_black\\drak_cutlass_black_exterior.cgam",
+    "size": 44284454,
+    "compressedSize": 26570672,
+    "dateModified": 1759174400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\drak\\cutlass_black\\drak_cutlass_black_interior.cgf",
+    "size": 26366067,
+    "compressedSize": 15819640,
+    "dateModified": 1759692800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\drak\\cutlass_black\\drak_cutlass_black_landing_gear.cga",
+    "size": 15001420,
+    "compressedSize": 9000852,
+    "dateModified": 1758224000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\drak\\cutlass_black\\drak_cutlass_black_cockpit.cgf",
+    "size": 6764919,
+    "compressedSize": 4058951,
+    "dateModified": 1765568000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\drak\\cutlass_black\\textures\\drak_cutlass_black_body_diff.dds",
+    "size": 22369776,
+    "compressedSize": 15658843,
+    "dateModified": 1763494400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\drak\\cutlass_black\\textures\\drak_cutlass_black_body_ddna.dds",
+    "size": 5592560,
+    "compressedSize": 3914791,
+    "dateModified": 1765136000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\drak\\cutlass_black\\textures\\drak_cutlass_black_body_spec.dds",
+    "size": 1398256,
+    "compressedSize": 978779,
+    "dateModified": 1764963200000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\drak\\cutlass_black\\drak_cutlass_black.mtl",
+    "size": 57823,
+    "compressedSize": 11564,
+    "dateModified": 1762976000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\rsi\\constellation\\rsi_constellation_exterior.cga",
+    "size": 32525002,
+    "compressedSize": 19515001,
+    "dateModified": 1759001600000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\rsi\\constellation\\rsi_constellation_exterior.cgam",
+    "size": 26580625,
+    "compressedSize": 15948375,
+    "dateModified": 1764272000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\rsi\\constellation\\rsi_constellation_interior.cgf",
+    "size": 26939576,
+    "compressedSize": 16163745,
+    "dateModified": 1762112000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\rsi\\constellation\\rsi_constellation_landing_gear.cga",
+    "size": 16156930,
+    "compressedSize": 9694158,
+    "dateModified": 1758656000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\rsi\\constellation\\rsi_constellation_cockpit.cgf",
+    "size": 20013730,
+    "compressedSize": 12008238,
+    "dateModified": 1758310400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\rsi\\constellation\\textures\\rsi_constellation_body_diff.dds",
+    "size": 22369776,
+    "compressedSize": 15658843,
+    "dateModified": 1758915200000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\rsi\\constellation\\textures\\rsi_constellation_body_ddna.dds",
+    "size": 1398256,
+    "compressedSize": 978779,
+    "dateModified": 1759347200000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\rsi\\constellation\\textures\\rsi_constellation_body_spec.dds",
+    "size": 22369776,
+    "compressedSize": 15658843,
+    "dateModified": 1764185600000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\rsi\\constellation\\rsi_constellation.mtl",
+    "size": 78010,
+    "compressedSize": 15602,
+    "dateModified": 1763321600000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\misc\\prospector\\misc_prospector_exterior.cga",
+    "size": 13062907,
+    "compressedSize": 7837744,
+    "dateModified": 1760902400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\misc\\prospector\\misc_prospector_exterior.cgam",
+    "size": 27561975,
+    "compressedSize": 16537185,
+    "dateModified": 1763062400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\misc\\prospector\\misc_prospector_interior.cgf",
+    "size": 45046808,
+    "compressedSize": 27028084,
+    "dateModified": 1758396800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\misc\\prospector\\misc_prospector_landing_gear.cga",
+    "size": 39473416,
+    "compressedSize": 23684049,
+    "dateModified": 1763580800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\misc\\prospector\\misc_prospector_cockpit.cgf",
+    "size": 48040836,
+    "compressedSize": 28824501,
+    "dateModified": 1762457600000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\misc\\prospector\\textures\\misc_prospector_body_diff.dds",
+    "size": 1398256,
+    "compressedSize": 978779,
+    "dateModified": 1763494400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\misc\\prospector\\textures\\misc_prospector_body_ddna.dds",
+    "size": 1398256,
+    "compressedSize": 978779,
+    "dateModified": 1762544000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\misc\\prospector\\textures\\misc_prospector_body_spec.dds",
+    "size": 5592560,
+    "compressedSize": 3914791,
+    "dateModified": 1763062400000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\misc\\prospector\\misc_prospector.mtl",
+    "size": 16675,
+    "compressedSize": 3335,
+    "dateModified": 1763667200000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\orig\\300i\\orig_300i_exterior.cga",
+    "size": 40159960,
+    "compressedSize": 24095976,
+    "dateModified": 1762544000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\orig\\300i\\orig_300i_exterior.cgam",
+    "size": 16366277,
+    "compressedSize": 9819766,
+    "dateModified": 1758828800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\orig\\300i\\orig_300i_interior.cgf",
+    "size": 35599994,
+    "compressedSize": 21359996,
+    "dateModified": 1761680000000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\orig\\300i\\orig_300i_landing_gear.cga",
+    "size": 45238210,
+    "compressedSize": 27142926,
+    "dateModified": 1760988800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\orig\\300i\\orig_300i_cockpit.cgf",
+    "size": 11685102,
+    "compressedSize": 7011061,
+    "dateModified": 1763148800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\orig\\300i\\textures\\orig_300i_body_diff.dds",
+    "size": 1398256,
+    "compressedSize": 978779,
+    "dateModified": 1763321600000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\orig\\300i\\textures\\orig_300i_body_ddna.dds",
+    "size": 22369776,
+    "compressedSize": 15658843,
+    "dateModified": 1759865600000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\orig\\300i\\textures\\orig_300i_body_spec.dds",
+    "size": 22369776,
+    "compressedSize": 15658843,
+    "dateModified": 1763148800000
+  },
+  {
+    "name": "\\data\\objects\\spaceships\\ships\\orig\\300i\\orig_300i.mtl",
+    "size": 84622,
+    "compressedSize": 16924,
+    "dateModified": 1761334400000
+  },
+  {
+    "name": "\\data\\objects\\fps_weapons\\weapons_v7\\behr_rifle_p4ar.cgf",
+    "size": 7749404,
+    "compressedSize": 4649642,
+    "dateModified": 1762025600000
+  },
+  {
+    "name": "\\data\\objects\\fps_weapons\\weapons_v7\\gmni_smg_s71.cgf",
+    "size": 4728167,
+    "compressedSize": 2836900,
+    "dateModified": 1764531200000
+  },
+  {
+    "name": "\\data\\objects\\fps_weapons\\weapons_v7\\klwe_pistol_arclight.cgf",
+    "size": 9328397,
+    "compressedSize": 5597038,
+    "dateModified": 1765049600000
+  },
+  {
+    "name": "\\data\\objects\\vehicles\\tmbl_cyclone.cga",
+    "size": 30602721,
+    "compressedSize": 18361632,
+    "dateModified": 1765481600000
+  },
+  {
+    "name": "\\data\\objects\\vehicles\\rsi_ursa.cga",
+    "size": 8922094,
+    "compressedSize": 5353256,
+    "dateModified": 1764358400000
+  },
+  {
+    "name": "\\data\\objects\\characters\\human\\male_body.cgf",
+    "size": 6416681,
+    "compressedSize": 3850008,
+    "dateModified": 1758483200000
+  },
+  {
+    "name": "\\data\\objects\\characters\\human\\undersuit_01.cgf",
+    "size": 15213913,
+    "compressedSize": 9128347,
+    "dateModified": 1759433600000
+  },
+  {
+    "name": "\\data\\objects\\props\\crate_small.cgf",
+    "size": 356454,
+    "compressedSize": 213872,
+    "dateModified": 1761766400000
+  },
+  {
+    "name": "\\data\\objects\\props\\coffee_mug.cgf",
+    "size": 1690627,
+    "compressedSize": 1014376,
+    "dateModified": 1759433600000
+  },
+  {
+    "name": "\\data\\objects\\props\\plush_bear.cgf",
+    "size": 2053143,
+    "compressedSize": 1231885,
+    "dateModified": 1760211200000
+  },
+  {
+    "name": "\\data\\objects\\props\\vending_machine.cgf",
+    "size": 1144507,
+    "compressedSize": 686704,
+    "dateModified": 1759952000000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\112327652.wem",
+    "size": 1961859,
+    "compressedSize": 1903003,
+    "dateModified": 1758483200000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\676567501.wem",
+    "size": 4516583,
+    "compressedSize": 4381085,
+    "dateModified": 1758915200000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\465260635.wem",
+    "size": 1911534,
+    "compressedSize": 1854187,
+    "dateModified": 1762803200000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\566825638.wem",
+    "size": 2693446,
+    "compressedSize": 2612642,
+    "dateModified": 1760988800000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\103484630.wem",
+    "size": 4458934,
+    "compressedSize": 4325165,
+    "dateModified": 1760470400000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\918150683.wem",
+    "size": 3037281,
+    "compressedSize": 2946162,
+    "dateModified": 1760470400000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\214257751.wem",
+    "size": 5047072,
+    "compressedSize": 4895659,
+    "dateModified": 1759001600000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\645098869.wem",
+    "size": 3377174,
+    "compressedSize": 3275858,
+    "dateModified": 1764358400000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\501486939.wem",
+    "size": 2750343,
+    "compressedSize": 2667832,
+    "dateModified": 1760038400000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\936043811.wem",
+    "size": 8937858,
+    "compressedSize": 8669722,
+    "dateModified": 1766000000000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\743111853.wem",
+    "size": 5478436,
+    "compressedSize": 5314082,
+    "dateModified": 1760643200000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\120912992.wem",
+    "size": 1916828,
+    "compressedSize": 1859323,
+    "dateModified": 1762025600000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\992994062.wem",
+    "size": 5199230,
+    "compressedSize": 5043253,
+    "dateModified": 1763408000000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\162196678.wem",
+    "size": 4081154,
+    "compressedSize": 3958719,
+    "dateModified": 1759779200000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\184564737.wem",
+    "size": 1477026,
+    "compressedSize": 1432715,
+    "dateModified": 1760643200000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\976198296.wem",
+    "size": 1201193,
+    "compressedSize": 1165157,
+    "dateModified": 1760124800000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\922308461.wem",
+    "size": 2149911,
+    "compressedSize": 2085413,
+    "dateModified": 1764617600000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\808402051.wem",
+    "size": 8013915,
+    "compressedSize": 7773497,
+    "dateModified": 1759952000000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\277303722.wem",
+    "size": 4486912,
+    "compressedSize": 4352304,
+    "dateModified": 1760211200000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\751325257.wem",
+    "size": 7139076,
+    "compressedSize": 6924903,
+    "dateModified": 1763667200000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\679064766.wem",
+    "size": 3414754,
+    "compressedSize": 3312311,
+    "dateModified": 1762630400000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\528414718.wem",
+    "size": 6304956,
+    "compressedSize": 6115807,
+    "dateModified": 1761161600000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\655742829.wem",
+    "size": 7614680,
+    "compressedSize": 7386239,
+    "dateModified": 1764704000000
+  },
+  {
+    "name": "\\data\\sounds\\wwise\\366186631.wem",
+    "size": 3809795,
+    "compressedSize": 3695501,
+    "dateModified": 1765308800000
+  },
+  {
+    "name": "\\data\\scripts\\entities\\demo.lua",
+    "size": 2839067,
+    "compressedSize": 1419533,
+    "dateModified": 1765827200000
+  },
+  {
+    "name": "\\data\\textures\\defaults\\white.dds",
+    "size": 4938091,
+    "compressedSize": 2469045,
+    "dateModified": 1759952000000
+  },
+  {
+    "name": "\\data\\textures\\defaults\\noise.dds",
+    "size": 1933342,
+    "compressedSize": 966671,
+    "dateModified": 1759520000000
+  },
+  {
+    "name": "\\data\\prefabs\\outpost_small.xml",
+    "size": 1850317,
+    "compressedSize": 925158,
+    "dateModified": 1766000000000
+  },
+  {
+    "name": "\\data\\objectcontainers\\pu\\system\\stanton\\stanton1.socpak",
+    "size": 598533,
+    "compressedSize": 299266,
+    "dateModified": 1758224000000
+  },
+  {
+    "name": "\\data\\objectcontainers\\pu\\system\\pyro\\pyro2.socpak",
+    "size": 5297075,
+    "compressedSize": 2648537,
+    "dateModified": 1765395200000
+  },
+  {
+    "name": "\\data\\materials\\metal\\steel_brushed.mtl",
+    "size": 1923502,
+    "compressedSize": 961751,
+    "dateModified": 1765308800000
+  },
+  {
+    "name": "\\data\\ui\\buildingblocks\\mobiglas.swf",
+    "size": 266510,
+    "compressedSize": 133255,
+    "dateModified": 1762371200000
+  },
+  {
+    "name": "\\data\\animations\\human\\walk_loop.caf",
+    "size": 597394,
+    "compressedSize": 298697,
+    "dateModified": 1760384000000
+  }
+]

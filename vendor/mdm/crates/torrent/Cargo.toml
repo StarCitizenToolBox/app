@@ -1,0 +1,39 @@
+[package]
+name = "mdm-torrent"
+description = "BitTorrent and magnet downloads for Mister Download Manager (librqbit, D-014)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+# 9.1.0 and later: upstream's robustness fixes for what peers send.
+librqbit = { version = "9.1.0", default-features = false, features = ["rust-tls"] }
+# Binding as librqbit's listener does, to find a port free for TCP and uTP alike (lib.rs,
+# `port_for_both`); already in the tree through librqbit.
+librqbit-dualstack-sockets = "0.7.0"
+# The TCP probe of that port, dual-stack as librqbit's listener but without its address reuse
+# (lib.rs, `tcp_free`, #1589); already in the tree.
+socket2.workspace = true
+# The TLS setup of the session's HTTP clients (trackers, UPnP), MDM's own: a system without CA
+# certificates still starts a session (mdm_engine::tls).
+mdm-engine.workspace = true
+flate2.workspace = true
+# The session's HTTP client: its redirects and the names it looks up checked (tracker_http.rs);
+# librqbit's own reqwest, already in the tree.
+reqwest.workspace = true
+# Reading librqbit's saved session (session.json) before it starts (lib.rs).
+serde_json.workspace = true
+thiserror.workspace = true
+# MDM's log: where the session listens (lib.rs).
+tracing.workspace = true
+tokio.workspace = true
+# The blocklist file's URL, and trackers' hosts (lib.rs, trackers.rs).
+url.workspace = true
+
+
+[lints]
+workspace = true

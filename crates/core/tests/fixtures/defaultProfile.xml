@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<profile version="1" optionsVersion="2" rebindVersion="2">
+  <ActivationModes>
+    <ActivationMode name="tap" onPress="0" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="0.25" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="press" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="delayed_press" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="0.25" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="double_tap" onPress="1" onHold="0" onRelease="0" multiTap="2" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+  </ActivationModes>
+  <actionmap name="seat_general" version="1" UILabel="@ui_CGSeatGeneral" UICategory="@ui_CCSeatGeneral">
+    <action name="v_emergency_exit" activationMode="tap" keyboard="u+lshift" joystick=" " UILabel="@ui_CIEmergencyExit"/>
+    <action name="v_operator_mode_cycle_forward" activationMode="tap" keyboard="mouse3" gamepad=" " joystick=" " UILabel="@ui_x"/>
+  </actionmap>
+  <actionmap name="spaceship_movement" version="18" UILabel="@ui_CGSpaceFlightMovement" UICategory="@ui_CCSpaceFlight">
+    <action name="v_strafe_up" onPress="1" onRelease="1" keyboard="space" gamepad=" " joystick="button9" UILabel="@ui_CIStrafeUp"/>
+    <action name="v_toggle_landing_system" activationMode="tap" keyboard="n" joystick="button12" gamepad="dpad_down" UILabel="@ui_l"/>
+    <action name="v_self_destruct" activationMode="delayed_press_medium" keyboard="backspace" joystick=" " UILabel="@ui_sd">
+      <gamepad activationMode="delayed_press_medium" input=" "/>
+    </action>
+  </actionmap>
+  <actionmap name="spaceship_targeting" version="8" UILabel="@ui_t" UICategory="@ui_CCSpaceFlight">
+    <action name="lock1" activationMode="tap" keyboard="1" joystick=" " UILabel="@ui_a"/>
+    <action name="pin1_hold" activationMode="delayed_press" keyboard=" " joystick=" " UILabel="@ui_b"/>
+  </actionmap>
+  <actionmap name="player" version="27" UILabel="@ui_CGFPSMovement" UICategory="@ui_CCFPS">
+    <action name="gp_group" gamepad="thumbry" UILabel="@ui_c">
+      <gamepad><inputdata input="dpad_up"/><inputdata input="thumbr_up"/></gamepad>
+    </action>
+    <action name="jump" activationMode="press" keyboard="n" UILabel="@ui_j"/>
+  </actionmap>
+  <actionmap name="debug" version="23">
+    <action name="godmode" onPress="1" noModifiers="1" keyboard="f9"/>
+  </actionmap>
+</profile>

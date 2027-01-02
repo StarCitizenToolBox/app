@@ -48,6 +48,28 @@
             stdenv.cc.cc.lib
           ];
 
+          # What rune loads at runtime: the window, the GPU and, through
+          # fontconfig, system fonts for scripts ours has no glyphs of.
+          v4Libs = with pkgs; [
+            vulkan-loader
+            libGL
+            libxkbcommon
+            # Sound: PulseAudio or PipeWire, else ALSA.
+            libpulseaudio
+            alsa-lib
+            wayland
+            libx11
+            libxcursor
+            libxrandr
+            libxi
+            libxcb
+            fontconfig
+            dbus
+            udev
+            # Videos of plugins, loaded when the first one plays.
+            ffmpeg-headless.lib
+          ];
+
           # ffigen (run by the codegen) parses C headers with libclang, which
           # does not know where glibc's headers live on NixOS.
           frb-codegen = pkgs.writeShellScriptBin "flutter_rust_bridge_codegen" ''
@@ -130,6 +152,23 @@
               echo "StarCitizenToolBox dev shell: flutter $(flutter --version 2>/dev/null | head -1 | cut -d' ' -f2), frb $(flutter_rust_bridge_codegen --version 2>/dev/null | awk '{print $2}')"
               echo "  sct-codegen  build_runner + flutter_rust_bridge + intl_utils"
               echo "  sct-check    flutter analyze/test + cargo clippy/test"
+            '';
+          };
+
+          # The Rust app: nix develop .#v4
+          v4 = pkgs.mkShell {
+            packages = with pkgs; [
+              rustup
+              pkg-config
+              git
+              # For the schemas of the game's telemetry.
+              protobuf
+            ];
+            buildInputs = v4Libs;
+            LD_LIBRARY_PATH = "/run/opengl-driver/lib:${pkgs.lib.makeLibraryPath v4Libs}";
+            shellHook = ''
+              # One build folder for every worktree, outside the NTFS checkout.
+              export CARGO_TARGET_DIR="''${CARGO_TARGET_DIR:-$HOME/.cache/sctoolbox-v4/target}"
             '';
           };
         }

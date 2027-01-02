@@ -1,0 +1,29 @@
+[package]
+name = "sctoolbox-translate"
+description = "Translates chat lines from Chinese to English with a model on this computer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde_json.workspace = true
+# The same as the Flutter app's (rust/Cargo.toml): its model is known to run
+# with it. ONNX Runtime comes from cdn.pyke.io at the first build.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = [
+    "api-31",
+    "copy-dylibs",
+    "download-binaries",
+    "lax-feature-matching",
+    "std",
+    "tls-rustls",
+    "xnnpack",
+] }
+tokenizers = { version = "0.23.1", default-features = false, features = ["fancy-regex"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<profile version="1" optionsVersion="2" rebindVersion="2">
+  <ActivationModes>
+    <ActivationMode name="tap" onPress="0" onHold="0" onRelease="1" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="0.25" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="press" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="delayed_press" onPress="1" onHold="0" onRelease="0" multiTap="1" multiTapBlock="1" pressTriggerThreshold="0.25" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+    <ActivationMode name="double_tap" onPress="1" onHold="0" onRelease="0" multiTap="2" multiTapBlock="1" pressTriggerThreshold="-1" releaseTriggerThreshold="-1" releaseTriggerDelay="0" retriggerable="0"/>
+  </ActivationModes>
+  <actionmap name="seat_general" version="1" UILabel="@ui_CG_seat_general" UICategory="@ui_CC0">
+    <action name="v_emergency_exit" activationMode="press" keyboard="u+lshift" joystick=" " gamepad=" " UILabel="@ui_CI_v_emergency_exit"/>
+    <action name="v_eject" activationMode="press" keyboard="ralt+y" joystick=" " gamepad=" " UILabel="@ui_CI_v_eject"/>
+    <action name="v_operator_mode_cycle_forward" activationMode="press" keyboard="mouse3" joystick=" " gamepad="shoulderl+a" UILabel="@ui_CI_v_operator_mode_cycle_forward"/>
+    <action name="v_set_flight_mode" activationMode="press" keyboard=" " joystick="button20" gamepad=" " UILabel="@ui_CI_v_set_flight_mode"/>
+    <action name="v_set_mining_mode" activationMode="press" keyboard="m" joystick=" " gamepad=" " UILabel="@ui_CI_v_set_mining_mode"/>
+    <action name="v_horn" activationMode="press" keyboard="h" joystick=" " gamepad=" " UILabel="@ui_CI_v_horn"/>
+  </actionmap>
+  <actionmap name="spaceship_movement" version="1" UILabel="@ui_CG_spaceship_movement" UICategory="@ui_CC1">
+    <action name="v_pitch" activationMode="press" keyboard="maus_y" joystick="y" gamepad="thumbry" UILabel="@ui_CI_v_pitch"/>
+    <action name="v_yaw" activationMode="press" keyboard="maus_x" joystick="x" gamepad="thumbrx" UILabel="@ui_CI_v_yaw"/>
+    <action name="v_roll_left" activationMode="press" keyboard="q" joystick=" " gamepad=" " UILabel="@ui_CI_v_roll_left"/>
+    <action name="v_roll_right" activationMode="press" keyboard="e" joystick=" " gamepad=" " UILabel="@ui_CI_v_roll_right"/>
+    <action name="v_strafe_up" activationMode="press" keyboard="space" joystick="button9" gamepad=" " UILabel="@ui_CI_v_strafe_up"/>
+    <action name="v_strafe_down" activationMode="press" keyboard="lctrl" joystick="button10" gamepad=" " UILabel="@ui_CI_v_strafe_down"/>
+    <action name="v_strafe_left" activationMode="press" keyboard="a" joystick=" " gamepad=" " UILabel="@ui_CI_v_strafe_left"/>
+    <action name="v_strafe_right" activationMode="press" keyboard="d" joystick=" " gamepad=" " UILabel="@ui_CI_v_strafe_right"/>
+    <action name="v_strafe_forward" activationMode="press" keyboard="w" joystick=" " gamepad=" " UILabel="@ui_CI_v_strafe_forward"/>
+    <action name="v_strafe_back" activationMode="press" keyboard="s" joystick=" " gamepad=" " UILabel="@ui_CI_v_strafe_back"/>
+    <action name="v_afterburner" activationMode="press" keyboard="lshift" joystick="button4" gamepad="thumbl" UILabel="@ui_CI_v_afterburner"/>
+    <action name="v_space_brake" activationMode="press" keyboard="x" joystick="button3" gamepad="b" UILabel="@ui_CI_v_space_brake"/>
+    <action name="v_toggle_landing_system" activationMode="press" keyboard="n" joystick="button12" gamepad="dpad_down" UILabel="@ui_CI_v_toggle_landing_system"/>
+    <action name="v_ifcs_vector_decoupling_toggle" activationMode="press" keyboard="lalt+c" joystick="button6" gamepad=" " UILabel="@ui_CI_v_ifcs_vector_decoupling_toggle"/>
+  </actionmap>
+  <actionmap name="spaceship_quantum" version="1" UILabel="@ui_CG_spaceship_quantum" UICategory="@ui_CC1">
+    <action name="v_toggle_qdrive_engagement" activationMode="press" keyboard="b" joystick="button14" gamepad=" " UILabel="@ui_CI_v_toggle_qdrive_engagement"/>
+    <action name="v_toggle_quantum_mode" activationMode="press" keyboard="lalt+b" joystick=" " gamepad=" " UILabel="@ui_CI_v_toggle_quantum_mode"/>
+  </actionmap>
+  <actionmap name="spaceship_targeting" version="1" UILabel="@ui_CG_spaceship_targeting" UICategory="@ui_CC0">
+    <action name="v_target_cycle_hostile_fwd" activationMode="press" keyboard="5" joystick="hat1_up" gamepad="y" UILabel="@ui_CI_v_target_cycle_hostile_fwd"/>
+    <action name="v_target_nearest_hostile" activationMode="press" keyboard="4" joystick=" " gamepad=" " UILabel="@ui_CI_v_target_nearest_hostile"/>
+    <action name="v_target_lock_index_1" activationMode="press" keyboard="1" joystick=" " gamepad=" " UILabel="@ui_CI_v_target_lock_index_1"/>
+    <action name="v_target_pin_index_1" activationMode="press" keyboard="lalt+1" joystick=" " gamepad=" " UILabel="@ui_CI_v_target_pin_index_1"/>
+    <action name="v_target_unlock" activationMode="press" keyboard="lalt+t" joystick=" " gamepad=" " UILabel="@ui_CI_v_target_unlock"/>
+  </actionmap>
+  <actionmap name="spaceship_weapons" version="1" UILabel="@ui_CG_spaceship_weapons" UICategory="@ui_CC0">
+    <action name="v_attack1_group1" activationMode="press" keyboard="mouse1" joystick="button1" gamepad="triggerr_btn" UILabel="@ui_CI_v_attack1_group1"/>
+    <action name="v_attack1_group2" activationMode="press" keyboard="mouse2" joystick="button2" gamepad="triggerl_btn" UILabel="@ui_CI_v_attack1_group2"/>
+    <action name="v_weapon_cycle_missile_fwd" activationMode="press" keyboard="g" joystick=" " gamepad=" " UILabel="@ui_CI_v_weapon_cycle_missile_fwd"/>
+    <action name="v_weapon_launch_missile" activationMode="press" keyboard="mouse3" joystick="button7" gamepad=" " UILabel="@ui_CI_v_weapon_launch_missile"/>
+  </actionmap>
+  <actionmap name="spaceship_defensive" version="1" UILabel="@ui_CG_spaceship_defensive" UICategory="@ui_CC0">
+    <action name="v_weapon_countermeasure_decoy_launch" activationMode="press" keyboard="h" joystick="button15" gamepad=" " UILabel="@ui_CI_v_weapon_countermeasure_decoy_launch"/>
+    <action name="v_weapon_countermeasure_noise_launch" activationMode="press" keyboard="j" joystick="button16" gamepad=" " UILabel="@ui_CI_v_weapon_countermeasure_noise_launch"/>
+    <action name="v_shield_raise_level_forward" activationMode="press" keyboard="np_8" joystick=" " gamepad=" " UILabel="@ui_CI_v_shield_raise_level_forward"/>
+  </actionmap>
+  <actionmap name="player" version="1" UILabel="@ui_CG_player" UICategory="@ui_CC2">
+    <action name="jump" activationMode="press" keyboard="space" joystick=" " gamepad="a" UILabel="@ui_CI_jump"/>
+    <action name="crouch" activationMode="press" keyboard="lctrl" joystick=" " gamepad="b" UILabel="@ui_CI_crouch"/>
+    <action name="prone" activationMode="press" keyboard="x" joystick=" " gamepad=" " UILabel="@ui_CI_prone"/>
+    <action name="sprint" activationMode="press" keyboard="lshift" joystick=" " gamepad="thumbl" UILabel="@ui_CI_sprint"/>
+    <action name="reload" activationMode="press" keyboard="r" joystick=" " gamepad="x" UILabel="@ui_CI_reload"/>
+    <action name="selectpistol" activationMode="press" keyboard="1" joystick=" " gamepad=" " UILabel="@ui_CI_selectpistol"/>
+    <action name="selectprimary" activationMode="press" keyboard="2" joystick=" " gamepad=" " UILabel="@ui_CI_selectprimary"/>
+    <action name="mobiglas" activationMode="press" keyboard="f1" joystick=" " gamepad="back" UILabel="@ui_CI_mobiglas"/>
+    <action name="toggle_flashlight" activationMode="press" keyboard="t" joystick=" " gamepad=" " UILabel="@ui_CI_toggle_flashlight"/>
+  </actionmap>
+  <actionmap name="player_choice" version="1" UILabel="@ui_CG_player_choice" UICategory="@ui_CC2">
+    <action name="pc_interaction_mode" activationMode="press" keyboard="f" joystick=" " gamepad=" " UILabel="@ui_CI_pc_interaction_mode"/>
+    <action name="pc_personal_thought" activationMode="press" keyboard="lalt+f" joystick=" " gamepad=" " UILabel="@ui_CI_pc_personal_thought"/>
+  </actionmap>
+</profile>

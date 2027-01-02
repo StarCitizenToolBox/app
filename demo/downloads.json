@@ -1,0 +1,90 @@
+{
+  "globalStat": {
+    "downloadSpeed": 64382566,
+    "uploadSpeed": 3355443,
+    "numActive": 2,
+    "numWaiting": 2
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Data.p4k",
+      "status": "live",
+      "totalBytes": 159558035046,
+      "downloadedBytes": 68612102553,
+      "uploadedBytes": 2254857830,
+      "downloadSpeed": 55364812,
+      "uploadSpeed": 3040870,
+      "progress": 0.43,
+      "numPeers": 38,
+      "outputFolder": "C:\\Program Files\\Roberts Space Industries\\StarCitizen\\LIVE"
+    },
+    {
+      "id": 2,
+      "name": "SC_Translate_Model_opus_mt_zh_en",
+      "status": "live",
+      "totalBytes": 327155712,
+      "downloadedBytes": 300941312,
+      "uploadedBytes": 12582912,
+      "downloadSpeed": 9017753,
+      "uploadSpeed": 314572,
+      "progress": 0.92,
+      "numPeers": 11,
+      "outputFolder": "C:\\Users\\demo\\AppData\\Roaming\\SCToolbox\\models"
+    },
+    {
+      "id": 3,
+      "name": "Data.p4k (PTU)",
+      "status": "checking",
+      "totalBytes": 162349763788,
+      "downloadedBytes": 104582453657,
+      "uploadedBytes": 0,
+      "downloadSpeed": 0,
+      "uploadSpeed": 0,
+      "progress": 0.644,
+      "numPeers": 0,
+      "outputFolder": "C:\\Program Files\\Roberts Space Industries\\StarCitizen\\PTU"
+    },
+    {
+      "id": 4,
+      "name": "Demo_Shader_Pack",
+      "status": "paused",
+      "totalBytes": 2576980377,
+      "downloadedBytes": 644245094,
+      "uploadedBytes": 41943040,
+      "downloadSpeed": 0,
+      "uploadSpeed": 0,
+      "progress": 0.25,
+      "numPeers": 0,
+      "outputFolder": "D:\\Downloads"
+    },
+    {
+      "id": 5,
+      "name": "Demo_Archive_2025",
+      "status": "error",
+      "totalBytes": 5476083302,
+      "downloadedBytes": 1395864371,
+      "uploadedBytes": 0,
+      "downloadSpeed": 0,
+      "uploadSpeed": 0,
+      "progress": 0.255,
+      "numPeers": 0,
+      "outputFolder": "D:\\Downloads"
+    }
+  ],
+  "completed": [
+    {
+      "id": 6,
+      "name": "Demo_Voice_Pack",
+      "status": "finished",
+      "totalBytes": 901775360,
+      "downloadedBytes": 901775360,
+      "uploadedBytes": 125829120,
+      "downloadSpeed": 0,
+      "uploadSpeed": 0,
+      "progress": 1.0,
+      "numPeers": 0,
+      "outputFolder": "D:\\Downloads"
+    }
+  ]
+}

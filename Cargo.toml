@@ -1,0 +1,90 @@
+# The v4 desktop app. `rust/` is the Flutter app's crate, kept as a reference
+# with its own lock file.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["rust", "rust_builder", "vendor"]
+
+[workspace.package]
+version = "4.0.0-alpha.1"
+edition = "2024"
+rust-version = "1.99"
+license = "GPL-3.0-only"
+repository = "https://github.com/StarCitizenToolBox/app"
+
+[workspace.dependencies]
+sctoolbox-asar = { path = "crates/asar" }
+sctoolbox-core = { path = "crates/core" }
+sctoolbox-download = { path = "crates/download" }
+sctoolbox-elevate = { path = "crates/elevate" }
+sctoolbox-ui = { path = "crates/ui" }
+sctoolbox-p4k = { path = "crates/p4k" }
+sctoolbox-text = { path = "crates/text" }
+sctoolbox-telemetry = { path = "crates/telemetry" }
+sctoolbox-keybindings = { path = "crates/keybindings" }
+sctoolbox-model = { path = "crates/model" }
+sctoolbox-plugins = { path = "crates/plugins" }
+sctoolbox-quick-input = { path = "crates/quick-input" }
+sctoolbox-translate = { path = "crates/translate" }
+sctoolbox-video = { path = "crates/video" }
+# Pre-release: pinned by commit, both crates together.
+rune = { git = "https://github.com/anomalyco/rune", rev = "43e2e37e6f8414d668d487ba6b7d4f499924f653" }
+rune-image = { git = "https://github.com/anomalyco/rune", rev = "43e2e37e6f8414d668d487ba6b7d4f499924f653", default-features = false }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "43e2e37e6f8414d668d487ba6b7d4f499924f653", default-features = false }
+# Of the same commit.
+rune-x11 = { git = "https://github.com/anomalyco/rune", rev = "43e2e37e6f8414d668d487ba6b7d4f499924f653" }
+rune-notify = { git = "https://github.com/anomalyco/rune", rev = "43e2e37e6f8414d668d487ba6b7d4f499924f653" }
+rune-audio = { git = "https://github.com/anomalyco/rune", rev = "43e2e37e6f8414d668d487ba6b7d4f499924f653" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+
+[profile.release]
+strip = "symbols"
+
+# What users get: a tenth smaller, and twice as long to build.
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+
+# Line numbers in panics without the gigabytes of full debug info.
+[profile.dev]
+debug = "line-tables-only"
+
+# Debug builds draw every frame and unpack archives: optimize what is not ours.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# Reads archives with a million files.
+[profile.dev.package.sctoolbox-core]
+opt-level = 2
+
+# Draws models, pixel by pixel.
+[profile.dev.package.sctoolbox-model]
+opt-level = 3
+
+# Takes the pictures of a video from the decoder, a few million bytes each.
+[profile.dev.package.sctoolbox-video]
+opt-level = 3
+
+# Our fork of Mister Download Manager's librqbit 9.1.0 (vendor/mdm/README.md),
+# which its crates are written against. All from one commit.
+[patch.crates-io]
+librqbit = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-bencode = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-buffers = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-clone-to-owned = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-core = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-dht = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-lsd = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-peer-protocol = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-sha1-wrapper = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-tracker-comms = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-upnp = { git = "https://github.com/StarCitizenToolBox/rqbit.git", rev = "40f4dc415f381a614c83eb449cb1334d5de2df87" }
+librqbit-utp = { git = "https://github.com/ikatson/librqbit-utp.git", rev = "06e1c53c8df6edb2830d6aab64a6d4bed8479908" }

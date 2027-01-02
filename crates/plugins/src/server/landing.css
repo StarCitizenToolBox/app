@@ -1,0 +1,139 @@
+:root {
+  color-scheme: dark light;
+  font: 17px/1.5 system-ui, sans-serif;
+  --page: #10141b;
+  --card: #1a2029;
+  --text: #eef2f7;
+  --quiet: #9aa7b8;
+  --accent: #4ba3e3;
+  --press: #1673b8;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --page: #f2f4f7;
+    --card: #ffffff;
+    --text: #17202b;
+    --quiet: #566375;
+    --accent: #1673b8;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background: var(--page);
+  color: var(--text);
+}
+main {
+  display: grid;
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--card);
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+p {
+  margin: 0;
+}
+.why {
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+.own {
+  margin-top: 16px;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.go {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  margin-top: 20px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--press);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+details {
+  margin-top: 8px;
+  color: var(--quiet);
+  font-size: 15px;
+}
+summary {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+dl {
+  margin: 0;
+}
+dt {
+  color: var(--text);
+}
+dd {
+  margin: 0 0 8px;
+}
+
+/* A phone on its side has 300 pixels or so. */
+@media (orientation: landscape) and (max-height: 500px) {
+  body {
+    place-items: start center;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: 8px;
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 20px;
+    max-width: 720px;
+    padding: 14px 18px 8px;
+  }
+  h1,
+  .why,
+  details {
+    grid-column: 1 / -1;
+  }
+  h1 {
+    margin-bottom: 2px;
+    font-size: 20px;
+  }
+  .why {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .own,
+  .go {
+    align-self: center;
+    margin-top: 10px;
+  }
+  .own {
+    font-size: 17px;
+  }
+  .go {
+    min-width: 140px;
+  }
+  details {
+    margin-top: 2px;
+  }
+}

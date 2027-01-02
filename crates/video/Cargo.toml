@@ -1,0 +1,17 @@
+[package]
+name = "sctoolbox-video"
+description = "Plays MP4 files with H.264 and AAC through the decoder the system has."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+rune.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+rune-audio.workspace = true
+
+[lints]
+workspace = true

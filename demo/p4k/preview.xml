@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<profile version="1" optionsVersion="2" rebindVersion="2">
+  <!-- 演示用的预览文本 -->
+  <platforms>
+    <PC keyboard="1" gamepad="1" joystick="1" keyboardmouseclick="1" />
+  </platforms>
+  <actionmap name="spaceship_movement" version="18" UILabel="@ui_CGSpaceFlightMovement">
+    <action name="v_pitch" onPress="1" onRelease="1" keyboard="maus_y" joystick=" " UILabel="@ui_CIpitch" />
+    <action name="v_yaw" onPress="1" onRelease="1" keyboard="maus_x" joystick=" " UILabel="@ui_CIyaw" />
+    <action name="v_roll_left" onPress="1" onRelease="1" keyboard="q" joystick=" " UILabel="@ui_CIroll_left" />
+    <action name="v_roll_right" onPress="1" onRelease="1" keyboard="e" joystick=" " UILabel="@ui_CIroll_right" />
+    <action name="v_strafe_up" onPress="1" onRelease="1" keyboard="space" joystick=" " UILabel="@ui_CIstrafe_up" />
+    <action name="v_strafe_down" onPress="1" onRelease="1" keyboard="lctrl" joystick=" " UILabel="@ui_CIstrafe_down" />
+    <action name="v_strafe_left" onPress="1" onRelease="1" keyboard="a" joystick=" " UILabel="@ui_CIstrafe_left" />
+    <action name="v_strafe_right" onPress="1" onRelease="1" keyboard="d" joystick=" " UILabel="@ui_CIstrafe_right" />
+    <action name="v_strafe_forward" onPress="1" onRelease="1" keyboard="w" joystick=" " UILabel="@ui_CIstrafe_forward" />
+    <action name="v_strafe_back" onPress="1" onRelease="1" keyboard="s" joystick=" " UILabel="@ui_CIstrafe_back" />
+    <action name="v_afterburner" onPress="1" onRelease="1" keyboard="lshift" joystick=" " UILabel="@ui_CIafterburner" />
+    <action name="v_space_brake" onPress="1" onRelease="1" keyboard="x" joystick=" " UILabel="@ui_CIspace_brake" />
+    <action name="v_toggle_landing_system" onPress="1" onRelease="1" keyboard="n" joystick=" " UILabel="@ui_CItoggle_landing_system" />
+    <action name="v_autoland" onPress="1" onRelease="1" keyboard="n" joystick=" " UILabel="@ui_CIautoland" />
+    <action name="v_ifcs_toggle_cruise_control" onPress="1" onRelease="1" keyboard="lalt+c" joystick=" " UILabel="@ui_CIifcs_toggle_cruise_control" />
+  </actionmap>
+</profile>

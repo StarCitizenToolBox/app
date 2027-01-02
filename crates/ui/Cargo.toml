@@ -1,0 +1,24 @@
+[package]
+name = "sctoolbox-ui"
+description = "Theme, icons, language and widgets shared by every window."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+rune.workspace = true
+rune-kit = { workspace = true, features = ["code-editor", "syntax"] }
+memchr = "2"
+regex = "1"
+png = "0.18"
+serde.workspace = true
+serde_json.workspace = true
+intl_pluralrules = "7"
+unic-langid = "0.9"
+
+[build-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,27 @@
+[package]
+name = "sctoolbox-download"
+description = "The download engine behind one small interface."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+mdm-engine = { path = "../../vendor/mdm/crates/engine", default-features = false }
+mdm-torrent = { path = "../../vendor/mdm/crates/torrent" }
+parking_lot = "0.12"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+url = "2"
+
+[dev-dependencies]
+# Makes the tests' torrents.
+librqbit = { version = "9.1.0", default-features = false }
+
+[lints]
+workspace = true

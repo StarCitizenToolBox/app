@@ -1,0 +1,56 @@
+{
+  "selectedLanguage": "chinese_(simplified)",
+  "installedVersion": "4.5.0(LIVE)_V3",
+  "enabled": true,
+  "advanced": false,
+  "inputMethodVersion": "1.0.7",
+  "extensions": [
+    {
+      "file": "mission_hint.ini",
+      "version": "1.2.0",
+      "name": "任务提示增强"
+    },
+    {
+      "file": "ore_info.ini",
+      "version": "0.9.1",
+      "name": "矿物信息标注"
+    }
+  ],
+  "installedExtensions": {
+    "mission_hint.ini": "1.2.0"
+  },
+  "versions": [
+    {
+      "enable": true,
+      "versionName": "4.5.0(LIVE)_V4",
+      "updateAt": "2026-12-29 20:15:00",
+      "info": "简体中文汉化",
+      "game_channel": "PU",
+      "note": "修正任务文本，补充新增物品名称"
+    },
+    {
+      "enable": true,
+      "versionName": "4.5.0(LIVE)_V3",
+      "updateAt": "2026-12-21 18:40:00",
+      "info": "简体中文汉化",
+      "game_channel": "PU",
+      "note": "常规更新"
+    },
+    {
+      "enable": true,
+      "versionName": "4.5.0(LIVE)_CNE_V4",
+      "updateAt": "2026-12-29 20:15:00",
+      "info": "简体中文半汉化（物品名称英文版）",
+      "game_channel": "PU",
+      "note": "物品与地点名称保留英文"
+    },
+    {
+      "enable": false,
+      "versionName": "4.4.0(LIVE)_V9",
+      "updateAt": "2026-11-18 12:00:00",
+      "info": "简体中文汉化（旧版本）",
+      "game_channel": "PU",
+      "note": "游戏版本已过期"
+    }
+  ]
+}

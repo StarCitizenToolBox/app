@@ -1,0 +1,10 @@
+[package]
+name = "sctoolbox-text"
+description = "Text of other programs, whatever its bytes: what is not UTF-8 goes back as it was."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true

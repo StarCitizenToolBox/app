@@ -1,0 +1,8 @@
+<2027-01-01T10:00:00.000Z> Log started on Fri Jan  1 10:00:00 2027
+<2027-01-01T10:00:41.120Z> [Notice] <AccountLoginCharacterStatus_Character> Character: createdAt 1 - updatedAt 2 - geid 200000000001 - accountId 1 - name Test_Pilot - state STATE_CURRENT [Team_GameServices][Login]
+<2027-01-01T10:02:10.500Z> [Notice] <LoadingScreen> Loading screen for pu : SC_Frontend closed after 42.25 seconds [Team_Engine]
+<2027-01-01T10:20:00.000Z> [Notice] <RequestLocationInventory> Player[Test_Pilot] requested inventory for Location[Stanton2_Orison] [Team_CoreGameplayFeatures][Inventory]
+<2027-01-01T10:41:00.000Z> [Notice] <FatalCollision> Fatal Collision occured for vehicle ANVL_Hornet_F7A_Mk2_100 [Part: body, Pos: x: 1, Zone: OOC_Stanton_2, PlayerPilot: 1] after hitting entity: asteroid_7 [Distance: 12.5] [Team_VehicleFeatures]
+<2027-01-01T10:42:00.000Z> [Notice] <Vehicle Destruction> CVehicle::OnAdvanceDestroyLevel: Vehicle 'ANVL_Hornet_F7A_Mk2_100' [100] in zone 'OOC_Stanton_2' [pos x: 1] driven by 'unknown' [0] advanced from destroy level 1 to 2 caused by 'Test_Pilot' [200000000001] with 'Collision' [Team_VehicleFeatures]
+<2027-01-01T10:42:01.000Z> [Notice] <[ActorState] Dead> CSCActorControlledStateDead: Actor 'Test_Pilot' [200000000001] ejected from zone 'ANVL_Hornet_F7A_Mk2_100' [100] to zone 'OOC_Stanton_2' [7] due to previous zone being in a destroyed vehicle [Team_ActorTech]
+<2027-01-01T12:03:04.000Z> [Notice] <Something> An ordinary line

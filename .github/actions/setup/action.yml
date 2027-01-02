@@ -1,0 +1,34 @@
+name: Set up the build
+description: Rust, protoc and, on Linux, what the programs load. One place for their versions.
+
+runs:
+  using: composite
+  steps:
+    # CARGO_HOME, RUSTUP_HOME and TEMP next to the checkout: faster than C:.
+    - if: runner.os == 'Windows'
+      shell: pwsh
+      run: .github/scripts/setup-dev-drive.ps1
+
+    - name: Rust
+      shell: bash
+      run: |
+        rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt
+        rustup default 1.99.1
+        rustc -vV
+
+    - if: runner.os == 'Linux'
+      name: python, as it is called on Windows
+      shell: bash
+      run: command -v python || sudo ln -s /usr/bin/python3 /usr/local/bin/python
+
+    - name: protoc, for the schemas of the game's telemetry
+      shell: bash
+      run: python scripts/fetch.py protoc "$RUNNER_TEMP/protoc" >> "$GITHUB_ENV"
+
+    # Loaded when a program runs, not linked.
+    - if: runner.os == 'Linux'
+      name: Libraries
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends libvulkan1 mesa-vulkan-drivers libxkbcommon0 libwayland-client0 fontconfig dbus

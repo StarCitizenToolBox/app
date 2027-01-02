@@ -1,21 +1,17 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
 version: 2
 updates:
-  - package-ecosystem: "pub" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  # Rune is pinned by commit and its crates move together: by hand.
+  - package-ecosystem: cargo
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
+    groups:
+      minor:
+        update-types: [minor, patch]
     ignore:
-      # ffigen 21 generates struct allocation helpers that are incompatible
-      # with flutter_rust_bridge_codegen 2.13.0.
-      - dependency-name: "ffigen"
-        update-types: ["version-update:semver-major"]
-      
-  - package-ecosystem: "cargo" # See documentation for possible values
-    directory: "/rust" # Location of package manifests
+      # The model is known to run with this one.
+      - dependency-name: ort
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/setup]
     schedule:
-      interval: "weekly"
+      interval: monthly

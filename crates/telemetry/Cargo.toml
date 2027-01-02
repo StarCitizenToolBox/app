@@ -1,0 +1,32 @@
+[package]
+name = "sctoolbox-telemetry"
+description = "The game's telemetry for plugins, through the official Star Citizen SDK."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sctoolbox-plugins.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+# Under the Star Citizen Developer Terms and Licence: see `sdk/`.
+sc-telemetry-client = { git = "https://github.com/cig-oss/starcitizen-sdk", rev = "00ce583d9a1788de2fa23da08b6840db21c7c2a0" }
+sc-telemetry-proto = { git = "https://github.com/cig-oss/starcitizen-sdk", rev = "00ce583d9a1788de2fa23da08b6840db21c7c2a0" }
+prost = "0.14"
+prost-reflect = "0.16"
+tokio = { version = "1", features = ["rt", "macros", "sync", "time", "net"] }
+getrandom = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+
+[dev-dependencies]
+sc-telemetry-mock = { git = "https://github.com/cig-oss/starcitizen-sdk", rev = "00ce583d9a1788de2fa23da08b6840db21c7c2a0" }
+sctoolbox-plugins = { workspace = true, features = ["testing"] }
+tempfile = "3"
+
+[lints]
+workspace = true

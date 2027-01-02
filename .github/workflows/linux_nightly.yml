@@ -1,93 +1,68 @@
-name: "Linux Nightly Build"
+name: Linux Nightly Build
+
+# Runs by the clock only from the default branch. By hand, from any.
 on:
-    schedule:
-        - cron: "0 0 * * *" # every day at midnight
-    workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      release:
+        description: For users. Stops if anything is missing
+        type: boolean
+        default: false
 
 permissions:
-    contents: read
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_NET_RETRY: 10
+  PYTHONUTF8: 1
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
-        env:
-            CARGOKIT_CARGO_PROFILE: dist
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v7
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
 
-            - name: Install Linux dependencies
-              run: |
-                sudo apt-get update
-                # libwebkit2gtk-4.1-dev is required for wry webview (4.0 is not available in Ubuntu 24.04+)
-                sudo apt-get install -y \
-                  clang cmake ninja-build pkg-config nasm \
-                  libgtk-3-dev liblzma-dev \
-                  libsecret-1-dev libjsoncpp-dev \
-                  libnotify-dev libayatana-appindicator3-dev \
-                  libwebkit2gtk-4.1-dev libasound2-dev
+      # No cache: what users get is made from the sources alone.
+      - name: Build
+        run: cargo build --locked --profile dist -p sctoolbox
 
-            - name: Set up Flutter
-              uses: subosito/flutter-action@v2
-              with:
-                channel: 'stable'
-                cache: true
-                cache-key: 'flutter-:os:-:channel:-:version:-:arch:-:hash:' # optional, change this to force refresh cache
-                cache-path: '${{ runner.tool_cache }}/flutter/:channel:-:version:-:arch:' # optional, change this to specify the cache path
+      # Until preinstalled.json has versions, a build to try goes without.
+      - name: Is there a list of plugins to bring along?
+        id: plugins
+        shell: bash
+        run: python -c "import json; print('listed=' + str(all('sha512' in p for p in json.load(open('preinstalled.json'))['plugins'])).lower())" >> "$GITHUB_OUTPUT"
+      - if: steps.plugins.outputs.listed == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: StarCitizenToolBox/plugins
+          path: target/plugins
+          persist-credentials: false
+      - if: steps.plugins.outputs.listed == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - if: steps.plugins.outputs.listed == 'true'
+        name: Fetch the plugins
+        run: node target/plugins/scripts/bundle.mjs --list preinstalled.json --to target/preinstalled
 
-            - run: flutter --version    
+      - name: Package
+        shell: bash
+        run: >-
+          python scripts/package.py target/dist/sctoolbox --to target/packages
+          ${{ steps.plugins.outputs.listed == 'true' && '--plugins target/preinstalled' || '--no-plugins' }}
+          ${{ inputs.release && '--release' || '' }}
 
-            - name: Set up Rust
-              uses: dtolnay/rust-toolchain@stable
-
-            - name: Rust Version  
-              run: |
-                    rustup --version  
-                    cargo --version
-            # Before Rust Cache: its key hashes Cargo.lock. Updating afterwards
-            # left the key on the committed lockfile, the restore was an exact
-            # hit, and rust-cache never saves over an exact hit, so the cache
-            # went stale.
-            - name: Rust cargo update
-              run: cargo update
-              working-directory: rust
-
-            # rust/target: cargo-expand check build from frb codegen.
-            # cargokit_build: the dist build cargokit runs under flutter build
-            # (CARGOKIT_TEMP_DIR in rust_builder/cargokit/cmake/cargokit.cmake).
-            - name: Rust Cache
-              uses: Swatinem/rust-cache@v2
-              with:
-                workspaces: |
-                  rust -> target
-                  rust -> ../build/linux/x64/release/plugins/rust_builder/cargokit_build
-                cache-all-crates: true
-                # Tools come from install-action below; caching bin/ would
-                # keep stale versions around.
-                cache-bin: false
-
-            - name: Flutter pub get
-              run: flutter pub get  
-            - name: Flutter build runner
-              run: dart run build_runner build --delete-conflicting-outputs  
-            # Prebuilt binaries (cargo-binstall fallback) instead of compiling
-            # both tools with cargo install.
-            - name: Set up Flutter rust bridge
-              uses: taiki-e/install-action@v2
-              with:
-                tool: cargo-expand,flutter_rust_bridge_codegen@2.13.0
-
-            - name: Flutter Rust bridge generate
-              run: flutter_rust_bridge_codegen generate
-            - name: flutter gen l10n
-              run: | 
-                    flutter pub global activate intl_utils
-                    flutter pub global run intl_utils:generate
-            - name: Flutter build Linux
-              run: flutter build linux -v
-
-            - name: Archive build
-              uses: actions/upload-artifact@v7
-              with:
-                name: linux
-                path: build/linux/x64/release/bundle
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux
+          path: target/packages
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

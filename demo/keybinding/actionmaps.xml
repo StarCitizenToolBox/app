@@ -1,0 +1,21 @@
+<ActionMaps>
+ <ActionProfiles version="1" optionsVersion="2" rebindVersion="2" profileName="default">
+  <options type="keyboard" instance="1" Product="Keyboard  {6F1D2B61-D5A0-11CF-BFC7-444553540000}"/>
+  <options type="joystick" instance="1" Product=" VKB-Sim Gladiator NXT R   {0200231D-0000-0000-0000-504944564944}"/>
+  <options type="joystick" instance="2" Product=" VKB-Sim Gladiator NXT L   {0201231D-0000-0000-0000-504944564944}"/>
+  <modifiers />
+  <actionmap name="spaceship_movement">
+   <action name="v_strafe_up"><rebind input="js2_button5"/></action>
+   <action name="v_afterburner"><rebind input="js2_button1"/></action>
+   <action name="v_roll_left"><rebind input="js2_x"/></action>
+   <action name="v_space_brake"><rebind input="kb1_lalt+x"/></action>
+  </actionmap>
+  <actionmap name="spaceship_targeting">
+   <action name="v_target_lock_index_1"><rebind input="js1_hat1_left"/></action>
+   <action name="v_target_nearest_hostile"><rebind input="js1_hat1_left"/></action>
+  </actionmap>
+  <actionmap name="spaceship_weapons">
+   <action name="v_weapon_launch_missile"><rebind input="js1_ "/></action>
+  </actionmap>
+ </ActionProfiles>
+</ActionMaps>

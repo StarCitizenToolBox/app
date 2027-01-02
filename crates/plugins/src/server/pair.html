@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{language}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/~/pair.css" />
+    <script src="/~/pair.js" defer></script>
+  </head>
+  <body>
+    <form data-wrong="{wrong}" data-closed="{closed}" data-wait="{wait}" data-offline="{offline}">
+      <p class="brand">SCToolBox</p>
+      <h1>{title}</h1>
+      <label for="code">{hint}</label>
+      <input id="code" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]*" minlength="6" required />
+      <button disabled>{button}</button>
+      <p class="note" role="status"></p>
+    </form>
+  </body>
+</html>

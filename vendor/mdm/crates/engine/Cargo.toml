@@ -1,0 +1,102 @@
+[package]
+name = "mdm-engine"
+description = "MDM download engine: dynamic segmentation, workers, resume"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[features]
+default = ["browser-connection"]
+# The browser-like connection for sites whose bot check refuses MDM's own (#668,
+# src/browserlike.rs). Without it a bot check's refusal stands (the browser takes the download).
+browser-connection = ["dep:wreq", "dep:wreq-util", "dep:rustls-native-certs"]
+
+[dependencies]
+wreq = { workspace = true, optional = true }
+wreq-util = { workspace = true, optional = true }
+rustls-native-certs = { workspace = true, optional = true }
+webpki-root-certs.workspace = true
+# Mozilla's name constraints, which webpki-root-certs' plain certificates don't carry (tls.rs).
+webpki-roots.workspace = true
+bytes.workspace = true
+craft-atomic.workspace = true
+serde_json.workspace = true
+futures.workspace = true
+percent-encoding.workspace = true
+reqwest.workspace = true
+cookie_store.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+url.workspace = true
+httpdate.workspace = true
+sha2.workspace = true
+md-5.workspace = true
+sha1.workspace = true
+crc32fast.workspace = true
+# Files taken out of a ZIP on its server (src/remotezip.rs, #1775): Deflate (already in the tree).
+flate2.workspace = true
+# Content codings (src/coding.rs, #2643): Brotli and Zstandard bodies decoded once they have
+# arrived (both already in the tree: the app's catalogs, the browser-like connection's wreq).
+brotli-decompressor = "6.4.0"
+zstd = { version = "0.14.3", default-features = false }
+base64.workspace = true
+hex.workspace = true
+# Proxy auto-config scripts (src/pac.rs): QuickJS, built from C (no bindgen: its bindings come
+# with it). Only the language: no module loader, no file or OS access.
+rquickjs = { version = "0.14.0", default-features = false, features = ["std"] }
+suppaftp.workspace = true
+tokio-socks.workspace = true
+hickory-resolver.workspace = true
+socket2.workspace = true
+network-interface.workspace = true
+hyper-util.workspace = true
+# The client's connector timed, a layer around it (src/server.rs; already in the tree).
+tower-layer = "0.3.3"
+tower-service = "0.3.3"
+# A name shortened to fit a path is cut between characters as they show (#1102; already in the tree).
+unicode-segmentation = "1.13.3"
+# hyper-util's proxy matcher takes an http::Uri (already in the tree through reqwest).
+http = "1.5.0"
+rustls.workspace = true
+rustls-platform-verifier.workspace = true
+tokio-rustls.workspace = true
+
+# The system's CA bundle on Linux and the BSDs, read once and kept (src/tls.rs `system_roots`,
+# #2640); already in the tree through rustls-platform-verifier there.
+[target.'cfg(all(unix, not(target_os = "android"), not(target_vendor = "apple")))'.dependencies]
+rustls-native-certs.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# Sparse part files (src/sparse.rs, D-008 amendment) and the free-space probe (src/disk.rs).
+windows-sys.workspace = true
+# Windows' own proxy settings for "Use system settings", without the environment's (src/net.rs, #2228);
+# the version hyper-util already reads them with.
+windows-registry = "0.6.1"
+
+# 32-bit Windows and Windows 7's builds (docs/windows-7.md): QuickJS's bindings don't come with it
+# for those targets, so they are made from its C headers as it builds (libclang, as BoringSSL's are).
+[target.'cfg(all(windows, any(target_arch = "x86", target_vendor = "win7")))'.dependencies]
+rquickjs = { version = "0.14.0", default-features = false, features = ["std", "bindgen"] }
+
+# rquickjs ships no pregenerated bindings for Android: they are generated at build time (libclang).
+[target.'cfg(target_os = "android")'.dependencies]
+rquickjs = { version = "0.14.0", default-features = false, features = ["std", "bindgen"] }
+
+[target.'cfg(unix)'.dependencies]
+# The free-space probe (src/disk.rs): statvfs and statfs, safely (already in the tree).
+rustix = { version = "1.1.6", features = ["fs"] }
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+# The free-space probe (src/disk.rs) asks for the space Finder shows, purgeable space included
+# (already in the tree through security-framework).
+core-foundation = "0.10.1"
+core-foundation-sys = "0.8.7"
+
+
+[lints]
+workspace = true

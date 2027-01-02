@@ -1,0 +1,141 @@
+{
+  "installedPath": "C:\\Program Files\\Roberts Space Industries\\StarCitizen\\LIVE",
+  "installPaths": [
+    "C:\\Program Files\\Roberts Space Industries\\StarCitizen\\LIVE",
+    "C:\\Program Files\\Roberts Space Industries\\StarCitizen\\PTU",
+    "C:\\Program Files\\Roberts Space Industries\\StarCitizen\\HOTFIX"
+  ],
+  "lastScreenInfo": "扫描完毕，共找到 3 个有效安装目录",
+  "placard": {
+    "version": "demo-1",
+    "title": "演示公告",
+    "content": "这里的内容全部是演示数据，用于新旧界面对照。",
+    "link": "https://example.com",
+    "link_type": "external",
+    "always_show": false,
+    "enable": true
+  },
+  "localizationUpdateChannel": "PTU",
+  "serverStatus": [
+    {
+      "name": "Platform",
+      "status": "operational"
+    },
+    {
+      "name": "Persistent Universe",
+      "status": "degraded"
+    },
+    {
+      "name": "Electronic Access",
+      "status": "operational"
+    },
+    {
+      "name": "Arena Commander",
+      "status": "operational"
+    }
+  ],
+  "festivals": [
+    {
+      "name": "入侵火星纪念日",
+      "time": 1799971200000,
+      "icon": "fortuna.png"
+    },
+    {
+      "name": "斯特拉幸运节",
+      "time": 1800576000000,
+      "icon": "coramor.png"
+    }
+  ],
+  "videos": [
+    {
+      "title": "演示视频 一：斯坦顿星系巡游",
+      "author": "演示作者",
+      "link": "https://example.com/v1",
+      "description": "<img src=\"https://demo.invalid/cover1.png\"/>",
+      "pubDate": "2026-12-30",
+      "tag": "视频",
+      "detailedDescription": [
+        "演示正文"
+      ]
+    },
+    {
+      "title": "演示视频 二：派罗前哨站",
+      "author": "演示作者",
+      "link": "https://example.com/v2",
+      "description": "<img src=\"https://demo.invalid/cover2.png\"/>",
+      "pubDate": "2026-12-28",
+      "tag": "视频",
+      "detailedDescription": [
+        "演示正文"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "title": "【演示】本周更新内容速览",
+      "author": "演示作者",
+      "link": "https://www.bilibili.com/read/demo1",
+      "description": "",
+      "pubDate": "2026-12-30",
+      "tag": "文章",
+      "detailedDescription": [
+        "演示正文"
+      ]
+    },
+    {
+      "title": "【演示】新手采矿入门指南",
+      "author": "演示作者",
+      "link": "https://tieba.baidu.com/p/demo2",
+      "description": "",
+      "pubDate": "2026-12-30",
+      "tag": "文章",
+      "detailedDescription": [
+        "演示正文"
+      ]
+    },
+    {
+      "title": "【演示】舰船涂装合集与获取方式整理",
+      "author": "演示作者",
+      "link": "https://www.bilibili.com/read/demo3",
+      "description": "",
+      "pubDate": "2026-12-30",
+      "tag": "文章",
+      "detailedDescription": [
+        "演示正文"
+      ]
+    },
+    {
+      "title": "【演示】四象限摇杆配置经验分享",
+      "author": "演示作者",
+      "link": "https://example.com/rss/4",
+      "description": "",
+      "pubDate": "2026-12-30",
+      "tag": "文章",
+      "detailedDescription": [
+        "演示正文"
+      ]
+    },
+    {
+      "title": "【演示】货运航线收益对比",
+      "author": "演示作者",
+      "link": "https://tieba.baidu.com/p/demo5",
+      "description": "",
+      "pubDate": "2026-12-30",
+      "tag": "文章",
+      "detailedDescription": [
+        "演示正文"
+      ]
+    },
+    {
+      "title": "【演示】服务器网格化说明",
+      "author": "演示作者",
+      "link": "https://example.com/rss/6",
+      "description": "",
+      "pubDate": "2026-12-30",
+      "tag": "文章",
+      "detailedDescription": [
+        "演示正文"
+      ]
+    }
+  ]
+}

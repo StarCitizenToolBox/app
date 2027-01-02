@@ -1,155 +1,83 @@
-name: "Windows Nightly Build"
+name: Windows Nightly Build
+
+# Runs by the clock only from the default branch. By hand, from any.
 on:
-    schedule:
-        - cron: "0 0 * * *" # every day at midnight
-    workflow_dispatch:    
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      release:
+        description: For users. Stops if anything is missing
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_NET_RETRY: 10
+  PYTHONUTF8: 1
+
 jobs:
-    build:
-        runs-on: windows-latest
-        env:
-            CARGOKIT_CARGO_PROFILE: dist
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v7
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
 
-            # CARGO_HOME, RUSTUP_HOME and TEMP on D:, like the checkout.
-            - name: Move Rust and temp to D drive
-              shell: pwsh
-              run: .github/scripts/setup-dev-drive.ps1
+      # No cache: what users get is made from the sources alone.
+      - name: Build
+        run: cargo build --locked --profile dist -p sctoolbox
 
-            - name: Set up MSbuild
-              uses: microsoft/setup-msbuild@v3
+      # Until preinstalled.json has versions, a build to try goes without.
+      - name: Is there a list of plugins to bring along?
+        id: plugins
+        shell: bash
+        run: python -c "import json; print('listed=' + str(all('sha512' in p for p in json.load(open('preinstalled.json'))['plugins'])).lower())" >> "$GITHUB_OUTPUT"
+      - if: steps.plugins.outputs.listed == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: StarCitizenToolBox/plugins
+          path: target/plugins
+          persist-credentials: false
+      - if: steps.plugins.outputs.listed == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - if: steps.plugins.outputs.listed == 'true'
+        name: Fetch the plugins
+        run: node target/plugins/scripts/bundle.mjs --list preinstalled.json --to target/preinstalled
 
-            # The windows-2025-vs2026 image has no unzip, which flutter-action
-            # needs to extract the SDK on a cache miss (subosito/flutter-action#408).
-            - name: Install unzip
-              shell: pwsh
-              run: choco install unzip --no-progress -y
+      - name: Package
+        shell: bash
+        run: >-
+          python scripts/package.py target/dist/sctoolbox.exe --to target/packages
+          ${{ steps.plugins.outputs.listed == 'true' && '--plugins target/preinstalled' || '--no-plugins' }}
+          ${{ inputs.release && '--release' || '' }}
 
-            - name: Set up Flutter
-              uses: subosito/flutter-action@v2
-              with:
-                channel: 'stable'
-                cache: true
-                cache-key: 'flutter-:os:-:channel:-:version:-:arch:-:hash:' # optional, change this to force refresh cache
-                cache-path: '${{ runner.tool_cache }}/flutter/:channel:-:version:-:arch:' # optional, change this to specify the cache path
+      # As in v3: the program's folder.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: target/packages/windows
+          if-no-files-found: error
+          retention-days: 14
+      # The installer, the portable .zip and the Store's package, none signed.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-packages
+          path: |
+            target/packages/*
+            !target/packages/windows
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
 
-            - run: flutter --version    
-
-            - name: Set up Rust
-              uses: dtolnay/rust-toolchain@stable
-
-            - name: Rust Version  
-              run: |
-                    rustup --version  
-                    cargo --version
-            # Before Rust Cache: its key hashes Cargo.lock. Updating afterwards
-            # left the key on the committed lockfile, the restore was an exact
-            # hit, and rust-cache never saves over an exact hit, so the cache
-            # went stale.
-            - name: Rust cargo update
-              run: cargo update
-              working-directory: rust
-
-            # rust/target: cargo-expand check build from frb codegen.
-            # cargokit_build: the dist build cargokit runs under flutter build
-            # (CARGOKIT_TEMP_DIR in rust_builder/cargokit/cmake/cargokit.cmake).
-            - name: Rust Cache
-              uses: Swatinem/rust-cache@v2
-              with:
-                workspaces: |
-                  rust -> target
-                  rust -> ../build/windows/x64/plugins/rust_builder/cargokit_build
-                shared-key: "nightly"
-                cache-all-crates: true
-                # Tools come from install-action below; caching bin/ would
-                # keep stale versions around.
-                cache-bin: false
-
-            # windows-latest ships LLVM in C:\Program Files\LLVM; ffigen (run by
-            # flutter_rust_bridge_codegen) loads libclang.dll from there.
-            - name: Set up LLVM
-              shell: pwsh
-              run: |
-                $llvm = Join-Path $env:ProgramFiles "LLVM"
-                if (-not (Test-Path "$llvm\bin\libclang.dll")) { throw "libclang.dll not found under $llvm" }
-                & "$llvm\bin\clang.exe" --version
-                "LLVM_PATH=$llvm" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-                "LIBCLANG_PATH=$llvm\bin" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-                "$llvm\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-            - name: Set up NASM
-              shell: pwsh
-              run: |
-                choco install nasm -y --no-progress
-                $nasm = Join-Path $env:ProgramFiles "NASM"
-                & "$nasm\nasm.exe" -v
-                "$nasm" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-            - name: Flutter pub get
-              run: flutter pub get  
-            - name: Flutter build runner
-              run: dart run build_runner build --delete-conflicting-outputs  
-            # Prebuilt binaries (cargo-binstall fallback) instead of compiling
-            # both tools with cargo install (~6 min on a cache miss).
-            - name: Set up Flutter rust bridge
-              uses: taiki-e/install-action@v2
-              with:
-                tool: cargo-expand,flutter_rust_bridge_codegen@2.13.0
-
-            # cargo-expand's rustc wrapper only sets RUSTC_BOOTSTRAP=1 when it
-            # sees -Zunpretty=expanded in argv. The rustc command line for the
-            # `rust` crate is ~49K chars, over the Windows 32K limit, so cargo
-            # passes it as an @argfile and the wrapper never sees the flag:
-            # "the option `Z` is only accepted on the nightly compiler".
-            # With RUSTC_BOOTSTRAP already set, cargo-expand skips the wrapper.
-            - name: Flutter Rust bridge generate
-              run: flutter_rust_bridge_codegen generate
-              env:
-                RUSTC_BOOTSTRAP: 1
-            - name: flutter gen l10n
-              run: | 
-                    flutter pub global activate intl_utils
-                    flutter pub global run intl_utils:generate
-            # windows/CMakeLists.txt bundles msvcp140_app.dll and the
-            # vcruntime*_app.dll it imports. They come from the
-            # Microsoft.VCLibs.140.00 framework package, which the runner does
-            # not have installed; take them from the x64 framework appx in the
-            # VS UWP extension SDK instead.
-            - name: Provide VCLibs app runtime
-              shell: pwsh
-              run: |
-                $sdk = Join-Path ${env:ProgramFiles(x86)} "Microsoft SDKs/Windows Kits/10/ExtensionSDKs/Microsoft.VCLibs/14.0/Appx/Retail/x64"
-                $appx = Get-ChildItem $sdk -Filter "Microsoft.VCLibs.x64.14.00.appx" -ErrorAction SilentlyContinue | Select-Object -First 1
-                if (-not $appx) { throw "Microsoft.VCLibs x64 framework appx not found under $sdk" }
-                $dir = Join-Path $env:RUNNER_TEMP "vclibs"
-                New-Item -ItemType Directory -Force $dir | Out-Null
-                Add-Type -AssemblyName System.IO.Compression.FileSystem
-                $zip = [System.IO.Compression.ZipFile]::OpenRead($appx.FullName)
-                try {
-                  foreach ($name in "msvcp140_app.dll", "vcruntime140_app.dll", "vcruntime140_1_app.dll") {
-                    $entry = $zip.Entries | Where-Object Name -eq $name | Select-Object -First 1
-                    if (-not $entry) { throw "$name not found in $($appx.FullName)" }
-                    [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $dir $name), $true)
-                  }
-                } finally {
-                  $zip.Dispose()
-                }
-                Get-ChildItem $dir | ForEach-Object { "{0} {1}" -f $_.Name, $_.VersionInfo.FileVersion }
-                "SCTOOLBOX_VCLIBS_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-
-            - name: Flutter build Windows
-              run: flutter build windows -v
-
-            - name: Check bundled runtime DLLs
-              shell: pwsh
-              run: |
-                $missing = @(
-                  "msvcp140.dll", "msvcp140_1.dll", "vcruntime140.dll", "vcruntime140_1.dll",
-                  "msvcp140_app.dll", "vcruntime140_app.dll", "vcruntime140_1_app.dll", "DirectML.dll"
-                ) | Where-Object { -not (Test-Path (Join-Path "build/windows/x64/runner/Release" $_)) }
-                if ($missing) { throw "Missing from the Release bundle: $($missing -join ', ')" }
-
-            - name: Archive build
-              uses: actions/upload-artifact@v7
-              with:
-                name: windows
-                path: build/windows/x64/runner/Release
+      # After the uploads, so that a program that doesn't start can be looked at.
+      - name: Does it start?
+        shell: pwsh
+        run: .github/scripts/starts.ps1 target/packages/windows/SCToolBox.exe

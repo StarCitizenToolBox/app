@@ -1,0 +1,24 @@
+[package]
+name = "sctoolbox-p4k"
+description = "The native half of the P4K viewer plugin: listings, previews and exports of Data.p4k and its database."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+regex = "1"
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+sctoolbox-core.workspace = true
+sctoolbox-model.workspace = true
+sctoolbox-plugins = { path = "../plugins" }
+
+[dev-dependencies]
+sctoolbox-plugins = { path = "../plugins", features = ["testing"] }
+tempfile = "3"
+
+[lints]
+workspace = true

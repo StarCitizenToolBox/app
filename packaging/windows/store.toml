@@ -1,0 +1,18 @@
+# The package for the Microsoft Store (MSIX).
+
+# THE SWITCH for the restricted capability `allowElevation`. v3 has it. With
+# `true` the Store asks for a reason at the next submission; see
+# docs/v4/elevation.md. Windows asks the user for rights with either.
+allow_elevation = false
+
+# As in v3 and in Partner Center. With any other value here, the Store doesn't
+# take the package, or Windows doesn't see an update of the same app in it.
+identity = "56575xkeyC.MSE"
+publisher = "CN=B54C897B-C263-4680-B6AB-4913C603DF87"
+application = "starcitizendoctor"
+
+name = "SC汉化盒子"
+publisher_name = "xkeyC Studio"
+description = "SCToolBox"
+# The first is the default. The Store wants a listing for each.
+languages = ["zh-cn"]

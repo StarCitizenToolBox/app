@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=SCToolBox
+Name[zh_CN]=SC汉化盒子
+Name[zh_TW]=SC工具箱
+Comment=Localization and downloads for Star Citizen
+Comment[zh_CN]=星际公民的汉化与下载
+Comment[zh_TW]=星際公民的在地化與下載
+Exec=sctoolbox
+Icon=org.scbox.toolbox
+Terminal=false
+StartupNotify=true
+Categories=Game;Utility;

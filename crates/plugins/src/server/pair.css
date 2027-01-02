@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark light;
+  font: 17px/1.5 system-ui, sans-serif;
+  --page: #10141b;
+  --card: #1a2029;
+  --text: #eef2f7;
+  --quiet: #9aa7b8;
+  --line: #334050;
+  --accent: #4ba3e3;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --page: #f2f4f7;
+    --card: #ffffff;
+    --text: #17202b;
+    --quiet: #566375;
+    --line: #c5ced9;
+    --accent: #1673b8;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background: var(--page);
+  color: var(--text);
+}
+form {
+  width: 100%;
+  max-width: 360px;
+  padding: 28px 24px 20px;
+  border-radius: 16px;
+  background: var(--card);
+}
+.brand {
+  margin: 0;
+  color: var(--accent);
+  font-size: 14px;
+}
+h1 {
+  margin: 4px 0 12px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+label {
+  color: var(--quiet);
+}
+input,
+button {
+  width: 100%;
+  height: 56px;
+  margin-top: 16px;
+  border-radius: 10px;
+  font: inherit;
+}
+input {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font-size: 28px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.note {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+}
+
+/* A phone on its side: the keyboard leaves 150 pixels or so. All that is needed
+   is in them, and what went wrong is above the keyboard as well. */
+@media (orientation: landscape) and (max-height: 500px) {
+  body {
+    place-items: start center;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: 8px;
+  }
+  form {
+    display: grid;
+    grid-template: "title note" auto "hint hint" auto "code go" auto / minmax(0, 1fr) auto;
+    column-gap: 12px;
+    max-width: 640px;
+    padding: 10px 16px 14px;
+  }
+  .brand {
+    display: none;
+  }
+  h1 {
+    grid-area: title;
+    margin: 0;
+    font-size: 18px;
+  }
+  label {
+    grid-area: hint;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  input {
+    grid-area: code;
+  }
+  button {
+    grid-area: go;
+    width: auto;
+    min-width: 120px;
+    padding: 0 20px;
+  }
+  input,
+  button {
+    height: 52px;
+    margin-top: 8px;
+  }
+  .note {
+    grid-area: note;
+    min-height: 0;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: right;
+  }
+}
