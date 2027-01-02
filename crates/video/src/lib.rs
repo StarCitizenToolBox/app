@@ -72,8 +72,6 @@ pub enum Event {
 mod tests {
     use super::*;
     use std::io::Cursor;
-    use std::sync::mpsc::{Receiver, channel};
-    use std::time::Duration;
 
     pub fn film(name: &str) -> Cursor<Vec<u8>> {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("samples").join(name);
@@ -134,59 +132,68 @@ mod tests {
         }
     }
 
-    fn open(file: impl Source, play: Play) -> (Film, Receiver<Event>) {
-        let (tell, heard) = channel();
-        (Film::open(file, play, move |event| _ = tell.send(event)), heard)
-    }
-
-    fn next(heard: &Receiver<Event>) -> Option<Event> {
-        heard.recv_timeout(Duration::from_secs(10)).ok()
-    }
-
-    const STILL: Play = Play { playing: false, looping: false, level: 0.0 };
-
-    #[test]
+    /// With the system's decoder, which Windows may lack.
     #[cfg(target_os = "linux")]
-    fn plays_to_its_end_and_anew() {
-        let (film, heard) = open(film("late-index.mp4"), STILL);
-        match next(&heard) {
-            Some(Event::Ready(_)) => {}
-            // As the plugin is told.
-            event => return assert_eq!(event, Some(Event::Failed(Wrong::NoDecoder))),
-        }
-        assert_eq!(film.now(), 0.0);
-        film.seek(0.25);
-        std::thread::sleep(Duration::from_millis(200));
-        assert!((0.2..=0.25).contains(&film.now()), "{}", film.now());
-        for _ in 0..2 {
-            film.set(Play { playing: true, ..STILL });
-            assert_eq!(next(&heard), Some(Event::Ended));
-            assert!(film.now() > 0.4);
-            film.set(STILL);
-            std::thread::sleep(Duration::from_millis(50));
-        }
-        film.set(Play { playing: true, looping: true, ..STILL });
-        assert_eq!(heard.recv_timeout(Duration::from_secs(1)), Err(std::sync::mpsc::RecvTimeoutError::Timeout));
-        drop(film);
-        // Its thread is over, and with it the one who tells.
-        assert_eq!(heard.recv_timeout(Duration::from_secs(5)), Err(std::sync::mpsc::RecvTimeoutError::Disconnected));
-    }
+    mod playing {
+        use super::*;
+        use std::sync::mpsc::{Receiver, channel};
+        use std::time::Duration;
 
-    /// Whatever the pictures' bytes are: it ends, one way or the other.
-    #[test]
-    #[cfg(target_os = "linux")]
-    fn broken_pictures_do_no_harm() {
-        let whole = film("late-index.mp4").into_inner();
-        let pictures = whole.windows(4).position(|kind| kind == b"mdat").unwrap() + 4;
-        for step in [7, 31, 211] {
-            let mut bytes = whole.clone();
-            let end = whole.windows(4).position(|kind| kind == b"moov").unwrap() - 4;
-            for at in (pictures..end).step_by(step) {
-                bytes[at] ^= 0x5a;
+        fn open(file: impl Source, play: Play) -> (Film, Receiver<Event>) {
+            let (tell, heard) = channel();
+            (Film::open(file, play, move |event| _ = tell.send(event)), heard)
+        }
+
+        fn next(heard: &Receiver<Event>) -> Option<Event> {
+            heard.recv_timeout(Duration::from_secs(10)).ok()
+        }
+
+        const STILL: Play = Play { playing: false, looping: false, level: 0.0 };
+
+        #[test]
+        fn plays_to_its_end_and_anew() {
+            let (film, heard) = open(film("late-index.mp4"), STILL);
+            match next(&heard) {
+                Some(Event::Ready(_)) => {}
+                // As the plugin is told.
+                event => return assert_eq!(event, Some(Event::Failed(Wrong::NoDecoder))),
             }
-            let (_film, heard) = open(Cursor::new(bytes), Play { playing: true, ..STILL });
-            let last = std::iter::from_fn(|| next(&heard)).find(|event| !matches!(event, Event::Ready(_)));
-            assert!(matches!(last, Some(Event::Ended | Event::Failed(_))), "{last:?}");
+            assert_eq!(film.now(), 0.0);
+            film.seek(0.25);
+            std::thread::sleep(Duration::from_millis(200));
+            assert!((0.2..=0.25).contains(&film.now()), "{}", film.now());
+            for _ in 0..2 {
+                film.set(Play { playing: true, ..STILL });
+                assert_eq!(next(&heard), Some(Event::Ended));
+                assert!(film.now() > 0.4);
+                film.set(STILL);
+                std::thread::sleep(Duration::from_millis(50));
+            }
+            film.set(Play { playing: true, looping: true, ..STILL });
+            assert_eq!(heard.recv_timeout(Duration::from_secs(1)), Err(std::sync::mpsc::RecvTimeoutError::Timeout));
+            drop(film);
+            // Its thread is over, and with it the one who tells.
+            assert_eq!(
+                heard.recv_timeout(Duration::from_secs(5)),
+                Err(std::sync::mpsc::RecvTimeoutError::Disconnected)
+            );
+        }
+
+        /// Whatever the pictures' bytes are: it ends, one way or the other.
+        #[test]
+        fn broken_pictures_do_no_harm() {
+            let whole = film("late-index.mp4").into_inner();
+            let pictures = whole.windows(4).position(|kind| kind == b"mdat").unwrap() + 4;
+            for step in [7, 31, 211] {
+                let mut bytes = whole.clone();
+                let end = whole.windows(4).position(|kind| kind == b"moov").unwrap() - 4;
+                for at in (pictures..end).step_by(step) {
+                    bytes[at] ^= 0x5a;
+                }
+                let (_film, heard) = open(Cursor::new(bytes), Play { playing: true, ..STILL });
+                let last = std::iter::from_fn(|| next(&heard)).find(|event| !matches!(event, Event::Ready(_)));
+                assert!(matches!(last, Some(Event::Ended | Event::Failed(_))), "{last:?}");
+            }
         }
     }
 }
