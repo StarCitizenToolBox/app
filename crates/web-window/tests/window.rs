@@ -17,7 +17,7 @@ const PAGE: &str = r#"<!DOCTYPE html><meta charset="UTF-8"><title>Page</title>
 <script src="/kept.js"></script><script src="/ajax-link-tracker.js"></script>
 <script>
   // From another site, as those of advertisers are.
-  for (const path of ['ajax-link-tracker.js?frame', 'frame']) {
+  for (const path of ['ajax-link-tracker.js?frame', 'ajax-link-tracker.js?frame#again', 'frame']) {
     const frame = document.createElement('iframe')
     frame.src = `http://localhost:${location.port}/${path}`
     document.body.append(frame)

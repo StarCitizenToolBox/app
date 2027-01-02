@@ -3,6 +3,7 @@
 use crate::Told;
 use crate::filters::Filters;
 use anyhow::Result;
+use std::cell::RefCell;
 use std::path::Path;
 use std::rc::Rc;
 use tao::event_loop::EventLoopBuilder;
@@ -59,11 +60,18 @@ fn text(read: impl FnOnce(*mut PWSTR) -> windows::core::Result<()>) -> windows::
     read(&mut text).map(|()| take_pwstr(text))
 }
 
+fn without_fragment(url: &str) -> &str {
+    url.split('#').next().unwrap_or(url)
+}
+
 /// `done` is called once it works.
 pub fn block(view: &WebView, _: &Path, done: Box<dyn FnOnce()>) -> Result<()> {
     let filters = Rc::new(Filters::new()?);
     let (environment, view) = (view.environment(), view.webview());
     let of_frames = filters.clone();
+    // Frames that were cancelled: WebView2 asks for them all the same.
+    let refused = Rc::new(RefCell::new(Vec::new()));
+    let refuse = refused.clone();
     // SAFETY (both): called in the thread of the view; all of them write to
     // what they get before they return, and the texts are ours to free.
     let answer = WebResourceRequestedEventHandler::create(Box::new(move |view, asked| {
@@ -71,10 +79,19 @@ pub fn block(view: &WebView, _: &Path, done: Box<dyn FnOnce()>) -> Result<()> {
         unsafe {
             let mut kind = COREWEBVIEW2_WEB_RESOURCE_CONTEXT::default();
             asked.ResourceContext(&mut kind)?;
-            let Some(kind) = kind_of(kind) else { return Ok(()) };
             let request = asked.Request()?;
-            let (url, method) = (text(|url| request.Uri(url))?, text(|method| request.Method(method))?);
-            if filters.block(&url, &text(|page| view.Source(page))?, kind, &method) {
+            let url = text(|url| request.Uri(url))?;
+            let block = match kind_of(kind) {
+                None => {
+                    let mut refused = refused.borrow_mut();
+                    let it = refused.iter().position(|it| it == without_fragment(&url));
+                    it.map(|it| refused.swap_remove(it)).is_some()
+                }
+                Some(kind) => {
+                    filters.block(&url, &text(|page| view.Source(page))?, kind, &text(|method| request.Method(method))?)
+                }
+            };
+            if block {
                 let none = environment.CreateWebResourceResponse(None, 403, w!("Blocked"), w!(""))?;
                 asked.SetResponse(&none)?;
             }
@@ -84,7 +101,9 @@ pub fn block(view: &WebView, _: &Path, done: Box<dyn FnOnce()>) -> Result<()> {
     let leads = NavigationStartingEventHandler::create(Box::new(move |view, asked| {
         let (Some(view), Some(asked)) = (view, asked) else { return Ok(()) };
         unsafe {
-            if of_frames.block(&text(|url| asked.Uri(url))?, &text(|page| view.Source(page))?, "subdocument", "GET") {
+            let url = text(|url| asked.Uri(url))?;
+            if of_frames.block(&url, &text(|page| view.Source(page))?, "subdocument", "GET") {
+                refuse.borrow_mut().push(without_fragment(&url).to_owned());
                 asked.SetCancel(true)?;
             }
         }
