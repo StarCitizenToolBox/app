@@ -44,7 +44,7 @@ sysinfo = { version = "0.40.5", default-features = false, features = ["system", 
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "ws"] }
 hyper = { version = "1", features = ["http1", "server"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
-if-addrs = "0.15"
+if-addrs = "0.16"
 # Their certificate. The provider is the one the app's downloads have as well.
 rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }
 rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
