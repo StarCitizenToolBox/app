@@ -1,4 +1,5 @@
 /target/
+/THIRD_PARTY_NOTICES.txt
 /.claude/
 .DS_Store
 .idea/

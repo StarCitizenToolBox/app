@@ -33,7 +33,7 @@ jobs:
       - name: Scripts
         if: ${{ !cancelled() }}
         run: python -m unittest discover -s scripts
-      - name: Third-party notices (python3 scripts/notices.py)
+      - name: Third-party notices (a text for every library)
         if: ${{ !cancelled() }}
         run: |
           cargo fetch --locked

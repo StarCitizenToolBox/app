@@ -1,7 +1,10 @@
 """Writes THIRD_PARTY_NOTICES.txt: whose work is in the program, and on what terms.
 
     python3 scripts/notices.py            # writes it
-    python3 scripts/notices.py --check    # fails if it isn't up to date
+    python3 scripts/notices.py --check    # only looks whether there is a text for everything
+
+package.py runs it for what users get, so the file isn't in the repository. It
+fails if a library has no text: put one into `notices/<repository>.txt`.
 
 Needs Cargo and the crates it has fetched; nothing else is installed or
 downloaded. What is linked comes from `cargo tree`, without build and test
@@ -160,10 +163,9 @@ def main():
             print(f"  {name_of(package)}: no text of its own; from {borrowed[package['id']]}")
     for package in without:
         print(f"  {name_of(package)} ({package['license']}): NO TEXT. {package['repository']}")
-    if "--check" in sys.argv:
-        if not TARGET.exists() or TARGET.read_text("utf-8") != written:
-            sys.exit(f"{TARGET.name} isn't up to date: python3 scripts/notices.py")
-    else:
+    if without:
+        sys.exit("Put the missing texts into scripts/notices/<repository>.txt")
+    if "--check" not in sys.argv:
         TARGET.write_text(written, "utf-8", newline="\n")
 
 

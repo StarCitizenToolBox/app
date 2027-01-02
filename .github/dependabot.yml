@@ -8,6 +8,8 @@ updates:
     groups:
       minor:
         update-types: [minor, patch]
+      major:
+        update-types: [major]
     ignore:
       # The model is known to run with this one.
       - dependency-name: ort

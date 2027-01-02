@@ -9,7 +9,7 @@ and the Store's package. On Linux: a .tar.gz. And SHA256SUMS.txt over them.
 from preinstalled.json. `--release` is for what users get: it stops where a
 build to try may lack something.
 
-Needs Python 3.11, and on Windows the Windows SDK and Inno Setup 6.
+Needs Python 3.11 and Cargo, and on Windows the Windows SDK and Inno Setup 6.
 """
 import argparse
 import hashlib
@@ -289,6 +289,9 @@ def main():
     if to.exists() and any(to.iterdir()):
         sys.exit(f"{to} isn't empty")
     to.mkdir(parents=True, exist_ok=True)
+    # Of the crates for all systems, of which a build fetches only its own.
+    subprocess.run(["cargo", "fetch", "--locked"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, ROOT / "scripts/notices.py"], check=True)
     wanted = preinstalled("windows" if sys.platform == "win32" else "linux")
     made = (windows if sys.platform == "win32" else linux)(options.program, to, options.plugins, wanted)
     sums = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n" for path in made]
