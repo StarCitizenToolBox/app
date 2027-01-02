@@ -11,6 +11,7 @@ The Flutter app (v3) is in the branch `legacy`. Read it there to see how somethi
 - Texts are in `crates/ui/locales/*.json`, under keys that say what they are for, never the text itself. A new one goes into all five files; code reads it as `t::group::name()`. Unused texts fail a test.
 - No administrator rights by default: when a write is denied, `crates/elevate` asks for them once.
 - `vendor/` holds other projects' code. What we changed in it is in each README.
+- Commit messages are `action(module): message`, such as `fix(downloads): keep a paused one paused`; names of workflows, jobs and steps are in English.
 - `docs/v4/`: pictures of v3 to compare with (`baseline/`), `plugins.md`, `elevation.md`, `linux.md`, and `release.md` for how a version is published.
 
 On NixOS run these inside `nix develop`:

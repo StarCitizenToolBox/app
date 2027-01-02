@@ -1,4 +1,5 @@
 """python3 -m unittest discover scripts"""
+import json
 import struct
 import tempfile
 import unittest
@@ -72,6 +73,13 @@ class Packages(unittest.TestCase):
             package.add_plugins(source, self.folder / "x", ["a", "b"])
         package.add_plugins(source, self.folder / "y", ["a"])
         self.assertTrue((self.folder / "y/a.sctplug").is_file())
+
+    def test_a_plugin_for_one_system_comes_with_that_one_only(self):
+        plugins = [{"id": "a"}, {"id": "b", "platforms": ["windows"]}]
+        (self.folder / "preinstalled.json").write_text(json.dumps({"plugins": plugins}), "utf-8")
+        with mock.patch.object(package, "ROOT", self.folder):
+            self.assertEqual(package.preinstalled("windows"), ["a", "b"])
+            self.assertEqual(package.preinstalled("linux"), ["a"])
 
     def test_nothing_unfinished_goes_to_users(self):
         with mock.patch.object(package, "version", lambda: "4.0.0-beta.1"):

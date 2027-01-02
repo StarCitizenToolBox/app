@@ -21,7 +21,7 @@
 - 安装包把 `.sctplug` 放在程序旁的 `plugins/`（Linux 也可以是 `../share/sctoolbox/plugins/`）。目录可以是只读的，包不会被复制或解开。
 - 每次启动都校验签名，与下载的包一样。
 - 安装包里的和用户更新过的，取版本较新的一个；更新过的包损坏或不兼容时，退回安装包里的。
-- 名单在仓库根目录的 `preinstalled.json`，写明版本和 SHA-512。构建安装包前运行插件仓库的 `node scripts/bundle.mjs --list <盒子>/preinstalled.json --to <目录>`；加 `--update` 改用最新正式版。
+- 名单在仓库根目录的 `preinstalled.json`，写明版本和 SHA-512。构建安装包前运行插件仓库的 `node scripts/bundle.mjs --list <盒子>/preinstalled.json --to <目录>`；加 `--update` 改用最新正式版。只支持某个系统的插件，只放进那个系统的安装包。
 - 开发时把 `SCTOOLBOX_BUNDLED` 指向插件仓库的 `dist/`，可以直接使用没有签名的目录。只在调试构建中有效。
 
 ## 开源与闭源
@@ -238,7 +238,7 @@
 | 下载器、P4K 分流下载 / 修复 | 盒子的下载页 |
 | 一键诊断 | `game-doctor` |
 | 性能优化 | `performance`（预装） |
-| P4K 查看器、DCB 查看器 | `p4k-viewer`（预装），两者合一 |
+| P4K 查看器、DCB 查看器 | `p4k-viewer`（可下载），两者合一 |
 | 按键绑定 | `keybindings` |
 | log 分析器、年度报告 | `log-analyzer`、`yearly-report` |
 | 系统信息、Hosts 加速、图形渲染器、摄影模式 | `system-info`、`hosts-booster`、`graphics-renderer`、`photography` |

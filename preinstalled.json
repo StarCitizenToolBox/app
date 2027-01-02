@@ -1,8 +1,32 @@
 {
   "api": "1.0",
   "plugins": [
-    { "id": "navigation" },
-    { "id": "p4k-viewer" },
-    { "id": "performance" }
+    {
+      "id": "navigation"
+    },
+    {
+      "id": "performance"
+    },
+    {
+      "id": "game-doctor"
+    },
+    {
+      "id": "game-repair"
+    },
+    {
+      "id": "keybindings"
+    },
+    {
+      "id": "log-analyzer"
+    },
+    {
+      "id": "graphics-renderer"
+    },
+    {
+      "id": "system-info"
+    },
+    {
+      "id": "hosts-booster"
+    }
   ]
 }

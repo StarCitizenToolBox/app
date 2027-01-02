@@ -290,7 +290,25 @@ fn links_in_an_archive_are_refused() {
 }
 
 #[test]
-fn the_app_has_no_key_yet() {
-    // Until the maintainer adds one, every package is refused.
-    assert!(Keys::built_in().is_empty());
+fn the_app_has_the_keys_of_both_channels() {
+    assert!(!Keys::built_in().is_empty());
+    let keys: serde_json::Value = serde_json::from_str(include_str!("../keys.json")).unwrap();
+    for channel in ["beta", "stable"] {
+        for algorithm in ["ML-DSA-87", "SLH-DSA-SHA2-256s"] {
+            assert!(keys[channel][algorithm].as_object().is_some_and(|keys| !keys.is_empty()), "{channel} {algorithm}");
+        }
+    }
+}
+
+/// After a change of keys: `SIGNED="index.sctindex a.sctplug" cargo test -p
+/// sctoolbox-plugins --features testing --test signing -- --ignored`, with
+/// files the plugins repository has published.
+#[test]
+#[ignore = "needs published files"]
+fn what_is_published_opens_with_the_apps_keys() {
+    for path in std::env::var("SIGNED").unwrap().split(' ') {
+        let (subject, content) =
+            Keys::built_in().open(&std::fs::read(path).unwrap()).map(|(s, c)| (s, c.len())).unwrap();
+        println!("{path}: {subject:?}, {content} bytes");
+    }
 }

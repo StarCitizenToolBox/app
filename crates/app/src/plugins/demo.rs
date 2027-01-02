@@ -144,7 +144,7 @@ fn take_out(app: &mut Main, id: &str) {
 pub fn home_off(app: &mut Main) {
     home(app);
     take_out(app, "performance");
-    if let Some(item) = app.plugins.items.iter_mut().find(|item| item.id == "p4k-viewer") {
+    if let Some(item) = app.plugins.items.iter_mut().find(|item| item.id == "game-doctor") {
         item.enabled = false;
     }
 }
@@ -174,13 +174,13 @@ pub fn pinned(app: &mut Main) {
 
 fn mark_preinstalled(app: &mut Main) {
     for item in &mut app.plugins.items {
-        item.preinstalled = ["game-doctor", "p4k-viewer", "performance"].contains(&&*item.id);
+        item.preinstalled = ["game-doctor", "performance", "keybindings", "log-analyzer"].contains(&&*item.id);
         item.channel = Channel::Stable;
     }
 }
 
 pub fn home(app: &mut Main) {
-    fill(app, &["game-doctor", "p4k-viewer", "performance"]);
+    fill(app, &["game-doctor", "performance"]);
     mark_preinstalled(app);
     app.tab = Tab::Home;
 }
